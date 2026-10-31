@@ -1,7 +1,8 @@
 ﻿import { copyFileSync, mkdirSync } from 'node:fs'
 
 const routes = ['about', 'vedas', 'curriculum', 'admissions', 'acharyas', 'activities', 'donations', 'contact']
+const outputDir = process.argv[2] ?? 'dist'
 for (const route of routes) {
-  mkdirSync(`dist/${route}`, { recursive: true })
-  copyFileSync('dist/index.html', `dist/${route}/index.html`)
+  mkdirSync(`${outputDir}/${route}`, { recursive: true })
+  copyFileSync(`${outputDir}/index.html`, `${outputDir}/${route}/index.html`)
 }
