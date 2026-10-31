@@ -1,5 +1,15 @@
 {
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "build"
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/about/:path*", "destination": "/index.html" },
+    { "source": "/vedas/:path*", "destination": "/index.html" },
+    { "source": "/curriculum/:path*", "destination": "/index.html" },
+    { "source": "/admissions/:path*", "destination": "/index.html" },
+    { "source": "/acharyas/:path*", "destination": "/index.html" },
+    { "source": "/activities/:path*", "destination": "/index.html" },
+    { "source": "/donations/:path*", "destination": "/index.html" },
+    { "source": "/contact/:path*", "destination": "/index.html" }
+  ]
 }
