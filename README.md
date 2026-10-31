@@ -1,0 +1,25 @@
+﻿# वागीश वेदविज्ञान संस्था
+
+Responsive website for Vagish Vedic Science Institute, built with React, TypeScript, and Vite. The current site uses Marathi page content with selected English navigation and action labels.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The production build prepares the project for GitHub Pages, including direct entry pages for each site section.
+
+## GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` builds and deploys the site when changes are pushed to `main`. In the repository settings, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
+The enquiry form is currently a frontend preview and does not send or store submissions. Confirm the institute’s official contact details and replace sample gallery images with approved photographs before public launch.
