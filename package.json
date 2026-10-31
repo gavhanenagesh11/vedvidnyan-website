@@ -9,6 +9,7 @@
     "build:github-pages": "tsc -b && vite build --mode github-pages && node scripts/prepare-pages.mjs",
     "preview": "vite preview"
   },
+  
   "dependencies": {
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
