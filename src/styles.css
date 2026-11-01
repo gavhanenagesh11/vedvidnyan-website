@@ -185,9 +185,9 @@ img{max-width:100%}
 /* Give the seal enough physical size for its Devanagari ring text. */
 .header-inner{height:104px}
 .brand{gap:14px}
-.brand-seal{width:96px;height:96px;flex:0 0 96px}
-.footer-logo{width:92px;height:92px}
-@media(max-width:1400px){.header-inner{height:104px}.nav{top:104px}}
-@media(max-width:900px){.header-inner{height:98px}.nav{top:98px}}
-@media(max-width:640px){.header-inner{height:88px}.brand-seal{width:80px;height:80px;flex:0 0 80px}.nav{top:88px}}
-@media(max-width:380px){.header-inner{height:84px}.brand-seal{width:76px;height:76px;flex:0 0 76px}.brand-copy{max-width:calc(100vw - 158px)}.nav{top:84px}}
+.brand-seal{width:112px;height:112px;flex:0 0 112px}
+.footer-logo{width:112px;height:112px}
+@media(max-width:1400px){.header-inner{height:120px}.nav{top:120px}}
+@media(max-width:900px){.header-inner{height:108px}.nav{top:108px}}
+@media(max-width:640px){.header-inner{height:100px}.brand-seal{width:92px;height:92px;flex:0 0 92px}.nav{top:100px}}
+@media(max-width:380px){.header-inner{height:92px}.brand-seal{width:84px;height:84px;flex:0 0 84px}.brand-copy{max-width:calc(100vw - 158px)}.nav{top:92px}}

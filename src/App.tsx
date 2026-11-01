@@ -164,7 +164,7 @@ export default function App() {
         <div className="container footer-main">
           <div className="footer-brand">
             <div className="footer-logo"><img src="/vagish-logo.svg" alt="" aria-hidden="true" /></div>
-            <h3>{t.institute}</h3><p>{t.footerText}</p>
+            <h3>वागीश वेदविज्ञान संस्था</h3><p>स्वाध्यायान्मा प्रमदः</p>
           </div>
           <div className="footer-nav"><h4>Quick Links</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
           <div className="footer-contact"><h4>Contact Information</h4><p><Phone size={16} /> <span>94213 59612</span></p><p><MapPin size={16} /> <span>{t.addressValue}</span></p><p><Mail size={16} /> <span>{t.emailValue}</span></p></div>
