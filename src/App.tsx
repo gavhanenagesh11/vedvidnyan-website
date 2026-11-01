@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Menu, X, ChevronDown, ArrowUpRight, ArrowRight, BookOpen, ScrollText,
-  GraduationCap, UsersRound, Landmark, Phone, MapPin, Mail,
+  GraduationCap, UsersRound, Phone, MapPin, Mail,
   Quote, Sparkles, Send, HeartHandshake, CalendarDays, CheckCircle2
 } from 'lucide-react'
 import { translations, type Lang } from './translations'
@@ -64,7 +64,7 @@ export default function App() {
       <header className="header">
         <div className="container header-inner">
           <button className="brand" onClick={() => go('home')} aria-label="Home">
-            <span className="brand-seal"><Landmark size={27} strokeWidth={1.5} /></span>
+            <img className="brand-seal" src="/vagish-logo.svg" alt="" aria-hidden="true" />
             <span className="brand-copy"><strong>वागीश वेदविज्ञान संस्था</strong></span>
           </button>
           <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
@@ -163,7 +163,7 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <div className="footer-logo"><Landmark size={26} /></div>
+            <div className="footer-logo"><img src="/vagish-logo.svg" alt="" aria-hidden="true" /></div>
             <h3>{t.institute}</h3><p>{t.footerText}</p>
           </div>
           <div className="footer-nav"><h4>Quick Links</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>

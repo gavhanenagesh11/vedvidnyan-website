@@ -156,3 +156,27 @@ img{max-width:100%}
 .institute-facts li::marker{color:#b77b35}
 @media(max-width:900px){.institute-information{grid-template-columns:.8fr 1.2fr}}
 @media(max-width:640px){.institute-information{grid-template-columns:1fr;gap:16px;padding:16px;margin-top:28px}.student-count-card{padding:20px}.student-count-card strong{font-size:48px}.institute-motto{padding:24px 18px}.institute-facts h2{font-size:22px}.institute-facts ul{font-size:14px;padding-left:20px}}
+/* Saffron identity drawn from the institute seal. */
+:root{
+  color:#35291f;
+  --maroon:#d85e08;
+  --maroon-dark:#71340f;
+  --saffron:#ed6b0b;
+  --gold:#f29a3a;
+  --cream:#fffaf4;
+  --muted:#75665a;
+  --line:#ead8c7;
+}
+.topbar{background:#422313;color:#fff0dc}
+.mission,.institute-motto{background:#422313}
+.admission-band{background:#d85e08}
+.header{border-bottom-color:#f1ddc9}
+.brand-seal{width:52px;height:52px;flex:0 0 52px;object-fit:contain;border:0;border-radius:0;background:transparent;color:inherit}
+.footer-logo{width:58px;height:58px;border:0;border-radius:0;background:transparent;margin-bottom:17px}
+.footer-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.nav-link{color:#594638}
+.nav-link.active{color:#c34f06}
+.eyebrow:not(.light){color:#c65308}
+.text-link,.card-link{color:#bd4c06}
+.footer h4{color:#f3a44d}
+::selection{background:#f9d5b5;color:#49240f}
