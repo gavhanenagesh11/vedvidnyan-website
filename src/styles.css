@@ -180,3 +180,5 @@ img{max-width:100%}
 .text-link,.card-link{color:#bd4c06}
 .footer h4{color:#f3a44d}
 ::selection{background:#f9d5b5;color:#49240f}
+.hero-photo{background-image:url('/vedic-pathshala-hero.png');background-position:center 48%}
+@media(max-width:640px){.hero-photo{background-position:63% center}}
