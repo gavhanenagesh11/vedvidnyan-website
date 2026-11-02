@@ -191,3 +191,121 @@ img{max-width:100%}
 @media(max-width:900px){.header-inner{height:108px}.nav{top:108px}}
 @media(max-width:640px){.header-inner{height:100px}.brand-seal{width:92px;height:92px;flex:0 0 92px}.nav{top:100px}}
 @media(max-width:380px){.header-inner{height:92px}.brand-seal{width:84px;height:84px;flex:0 0 84px}.brand-copy{max-width:calc(100vw - 158px)}.nav{top:92px}}
+/* Clean single-row institute header, matching the supplied reference. */
+.topbar{height:4px;min-height:4px;background:#8f241e;color:transparent;overflow:hidden}
+.topbar-inner{height:4px;min-height:4px;padding:0}
+.topbar-blessing,.topbar-controls{display:none}
+.header{background:#fffdf8;border-top:0;border-bottom:1px solid #eee1cf;box-shadow:0 2px 8px rgba(56,35,20,.05)}
+.header .container{width:min(1360px,calc(100% - 48px))}
+.header-inner{height:82px;display:grid;grid-template-columns:minmax(250px,1fr) auto minmax(190px,1fr);gap:24px}
+.brand{min-width:0;gap:12px;color:#85261f}
+.brand-seal{width:54px;height:54px;flex:0 0 54px;object-fit:contain;border:0;border-radius:50%;background:transparent}
+.brand-copy{min-width:0}
+.brand-copy strong{font-size:18px;font-weight:800;line-height:1.35;color:#85261f;white-space:nowrap}
+.nav{position:static;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,20px);background:transparent;border:0;box-shadow:none;padding:0}
+.nav-link{padding:12px 0;color:#3d332f;font-size:13px;font-weight:600}
+.nav-link.active{color:#85261f}
+.header-actions{justify-self:end}
+.header-cta{border-radius:3px;background:#85261f;padding:12px 15px;font-size:12px}
+@media(max-width:1200px){
+  .header-inner{grid-template-columns:minmax(210px,1fr) auto;gap:18px}
+  .nav{display:none;position:absolute;top:82px;left:0;right:0;z-index:5;background:#fffdf8;border-bottom:1px solid var(--line);padding:12px 24px 20px;box-shadow:0 12px 20px rgba(57,33,22,.08);align-items:stretch;gap:0;flex-direction:column}
+  .nav.nav-open{display:flex}
+  .nav-link{text-align:left;padding:13px 0;border-bottom:1px solid #f1e8dc;font-size:13px}
+  .nav-link:after{display:none}
+  .header-cta{display:none}
+  .menu-toggle{display:grid;place-items:center;width:42px;height:42px;background:transparent;border:1px solid var(--line);color:var(--maroon)}
+  .mobile-admission{display:flex;justify-content:center;margin-top:15px}
+}
+@media(max-width:640px){
+  .header .container{width:calc(100% - 32px)}
+  .header-inner{height:74px;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .brand{gap:9px}
+  .brand-seal{width:46px;height:46px;flex-basis:46px}
+  .brand-copy{max-width:calc(100vw - 120px)}
+  .brand-copy strong{font-size:clamp(13px,4vw,16px);white-space:normal}
+  .nav{top:74px}
+  .header-actions{margin-left:auto}
+  .menu-toggle{width:38px;height:38px}
+}
+/* Restore the existing top bar above the redesigned header. */
+.topbar{height:auto;min-height:0;background:#4a211c;color:#ead7b7;overflow:visible}
+.topbar-inner{height:38px;min-height:38px;padding:0}
+.topbar-blessing{display:block;position:absolute;left:50%;transform:translateX(-50%);color:#ead7b7;white-space:nowrap;text-align:center}
+.topbar-controls{display:flex}
+@media(max-width:640px){
+  .topbar-inner{height:36px;min-height:36px}
+  .topbar-blessing{font-size:12px}
+}
+/* Slightly larger header seal while preserving the current row alignment. */
+@media(min-width:1201px){
+  .brand-seal{width:68px;height:68px;flex-basis:68px}
+  .brand{gap:14px}
+  .header-inner{height:92px}
+}
+@media(min-width:641px) and (max-width:1200px){
+  .brand-seal{width:64px;height:64px;flex-basis:64px}
+  .brand{gap:12px}
+  .header-inner{height:88px}
+  .nav{top:88px}
+}
+@media(max-width:640px){
+  .brand-seal{width:54px;height:54px;flex-basis:54px}
+}
+
+/* Display the supplied seal image without masking its edges. */
+.brand-seal{border-radius:0}
+.footer-logo img{border-radius:0}
+
+/* Enlarge the supplied logo while keeping its original artwork intact. */
+@media(min-width:1201px){
+  .brand-seal{width:84px;height:84px;flex-basis:84px}
+  .header-inner{height:104px}
+}
+@media(min-width:641px) and (max-width:1200px){
+  .brand-seal{width:76px;height:76px;flex-basis:76px}
+  .header-inner{height:96px}
+  .nav{top:96px}
+}
+@media(max-width:640px){
+  .brand-seal{width:64px;height:64px;flex-basis:64px}
+}
+.footer-logo{width:136px;height:136px}
+/* Stack the existing institute name directly beneath the logo. */
+.header .brand{flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;align-self:center}
+.header .brand-copy{display:block;max-width:190px;text-align:center}
+.header .brand-copy strong{display:block;font-size:14px;line-height:1.3;white-space:normal;text-align:center}
+@media(min-width:1201px){.header-inner{height:126px}}
+@media(min-width:641px) and (max-width:1200px){.header-inner{height:116px}.nav{top:116px}}
+@media(max-width:640px){
+  .header-inner{height:112px}
+  .header .brand{max-width:150px}
+  .header .brand-copy{max-width:150px}
+  .header .brand-copy strong{font-size:12px}
+  .nav{top:112px}
+}
+/* Match the site accents and buttons to the supplied saffron logo. */
+:root{
+  --maroon:#c84f05;
+  --maroon-dark:#78300a;
+  --saffron:#e96a0b;
+  --gold:#f5a044;
+  --cream:#fff9f2;
+  --line:#ecd8c6;
+}
+.header{border-bottom-color:#efd7c1}
+.brand,.brand-copy strong,.nav-link.active{color:#c84f05}
+.nav-link:after{background:#e96a0b}
+.header-cta,.mobile-admission,.button-maroon{background:#e96a0b;color:#fff}
+.header-cta:hover,.mobile-admission:hover,.button-maroon:hover{background:#c84f05}
+.button-gold{background:#f5a044;color:#462410}
+.button-light{background:#fff2e4;color:#a84005}
+.button-outline{border-color:rgba(255,255,255,.72)}
+.text-link,.card-link{color:#c84f05}
+.form-submit{background:#e96a0b;color:#fff;border-color:#e96a0b}
+.form-submit:hover{background:#c84f05}
+.footer h4,.footer .footer-blessing{color:#f5a044}
+.admission-band{background:#c84f05}
+.study-icon,.form-heading>span,.contact-item>span{background:#fff0e1;color:#c84f05}
+:focus-visible{outline-color:#e96a0b}
+::selection{background:#f5a044;color:#48240f}

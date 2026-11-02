@@ -64,7 +64,7 @@ export default function App() {
       <header className="header">
         <div className="container header-inner">
           <button className="brand" onClick={() => go('home')} aria-label="Home">
-            <img className="brand-seal" src="/vagish-logo.svg" alt="" aria-hidden="true" />
+            <img className="brand-seal" src="/vagish-logo.jpeg" alt="वागीश वेद विज्ञान संस्था" />
             <span className="brand-copy"><strong>वागीश वेदविज्ञान संस्था</strong></span>
           </button>
           <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
@@ -163,7 +163,7 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <div className="footer-logo"><img src="/vagish-logo.svg" alt="" aria-hidden="true" /></div>
+            <div className="footer-logo"><img src="/vagish-logo.jpeg" alt="वागीश वेद विज्ञान संस्था" /></div>
             <h3>वागीश वेदविज्ञान संस्था</h3><p>स्वाध्यायान्मा प्रमदः</p>
           </div>
           <div className="footer-nav"><h4>Quick Links</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
