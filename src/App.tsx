@@ -89,15 +89,15 @@ const siteText = {
   pageAdmissions: 'Admissions',
   admissionSteps: ['प्रवेश चौकशी अर्ज भरा.', 'पाठशाळेच्या कार्यालयाशी संपर्क साधा.', 'आचार्य किंवा व्यवस्थापनाशी चर्चा करा.', 'आवश्यक कागदपत्रे व पात्रता तपासून प्रवेश निश्चित करा.'],
   pageActivities: 'Gallery',
-  activityText: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरांचे प्रत्यक्ष कार्यक्रमानंतर दिनांकासह वृत्त प्रसिद्ध करावे.',
+  activityText: 'कार्यक्रम छायाचित्रे व वृत्तांत.',
   pageDonations: 'Donations & Support',
-  donationText: 'अन्नदान, ग्रंथदान, विद्यार्थी साहाय्य आणि पायाभूत सुविधांच्या विकासासाठी आपण सहकार्य करू शकता. अधिकृत देणगी पद्धती आणि लागू करसवलतींची माहिती पडताळल्यानंतरच येथे प्रसिद्ध केली जाईल.',
+  donationText: 'अन्नदान, ग्रंथदान, विद्यार्थी साहाय्य आणि पायाभूत सुविधांच्या विकासासाठी आपण सहकार्य करू शकता.',
   pageAcharyas: 'Student Life',
   acharyaText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन जीवनात संध्या वंदन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
   viewDetails: 'View Details',
   courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
   selectCourse: 'अभ्यासक्रम निवडा',
-  galleryNote: 'वेदाध्ययन, विद्यार्थी उपक्रम आणि संस्थेतील कार्यक्रमांच्या छायाचित्रांची झलक.'
+  galleryNote: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरे अशा विविध कार्यक्रमांची माहिती व वृत्त येथे प्रसिद्ध केले जाईल.'
 } as const
 
 const images = {
@@ -195,7 +195,7 @@ export default function App() {
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src={images.manuscript} alt="प्राचीन ग्रंथ आणि हस्तलिखिते" />
+                <img src="/home-knowledge-tradition.png" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" />
                 <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
                 <div className="vertical-label">सनातन विद्या</div>
               </div>
@@ -289,6 +289,13 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
     <section className="page-hero"><div className="container"><div className="eyebrow light"><span className="eyebrow-line" />{t.institute}</div><h1>{titleMap[page]}</h1><p>{introMap[page]}</p><div className="breadcrumbs"><button onClick={() => go('home')}>Home</button><span>/</span><span>{titleMap[page]}</span></div></div></section>
     <section className="section-pad inner-content"><div className="container">
       {page === 'about' && <div className="about-page">
+        <section className="institute-information about-history">
+          <div className="institute-facts">
+            <span className="about-year">स्थापना · २०२४</span>
+            <h2>{t.historyTitle}</h2>
+            {t.history.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        </section>
         <section className="about-overview">
           <div className="about-image-wrap">
             <img src={images.learning} alt="वेदाध्ययन आणि ग्रंथ" />
@@ -306,13 +313,6 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </section>
         <div className="about-details">
           <InstituteInformation />
-          <section className="institute-information about-history">
-            <div className="institute-facts">
-              <span className="about-year">स्थापना · २०२४</span>
-              <h2>{t.historyTitle}</h2>
-              {t.history.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-          </section>
         </div>
       </div>}
       {page === 'vedas' && <div className="vedas-page">
@@ -323,8 +323,8 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = [images.manuscript, images.books, images.temple]
-          const imageAlt = ['वेदसंहितेचा अभ्यास', 'वैदिक ग्रंथ आणि अध्ययन', 'वैदिक परंपरेतील अध्ययन']
+          const studyImages = ['/vedas-rigveda.webp', '/vedas-shakha-image-2.png', '/vedas-shakha-image-3.webp']
+          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'वैदिक हस्तलिखितातील मंत्र', 'वैदिक हस्तलिखित आणि दीप']
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
               <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />

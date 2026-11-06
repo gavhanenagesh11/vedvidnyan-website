@@ -465,7 +465,7 @@ img{max-width:100%}
 .about-goals li{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;background:#fffdf9;border:1px solid var(--line)}
 .about-goals li>span{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#fff0df;color:#c84f05;font-size:11px;font-weight:700}
 .about-goals p{margin:2px 0 0;color:#625548;font-size:14px;line-height:1.75}
-.about-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.about-details{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
 .about-details .institute-information{display:block;margin:0;padding:26px 28px;border-radius:4px}
 .about-details .institute-facts h2{font-family:'Noto Sans Devanagari','DM Sans',sans-serif;font-size:23px}
 .about-details .institute-facts>p{margin-top:10px}
@@ -477,7 +477,6 @@ img{max-width:100%}
   .about-overview{grid-template-columns:1fr;gap:26px}
   .about-image-wrap{min-height:340px}
   .about-image-wrap img{height:320px}
-  .about-details{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .about-page{gap:24px}
