@@ -400,9 +400,12 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         <section className="supplies-callout">
           <div className="supplies-icon"><HeartHandshake size={30}/></div>
           <div className="supplies-copy">
-            <div className="eyebrow"><span className="eyebrow-line" />Beyond Financial Donations</div>
-            <h2>Help support families across India</h2>
-            <p>We welcome contributions beyond financial donations. We are collecting supplies to help families across India. For the current list of items needed or to coordinate a supplies donation, write to us.</p>
+            <div className="eyebrow"><span className="eyebrow-line" />Support Our School Through Donations</div>
+            <h2>Help Us Preserve and Promote Vedic Education</h2>
+            <p>Your generous financial contribution helps Vagish Vedic Institute support traditional Vedic education and provide a better learning environment for students.</p>
+            <p>We welcome donations to support our school's educational activities, student learning resources, infrastructure, and the preservation of Vedic knowledge.</p>
+            <p>Every contribution, big or small, makes a meaningful difference in continuing our educational mission.</p>
+            <p>To make a donation or learn more about supporting our school, please contact us.</p>
           </div>
           <a className="button button-maroon supplies-link" href="mailto:vvvs.2062024@gmail.com">
             Write to us <ArrowUpRight size={16}/>
