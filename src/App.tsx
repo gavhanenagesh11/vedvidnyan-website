@@ -1,12 +1,104 @@
 import { useEffect, useState } from 'react'
 import {
-  Menu, X, ChevronDown, ArrowUpRight, ArrowRight, BookOpen, ScrollText,
+  Menu, X, ArrowUpRight, ArrowRight, BookOpen, ScrollText,
   GraduationCap, UsersRound, Phone, MapPin, Mail,
-  Quote, Sparkles, Send, HeartHandshake, CalendarDays, CheckCircle2
+  Quote, Sparkles, Send, HeartHandshake, CheckCircle2
 } from 'lucide-react'
-import { translations, type Lang } from './translations'
 
 type Page = 'home' | 'about' | 'vedas' | 'curriculum' | 'admissions' | 'acharyas' | 'activities' | 'donations' | 'contact'
+
+const siteText = {
+  nav: ['Home', 'About Us', 'Vedas & Shakhas', 'Curriculum', 'Student Life', 'Gallery', 'Donations & Support', 'Admissions', 'Contact'],
+  institute: 'वागीश वेदविज्ञान संस्था',
+  pageHome: 'Home',
+  pageVedas: 'Vedas & Shakhas',
+  pageContact: 'Contact',
+  eyebrow: 'वैदिक ज्ञान · संस्कृत विद्या · गुरु-शिष्य परंपरा',
+  blessing: '॥ श्रीगुरुभ्यो नमः ॥',
+  heroTitle: 'वेदविद्येचे अध्ययन, जतन आणि संवर्धन',
+  heroText: 'प्राचीन श्रुतीपरंपरेचा आदर राखून वेदाध्ययन आणि संस्कृतविद्येचा प्रसार करण्यासाठी गुरुकुल पद्धतीने समर्पित पारंपारिक पाठशाळा.',
+  admission: 'Enquire About Admission',
+  courses: 'Explore Courses',
+  aboutLabel: 'आमच्या पाठशाळेविषयी',
+  aboutTitle: 'परंपरेतून ज्ञानाकडे',
+  aboutText: 'वागीश वेदविज्ञान संस्था ही वेदाध्ययन, संस्कृतविद्या आणि पारंपारिक भारतीय ज्ञानपरंपरेच्या संवर्धनासाठी समर्पित आहे. आचार्यांच्या मार्गदर्शनाखाली विद्यार्थ्यांना वेदपाठ, स्वरशुद्धी, उच्चारशुद्धी आणि स्वाध्यायाची संधी उपलब्ध करून देणे हे आमचे उद्दिष्ट आहे.',
+  studyLabel: 'आमचे अध्ययनक्षेत्र',
+  studyTitle: 'वेद आणि शाखांचा परिचय',
+  vedasIntroTitle: 'परंपरेतून ज्ञानाकडे – वागीश',
+  vedasQualities: ['स्वरशुद्धी', 'एकाग्रता', 'शुद्ध उच्चारयुक्त', 'संस्कार'],
+  studies: [
+    { name: 'ऋग्वेद', desc: 'ऋग्वेद संहिता, पदक्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['ऋग्वेद संहिता', 'पदक्रमपाठ', 'श्रौत', 'स्मार्त विषयांचे अध्ययन'] },
+    { name: 'यजुर्वेद – मैत्रायणी शाखा', desc: 'मैत्रायणी संहिता, पदपाठ, क्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['मैत्रायणी संहिता', 'पदपाठ', 'क्रमपाठ', 'श्रौत व स्मार्त विषयांचे अध्ययन'] },
+    { name: 'अथर्ववेद', desc: 'अथर्ववेद संहिता आणि श्रौत व स्मार्त प्रयोगांचे अध्ययन.', topics: ['संहिता', 'श्रौत व स्मार्त प्रयोगांचे अध्ययन'] }
+  ],
+  goalsLabel: 'आमची उद्दिष्टे',
+  goalsTitle: 'ज्ञानपरंपरेचे जतन',
+  goals: ['वैदिक पाठपरंपरेचे जतन व संवर्धन.', 'विद्यार्थ्यांमध्ये शुद्ध उच्चार, शिस्त आणि स्वाध्यायाची आवड निर्माण करणे.', 'संस्कृत व पारंपारिक शास्त्रज्ञानाच्या अध्ययनाला प्रोत्साहन देणे.', 'गुरु-शिष्य परंपरेतील ज्ञान पुढील पिढीपर्यंत पोहोचवणे.'],
+  learnMore: 'Learn More',
+  admissionTitle: 'वेदाध्ययनासाठी संपर्क साधा',
+  admissionText: 'प्रवेशपात्रता, अभ्यासक्रम, शुल्क आणि उपलब्ध सुविधांबाबत अधिक माहितीसाठी पाठशाळेशी संपर्क साधा.',
+  contactTitle: 'Contact Information',
+  contactText: 'प्रवेश आणि अभ्यासक्रमाबाबत चौकशी करण्यासाठी आम्हाला संपर्क करा.',
+  contactPerson: 'संपर्क व्यक्ती',
+  phone: 'दूरध्वनी',
+  address: 'पत्ता',
+  email: 'ई-मेल',
+  addressValue: 'जैन मंदिराजवळ, कासबा भूम, महाराष्ट्र – ४१३५०४',
+  emailValue: 'vvvs.2062024@gmail.com',
+  contactPeople: 'गणेश वैद्य / अमृता वैद्य',
+  footerText: 'वैदिक ज्ञान, संस्कृत विद्या आणि गुरु-शिष्य परंपरेच्या संवर्धनासाठी समर्पित.',
+  footerLinks: 'Quick Links',
+  allRights: 'सर्व हक्क राखीव.',
+  formName: 'विद्यार्थ्याचे नाव',
+  contactFormName: 'Your Name',
+  contactFormPhone: 'Phone Number',
+  contactFormMessage: 'Message',
+  formPhone: 'मोबाईल क्रमांक',
+  formCourse: 'अभ्यासक्रम निवडा',
+  formMessage: 'संदेश',
+  send: 'Submit Enquiry',
+  contactFormTitle: 'Contact Us',
+  contactFormIntro: 'Fill in the details below to send us a message.',
+  contactSend: 'Send Message',
+  contactFormSuccess: 'Your message has not been sent. Please call the institute to get in touch.',
+  formNote: 'हा नमुना अर्ज आहे. चौकशी पाठवण्यासाठी तांत्रिक व्यवस्था जोडणे आवश्यक आहे.',
+  pageAbout: 'About Us',
+  pageAboutText: 'या विभागात पाठशाळेची स्थापना, इतिहास, संस्थापक, गुरुपरंपरा आणि भविष्यातील योजनांविषयी माहिती दिली आहे.',
+  history: [
+    'या पाठशाळेची सुरुवात आहिताग्नी गवामयनसंवत्सर सत्रयाजी श्री नारायण गोविंद काळे, आहिताग्नी वेदमूर्ती विजय नारायण मणेरीकर आणि षट्शाखाध्यायी वेदमूर्ती जी. परमेश्वर दीक्षित या गुरुजनांच्या प्रेरणेतून झाली.',
+    'पाठशाळेची स्थापना इ. स. २०२४ साली झाली. आपल्या पाठशाळेत गुरुकुल पद्धतीने वेदाध्ययन केले जाते.'
+  ],
+  historyTitle: 'History',
+  pageVedasText: 'वेदशाखा आणि त्यांच्या अध्ययनपरंपरेची माहिती.',
+  pageCurriculum: 'Curriculum',
+  pageCurriculumText: 'वेदशास्त्र आणि ज्योतिषशास्त्रातील अध्ययनविषय.',
+  curriculum: [
+    { name: 'वेदशास्त्र', desc: 'वेदसंहिता, वेदपाठ, स्वरशुद्धी आणि वैदिक मंत्रांच्या अर्थाचा अभ्यास.', topics: [
+      { name: 'वेदपाठ', desc: 'संहितापाठ आणि संबंधित पारंपरिक पाठपद्धती.' },
+      { name: 'स्वर व उच्चार', desc: 'आचार्यांच्या मार्गदर्शनाखाली श्रवण व अभ्यास.' },
+      { name: 'संस्कृत', desc: 'देवनागरी वाचन, शब्दार्थ आणि आवश्यक व्याकरण.' },
+      { name: 'शास्त्राध्ययन', desc: 'संस्थेत उपलब्ध असलेले संबंधित ग्रंथ व विषय.' },
+      { name: 'मूल्यमापन', desc: 'पाठांतर, मौखिक परीक्षा आणि प्रगतीचा आढावा.' }
+    ] },
+    { name: 'ज्योतिषशास्त्र', desc: 'वेदांग ज्योतिषाची मूलतत्त्वे, कालगणना, नक्षत्रे आणि पंचांगाचा परिचय.', topics: [
+      { name: 'ज्योतिष प्रबोध', desc: 'ग्रह, राशी, नक्षत्र आणि पंचांग यांसारख्या ज्योतिषशास्त्रातील मूलभूत संकल्पनांचा परिचय.' },
+      { name: 'ज्योतिष प्राज्ञ', desc: 'जन्मकुंडली, भाव आणि ग्रहस्थिती यांचा अभ्यास व प्राथमिक फलितविचार.' },
+      { name: 'ज्योतिष विशारद', desc: 'दशा, गोचर आणि कुंडलीतील योगांचा सखोल अभ्यास व फलितविचार.' }
+    ] }
+  ],
+  pageAdmissions: 'Admissions',
+  admissionSteps: ['प्रवेश चौकशी अर्ज भरा.', 'पाठशाळेच्या कार्यालयाशी संपर्क साधा.', 'आचार्य किंवा व्यवस्थापनाशी चर्चा करा.', 'आवश्यक कागदपत्रे व पात्रता तपासून प्रवेश निश्चित करा.'],
+  pageActivities: 'Gallery',
+  activityText: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरांचे प्रत्यक्ष कार्यक्रमानंतर दिनांकासह वृत्त प्रसिद्ध करावे.',
+  pageDonations: 'Donations & Support',
+  donationText: 'अन्नदान, ग्रंथदान, विद्यार्थी साहाय्य आणि पायाभूत सुविधांच्या विकासासाठी आपण सहकार्य करू शकता. अधिकृत देणगी पद्धती आणि लागू करसवलतींची माहिती पडताळल्यानंतरच येथे प्रसिद्ध केली जाईल.',
+  pageAcharyas: 'Student Life',
+  acharyaText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन जीवनात संध्या वंदन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
+  viewDetails: 'View Details',
+  courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
+  selectCourse: 'अभ्यासक्रम निवडा',
+  galleryNote: 'वेदाध्ययन, विद्यार्थी उपक्रम आणि संस्थेतील कार्यक्रमांच्या छायाचित्रांची झलक.'
+} as const
 
 const images = {
   hero: 'https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=1800&q=85',
@@ -16,7 +108,7 @@ const images = {
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
 
-const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'admissions', 'acharyas', 'activities', 'donations', 'contact']
+const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
 const basePath = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, '')
 const pageFromPath = (): Page => {
   const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '')
@@ -25,12 +117,10 @@ const pageFromPath = (): Page => {
 }
 
 export default function App() {
-  const lang: Lang = 'mr'
   const [page, setPage] = useState<Page>(pageFromPath)
   const [menuOpen, setMenuOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const t = translations[lang]
-
+  const t = siteText
   useEffect(() => {
     const onPopState = () => { setPage(pageFromPath()); setMenuOpen(false) }
     window.addEventListener('popstate', onPopState)
@@ -38,10 +128,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    localStorage.setItem('vagish-language', lang)
-    document.documentElement.lang = lang
-    document.title = `${t.institute} | ${lang === 'mr' ? 'वेदविद्येचे जतन' : 'Vedic Learning'}`
-  }, [lang, t.institute])
+    document.documentElement.lang = 'mr'
+    document.title = `${t.institute} | वेदविद्येचे जतन`
+  }, [t.institute])
 
   const go = (target: Page) => {
     if (page !== target) window.history.pushState({}, '', `${import.meta.env.BASE_URL}${target === 'home' ? '' : target}`)
@@ -52,7 +141,7 @@ export default function App() {
   }
 
   const navPages = pageKeys
-  const navLabels = ['Home', 'About Us', 'Vedas & Shakhas', 'Curriculum', 'Admissions', 'Acharyas & Student Life', 'Activities', 'Donations & Support', 'Contact']
+  const navLabels = t.nav
 
   return (
     <div className="site-shell">
@@ -71,10 +160,12 @@ export default function App() {
             {navPages.map((p, i) => (
               <button key={p} className={`nav-link ${page === p ? 'active' : ''}`} onClick={() => go(p)}>{navLabels[i]}</button>
             ))}
-            <button className="mobile-admission" onClick={() => go('admissions')}>Enquire About Admission</button>
+            <div className="mobile-header-actions">
+              <button className="mobile-donation" onClick={() => go('donations')}>Donate</button>
+            </div>
           </nav>
           <div className="header-actions">
-            <button className="header-cta" onClick={() => go('admissions')}>Enquire About Admission<ArrowUpRight size={15} /></button>
+            <button className="header-cta donation-cta" onClick={() => go('donations')}>Donate<HeartHandshake size={14} /></button>
             <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
@@ -92,28 +183,28 @@ export default function App() {
                 <h1>{t.heroTitle}</h1>
                 <p>{t.heroText}</p>
                 <div className="hero-actions">
-                  <button className="button button-gold" onClick={() => go('admissions')}>Enquire About Admission<ArrowUpRight size={17} /></button>
-                  <button className="button button-outline" onClick={() => go('curriculum')}>Explore Courses<ArrowRight size={17} /></button>
+                  <button className="button button-gold" onClick={() => go('admissions')}>{t.admission}<ArrowUpRight size={17} /></button>
+                  <button className="button button-outline" onClick={() => go('curriculum')}>{t.courses}<ArrowRight size={17} /></button>
                 </div>
-                <div className="hero-note"><span className="note-icon"><Sparkles size={17} /></span><span>{lang === 'mr' ? 'श्रुतीपरंपरेचा आदर · ज्ञानाचा अखंड प्रवाह' : 'Honouring oral tradition · Keeping knowledge alive'}</span></div>
+                <div className="hero-note"><span className="note-icon"><Sparkles size={17} /></span><span>श्रुतीपरंपरेचा आदर · ज्ञानाचा अखंड प्रवाह</span></div>
               </div>
             </div>
-            <div className="hero-bottom"><div className="container hero-bottom-inner"><span>{lang === 'mr' ? 'परंपरा • साधना • ज्ञान' : 'Tradition • Practice • Knowledge'}</span><span>01 / 04</span></div></div>
+            <div className="hero-bottom"><div className="container hero-bottom-inner"><span>परंपरा • साधना • ज्ञान</span><span>०१ / ०४</span></div></div>
           </section>
 
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src={images.manuscript} alt={lang === 'mr' ? 'प्राचीन ग्रंथ आणि हस्तलिखिते' : 'Ancient books and manuscripts'} />
-                <div className="image-caption"><span className="caption-symbol">ॐ</span><span>{lang === 'mr' ? 'ज्ञानपरंपरेचा वारसा' : 'A legacy of knowledge'}</span></div>
-                <div className="vertical-label">{lang === 'mr' ? 'सनातन विद्या' : 'TIMELESS WISDOM'}</div>
+                <img src={images.manuscript} alt="प्राचीन ग्रंथ आणि हस्तलिखिते" />
+                <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
+                <div className="vertical-label">सनातन विद्या</div>
               </div>
               <div className="intro-copy">
                 <div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div>
                 <h2>{t.aboutTitle}</h2>
                 <p className="lead">{t.aboutText}</p>
-                <div className="intro-quote"><Quote size={23} /><p>{lang === 'mr' ? 'विद्या ही केवळ अभ्यास नसून ती जीवनाला दिशा देणारी साधना आहे.' : 'Learning is more than study; it is a practice that gives direction to life.'}</p></div>
-                <button className="text-link" onClick={() => go('about')}>Learn More<ArrowRight size={17} /></button>
+                <div className="intro-quote"><Quote size={23} /><p>विद्या ही केवळ अभ्यास नसून ती जीवनाला दिशा देणारी साधना आहे.</p></div>
+                <button className="text-link" onClick={() => go('about')}>{t.learnMore}<ArrowRight size={17} /></button>
               </div>
             </div>
           </section>
@@ -123,41 +214,41 @@ export default function App() {
               <div className="section-heading centered">
                 <div className="eyebrow"><span className="eyebrow-line" />{t.studyLabel}<span className="eyebrow-line" /></div>
                 <h2>{t.studyTitle}</h2>
-                <p>{lang === 'mr' ? 'प्रत्येक शाखेची वैशिष्ट्ये जाणून घ्या.' : 'Discover the distinct traditions and learning areas.'}</p>
+                <p>प्रत्येक शाखेची वैशिष्ट्ये जाणून घ्या.</p>
               </div>
               <div className="study-grid">
                 {t.studies.map((study, i) => {
-                  const Icon = [ScrollText, BookOpen, GraduationCap, Sparkles][i]
+                  const Icon = [ScrollText, BookOpen, GraduationCap][i]
                   return <article className="study-card" key={study.name}>
                     <div className="study-card-top"><span className="card-number">0{i + 1}</span><span className="study-icon"><Icon size={23} strokeWidth={1.5} /></span></div>
                     <h3>{study.name}</h3><p>{study.desc}</p>
-                    <button className="card-link" onClick={() => go('vedas')}>View Details<ArrowUpRight size={16} /></button>
+                    <button className="card-link" onClick={() => go('vedas')}>{t.viewDetails}<ArrowUpRight size={16} /></button>
                   </article>
                 })}
               </div>
-              <p className="availability-note">{lang === 'mr' ? '* प्रत्यक्ष उपलब्ध अध्यापन व संदर्भसाहित्याची माहिती संस्थेकडून निश्चित करून भरावी.' : '* Course and study material availability may change; contact the पाठशाळा for current details.'}</p>
+              <p className="availability-note">* प्रत्यक्ष उपलब्ध अध्यापन व संदर्भसाहित्याची माहिती संस्थेकडून निश्चित करून भरावी.</p>
             </div>
           </section>
 
           <section className="mission section-pad">
-            <div className="mission-image"><img src={images.temple} alt={lang === 'mr' ? 'भारतीय मंदिर स्थापत्य' : 'Indian temple architecture'} /></div>
+            <div className="mission-image"><img src={images.temple} alt="भारतीय मंदिर स्थापत्य" /></div>
             <div className="mission-content">
               <div className="eyebrow light"><span className="eyebrow-line" />{t.goalsLabel}</div>
               <h2>{t.goalsTitle}</h2>
               <ul>{t.goals.map((goal, i) => <li key={goal}><span className="goal-check"><CheckCircle2 size={18} /></span><span>{goal}</span></li>)}</ul>
-              <button className="button button-gold" onClick={() => go('about')}>Learn More<ArrowRight size={16} /></button>
+              <button className="button button-gold" onClick={() => go('about')}>{t.learnMore}<ArrowRight size={16} /></button>
             </div>
           </section>
 
           <section className="admission-band">
             <div className="container admission-band-inner">
-              <div><div className="eyebrow light"><span className="eyebrow-line" />{lang === 'mr' ? 'प्रवेश चौकशी' : 'ADMISSIONS'}</div><h2>{t.admissionTitle}</h2><p>{t.admissionText}</p></div>
-              <button className="button button-light" onClick={() => go('admissions')}>Enquire About Admission<ArrowUpRight size={17} /></button>
+              <div><div className="eyebrow light"><span className="eyebrow-line" />प्रवेश चौकशी</div><h2>{t.admissionTitle}</h2><p>{t.admissionText}</p></div>
+              <button className="button button-light" onClick={() => go('admissions')}>{t.admission}<ArrowUpRight size={17} /></button>
             </div>
           </section>
         </>
       ) : (
-        <InnerPage page={page} lang={lang} t={t} go={go} submitted={submitted} setSubmitted={setSubmitted} />
+        <InnerPage page={page} t={t} go={go} submitted={submitted} setSubmitted={setSubmitted} />
       )}
 
       <footer className="footer">
@@ -165,90 +256,205 @@ export default function App() {
           <div className="footer-brand">
             <div className="footer-logo"><img src="/vagish-logo.jpeg" alt="वागीश वेद विज्ञान संस्था" /></div>
             <h3>वागीश वेदविज्ञान संस्था</h3><p>|| स्वाध्यायान्मा प्रमदः ||</p>
+            <div className="footer-actions">
+              <button className="button button-gold" onClick={() => go('donations')}>Donations &amp; Support<ArrowUpRight size={15} /></button>
+              <button className="button button-light" onClick={() => go('admissions')}>{t.admission}<ArrowUpRight size={15} /></button>
+            </div>
           </div>
-          <div className="footer-nav"><h4>Quick Links</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
-          <div className="footer-contact"><h4>Contact Information</h4><p><Phone size={16} /> <span>94213 59612</span></p><p><MapPin size={16} /> <span>{t.addressValue}</span></p><p><Mail size={16} /> <span>{t.emailValue}</span></p></div>
+          <div className="footer-nav"><h4>{t.footerLinks}</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
+          <div className="footer-contact"><h4>{t.contactTitle}</h4><p><Phone size={16} /> <span><a href="tel:+919420028961">+91 9420028961</a></span></p><p><MapPin size={16} /> <span>{t.addressValue}</span></p><p><Mail size={16} /> <span>{t.emailValue}</span></p></div>
         </div>
-        <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Date().getFullYear()} {t.institute}. All Rights Reserved</span><span>श्रद्धा • संस्कृती • अध्ययन</span></div></div>
+        <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Date().getFullYear()} Vagish Vedic Science Institute. All rights reserved.</span><span>श्रद्धा • संस्कृती • अध्ययन</span></div></div>
       </footer>
       <button className="floating-contact" aria-label="Contact" onClick={() => go('contact')}><Phone size={19} /></button>
     </div>
   )
 }
 
-function InnerPage({ page, lang, t, go, submitted, setSubmitted }: {
-  page: Page; lang: Lang; t: typeof translations[Lang]; go: (p: Page) => void;
+function InnerPage({ page, t, go, submitted, setSubmitted }: {
+  page: Page;     t: typeof siteText; go: (p: Page) => void;
   submitted: boolean; setSubmitted: (v: boolean) => void
 }) {
   const titleMap: Record<Page, string> = {
-    home: 'Home', about: 'About Us', vedas: 'Vedas & Shakhas', curriculum: 'Curriculum',
-    admissions: 'Admissions', acharyas: 'Acharyas & Student Life', activities: 'Activities',
-    donations: 'Donations & Support', contact: 'Contact'
+    home: t.pageHome, about: t.pageAbout, vedas: t.pageVedas, curriculum: t.pageCurriculum,
+    admissions: t.pageAdmissions, acharyas: t.pageAcharyas, activities: t.pageActivities,
+    donations: t.pageDonations, contact: t.pageContact
   }
   const introMap: Record<Page, string> = {
-    home: t.heroText, about: t.pageAboutText, vedas: t.pageAboutText, curriculum: t.pageAboutText,
+    home: t.heroText, about: t.pageAboutText, vedas: t.pageVedasText, curriculum: t.pageCurriculumText,
     admissions: t.admissionText, acharyas: t.acharyaText, activities: t.activityText,
     donations: t.donationText, contact: t.contactText
   }
-  const isForm = page === 'admissions' || page === 'contact'
   return <main className="inner-page">
     <section className="page-hero"><div className="container"><div className="eyebrow light"><span className="eyebrow-line" />{t.institute}</div><h1>{titleMap[page]}</h1><p>{introMap[page]}</p><div className="breadcrumbs"><button onClick={() => go('home')}>Home</button><span>/</span><span>{titleMap[page]}</span></div></div></section>
     <section className="section-pad inner-content"><div className="container">
-      {page === 'about' && <div className="content-two-col"><img className="content-image" src={images.learning} alt={lang === 'mr' ? 'अध्ययन आणि ग्रंथ' : 'Study and books'} /><div><div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div><h2>{t.aboutTitle}</h2><p className="lead">{t.aboutText}</p><h3>{lang === 'mr' ? 'ध्येय व उद्दिष्टे' : 'Vision and Objectives'}</h3><ul className="check-list">{t.goals.map(x => <li key={x}><CheckCircle2 size={18}/>{x}</li>)}</ul></div></div>}
-      {page === 'about' && <InstituteInformation />}
-      {page === 'vedas' && <div className="detail-grid">{t.studies.map((s, i) => <article className="detail-card" key={s.name}><span className="detail-number">0{i+1}</span><h2>{s.name}</h2><p>{s.desc}</p><h4>{lang === 'mr' ? 'या विभागात' : 'About this study area'}</h4><p>{lang === 'mr' ? 'परिचय, संहितेची रचना, पाठपद्धती, संबंधित ग्रंथ, अभ्यासाची पातळी आणि उपलब्ध संदर्भसाहित्य.' : 'Explore the tradition, structure, recitation methods, and related texts for this area of study.'}</p></article>)}</div>}
-      {page === 'curriculum' && <div className="curriculum-list">{t.curriculum.map(([name, desc], i) => <article className="curriculum-row" key={name}><span className="curriculum-icon">{i+1}</span><div><h3>{name}</h3><p>{desc}</p></div><BookOpen size={22} /></article>)}<p className="notice">{lang === 'mr' ? 'अभ्यासक्रमाचा कालावधी, तास, परीक्षा व प्रमाणपत्राची माहिती प्रत्यक्ष व्यवस्थेनुसार भरावी.' : 'Course schedules and assessment details may vary. Contact the institute for current information.'}</p></div>}
-      {page === 'admissions' && <div className="admission-layout"><div><div className="eyebrow"><span className="eyebrow-line" />{lang === 'mr' ? 'प्रवेशाचे टप्पे' : 'HOW TO APPLY'}</div><h2>{lang === 'mr' ? 'प्रवेश कसा घ्यावा?' : 'Admission Process'}</h2><div className="steps">{t.admissionSteps.map((step, i) => <div className="step" key={step}><span>{`0${i+1}`}</span><p>{step}</p></div>)}</div><p className="notice">{lang === 'mr' ? 'वयोमर्यादा, शुल्क, शिष्यवृत्ती व निवासव्यवस्थेची माहिती संस्थेकडून निश्चित करावी.' : 'Confirm age requirements, fees, scholarships, and accommodation details with the institution.'}</p></div><EnquiryForm lang={lang} t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
-      {page === 'acharyas' && <div className="content-two-col"><img className="content-image" src={images.books} alt={lang === 'mr' ? 'ग्रंथ आणि अध्ययन साहित्य' : 'Books and study materials'} /><div><div className="eyebrow"><span className="eyebrow-line" />{t.pageAcharyas}</div><h2>{lang === 'mr' ? 'गुरु-शिष्य परंपरा' : 'The गुरु–शिष्य परंपरा'}</h2><p className="lead">{t.acharyaText}</p><p className="notice">{lang === 'mr' ? 'आचार्यांची नावे, परिचय आणि छायाचित्रे त्यांच्या संमतीनंतरच प्रकाशित करावीत.' : 'For details about the आचार्य and student life, please contact the institute.'}</p></div></div>}
-      {page === 'activities' && <div><div className="gallery-grid">{[images.hero, images.learning, images.books, images.temple].map((img, i) => <div className="gallery-item" key={img}><img src={img} alt={`${t.pageActivities} ${i+1}`} /><span>{[lang === 'mr' ? 'वेदाध्ययन' : 'Vedic learning', lang === 'mr' ? 'स्वाध्याय' : 'Self-study', lang === 'mr' ? 'ग्रंथपरंपरा' : 'Scriptural tradition', lang === 'mr' ? 'संस्कृती' : 'Culture'][i]}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
-      {page === 'donations' && <div className="donation-grid">{[
-        [lang === 'mr' ? 'अन्नदान' : 'Annadan', lang === 'mr' ? 'विद्यार्थ्यांच्या भोजनव्यवस्थेसाठी सहकार्य.' : 'Support meal arrangements for students.'],
-        [lang === 'mr' ? 'ग्रंथदान' : 'Granthadan', lang === 'mr' ? 'वेद, संस्कृत व शास्त्रविषयक ग्रंथांचे दान.' : 'Donate Vedic, Sanskrit, and scripture books.'],
-        [lang === 'mr' ? 'विद्यार्थी साहाय्य' : 'Student Support', lang === 'mr' ? 'विद्यार्थ्यांच्या अध्ययनासाठी मदत.' : 'Help students with their educational needs.'],
-        [lang === 'mr' ? 'पायाभूत सुविधा' : 'Infrastructure', lang === 'mr' ? 'अध्ययन व इतर सुविधांच्या विकासासाठी सहकार्य.' : 'Support learning facilities and infrastructure.']
-      ].map(([name, desc], i) => <article className="donation-card" key={name}><HeartHandshake size={27}/><h3>{name}</h3><p>{desc}</p></article>)}<p className="notice full-width">{t.donationText}</p></div>}
-      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><UsersRound size={19}/></span><div><small>{t.contactPerson}</small><strong>{t.contactPeople}</strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>{t.phone}</small><strong>94213 59612</strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong>{t.addressValue}</strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong>{t.emailValue}</strong></div></div></div><EnquiryForm lang={lang} t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'about' && <div className="about-page">
+        <section className="about-overview">
+          <div className="about-image-wrap">
+            <img src={images.learning} alt="वेदाध्ययन आणि ग्रंथ" />
+            <span>गुरुकुल पद्धतीने वेदाध्ययन</span>
+          </div>
+          <div className="about-copy">
+            <div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div>
+            <h2>{t.aboutTitle}</h2>
+            <p className="lead">{t.aboutText}</p>
+            <h3>ध्येय व उद्दिष्टे</h3>
+            <ul className="about-goals">{t.goals.map((goal, i) => <li key={goal}>
+              <span>{`०${i + 1}`}</span><p>{goal}</p>
+            </li>)}</ul>
+          </div>
+        </section>
+        <div className="about-details">
+          <InstituteInformation />
+          <section className="institute-information about-history">
+            <div className="institute-facts">
+              <span className="about-year">स्थापना · २०२४</span>
+              <h2>{t.historyTitle}</h2>
+              {t.history.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </section>
+        </div>
+      </div>}
+      {page === 'vedas' && <div className="vedas-page">
+        <section className="vedas-overview">
+          <div className="eyebrow"><span className="eyebrow-line" />अध्ययनपरंपरा</div>
+          <h2>{t.vedasIntroTitle}</h2>
+          <p>{t.pageVedasText}</p>
+          <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
+        </section>
+        <div className="vedas-study-grid">{t.studies.map((study, i) => {
+          const studyImages = [images.manuscript, images.books, images.temple]
+          const imageAlt = ['वेदसंहितेचा अभ्यास', 'वैदिक ग्रंथ आणि अध्ययन', 'वैदिक परंपरेतील अध्ययन']
+          return <article className="vedas-study-card" key={study.name}>
+            <div className="vedas-study-image">
+              <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />
+              <span className="vedas-study-number">{`०${i + 1}`}</span>
+            </div>
+            <div className="vedas-study-content">
+              <h3>{study.name}</h3>
+              <p>{study.desc}</p>
+              <ul className="vedas-topics">{study.topics.map((topic) => <li key={topic}><CheckCircle2 size={17}/>{topic}</li>)}</ul>
+            </div>
+          </article>
+        })}</div>
+      </div>}
+      {page === 'curriculum' && <div className="curriculum-list curriculum-grid">
+        {t.curriculum.map(({ name, desc, topics }) => <section className="curriculum-group" key={name}>
+          <h2>{name}</h2>
+          <p className="curriculum-group-description">{desc}</p>
+          {topics.map((topic, i) => <article className="curriculum-row" key={topic.name}>
+            <span className="curriculum-icon">{i + 1}</span>
+            <div><h3>{topic.name}</h3>{topic.desc && <p>{topic.desc}</p>}</div>
+            <BookOpen size={22} />
+          </article>)}
+        </section>)}
+        <p className="notice">अभ्यासक्रमाचा कालावधी, तास, परीक्षा व प्रमाणपत्राची माहिती प्रत्यक्ष व्यवस्थेनुसार भरावी.</p>
+      </div>}
+      {page === 'admissions' && <div className="admission-layout"><div><div className="eyebrow"><span className="eyebrow-line" />प्रवेशाचे टप्पे</div><h2>प्रवेश कसा घ्यावा?</h2><div className="steps">{t.admissionSteps.map((step, i) => <div className="step" key={step}><span>{`०${i+1}`}</span><p>{step}</p></div>)}</div><p className="notice">वयोमर्यादा, शुल्क, शिष्यवृत्ती व निवासव्यवस्थेची माहिती संस्थेकडून निश्चित करावी.</p></div><EnquiryForm type="admission" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'acharyas' && <div className="student-life">
+        <div className="student-life-heading">
+          <div className="eyebrow"><span className="eyebrow-line" />{t.pageAcharyas}</div>
+          <h2>शिष्यांची दिनचर्या</h2>
+          <p className="lead">{t.acharyaText}</p>
+        </div>
+        <div className="student-life-grid">
+          {[
+            { name: 'प्रातः संध्या वंदन', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.png', alt: 'प्रातः संध्या वंदन करताना विद्यार्थी' },
+            { name: 'अर्घ्य आणि जप', desc: 'मंत्रोच्चारासह अर्घ्य अर्पण आणि जप केला जातो.', image: '/student-life-arghya-jap.png', alt: 'शिष्य अर्घ्य अर्पण करताना' },
+            { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.png', alt: 'अग्निकार्य करताना शिष्य' },
+            { name: 'वेदाध्ययन', desc: 'गुरुजनांच्या मार्गदर्शनाखाली वेदमंत्रांचे पठण आणि अध्ययन केले जाते.', image: '/student-life-vedadhyayan.png', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
+          ].map((activity, i) => <article className="student-life-card" key={activity.name}>
+            <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" /></div>
+            <div className="student-life-card-copy"><span>{`०${i + 1}`}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
+          </article>)}
+        </div>
+        <p className="notice student-life-note">टीप: भोजन आणि निवासव्यवस्थेची सोय आहे.</p>
+      </div>}
+      {page === 'activities' && <div><div className="gallery-grid">{[
+        { image: '/gallery-submission-1.png', caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
+        { image: '/gallery-submission-2.png', caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन' },
+        { image: '/gallery-submission-3.png', caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
+        { image: '/gallery-submission-4.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
+        { image: '/gallery-submission-5.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
+        { image: '/gallery-submission-6.png', caption: 'अग्निकार्य', alt: 'अग्निकार्य करताना विद्यार्थी' },
+        { image: '/gallery-submission-8.png', caption: 'प्रार्थना', alt: 'प्रार्थना करताना विद्यार्थी' }
+      ].map(({ image, caption, alt }) => <div className="gallery-item" key={image}><img src={image} alt={alt} loading="lazy" /><span>{caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
+      {page === 'donations' && <div className="donation-page">
+        <div className="donation-section-heading">
+          <div className="eyebrow"><span className="eyebrow-line" />Ways to Support</div>
+          <h2>Your support helps sustain learning and tradition</h2>
+          <p>Choose an area where you would like to contribute.</p>
+          <button className="button button-maroon donation-enquiry" onClick={() => go('admissions')}>Enquiry<ArrowUpRight size={15}/></button>
+        </div>
+        <div className="donation-grid">{[
+          ['अन्नदान', 'विद्यार्थ्यांच्या भोजनव्यवस्थेसाठी सहकार्य.'],
+          ['ग्रंथदान', 'वेद, संस्कृत व शास्त्रविषयक ग्रंथांचे दान.'],
+          ['विद्यार्थी साहाय्य', 'विद्यार्थ्यांच्या अध्ययनासाठी मदत.'],
+          ['पायाभूत सुविधा', 'अध्ययन व इतर सुविधांच्या विकासासाठी सहकार्य.']
+        ].map(([name, desc], i) => <article className="donation-card" key={name}>
+          <span className="donation-card-number">0{i + 1}</span>
+          <span className="donation-card-icon"><HeartHandshake size={24}/></span>
+          <h3>{name}</h3>
+          <p>{desc}</p>
+        </article>)}</div>
+        <section className="supplies-callout">
+          <div className="supplies-icon"><HeartHandshake size={30}/></div>
+          <div className="supplies-copy">
+            <div className="eyebrow"><span className="eyebrow-line" />Beyond Financial Donations</div>
+            <h2>Help support families across India</h2>
+            <p>We welcome contributions beyond financial donations. We are collecting supplies to help families across India. For the current list of items needed or to coordinate a supplies donation, write to us.</p>
+          </div>
+          <a className="button button-maroon supplies-link" href="mailto:vvvs.2062024@gmail.com">
+            Write to us <ArrowUpRight size={16}/>
+          </a>
+        </section>
+        <div className="donation-info-grid">
+          <article className="donation-info-card donation-tax">
+            <span className="donation-info-label">Tax Benefits</span>
+            <h3>Give with confidence</h3>
+            <p>वागीश वेदविज्ञान संस्था is FCRA approved non-profit organisation. Your contributions are eligible for tax benefit under section 80G.</p>
+          </article>
+          <article className="donation-info-card">
+            <span className="donation-info-label">Get in touch</span>
+            <h3>Donation Contact Details</h3>
+            <p>गणेश वैद्य - <a href="tel:+919420028961">+91 9420028961</a></p>
+            <p>अमृता वैद्य - <a href="tel:+9194200287222">+91 94200287222</a></p>
+            <p>Email - <a href="mailto:vvvs.2062024@gmail.com">vvvs.2062024@gmail.com</a></p>
+          </article>
+        </div>
+      </div>}
+      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 9420028961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+9194200287222">+91 94200287222</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong>{t.addressValue}</strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong>{t.emailValue}</strong></div></div><div className="contact-map"><h3>Location</h3><iframe title="Map showing the institute location near Jain Mandir, Kasaba Bhoom" src="https://www.google.com/maps?q=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
     </div></section>
   </main>
 }
 
 function InstituteInformation() {
   return <section className="institute-information" aria-label="संस्थेची माहिती">
-    <div className="student-count-card">
-      <span>वेदपाठशाळा</span>
-      <strong>८</strong>
-      <p>संस्थेतील एकूण विद्यार्थी</p>
-    </div>
-    <div className="institute-motto">
-      <span>संस्थेचे ब्रीदवाक्य</span>
-      <h2>“वेदो खिलो धर्म मूलम्”</h2>
-    </div>
     <div className="institute-facts">
       <h2>संस्थेची वैशिष्ट्ये</h2>
       <p>संस्थेत प्रामुख्याने वेदपाठशाळा आणि ज्योतिषाचे शिक्षण दिले जाते.</p>
       <ul>
-        <li>वेदपाठशाळेत एकूण ८ कुमारवयीन विद्यार्थी शिक्षण घेत आहेत.</li>
         <li>विद्यार्थ्यांना शालेय शिक्षणासह वेदपाठशाळेत वेदाध्ययनही दिले जाते.</li>
-        <li>चार प्रमुख वेद म्हणजे ऋग्वेद, यजुर्वेद, सामवेद आणि अथर्ववेद.</li>
         <li>ऋग्वेदी आणि यजुर्वेदी शाखा वेदपरंपरेचा भाग आहेत. भारतातील काही शाखा दुर्मिळ आहेत. मैत्रायणी ही यजुर्वेदाची एक शाखा आहे.</li>
       </ul>
     </div>
   </section>
 }
 
-function EnquiryForm({ lang, t, submitted, setSubmitted }: {
-  lang: Lang; t: typeof translations[Lang]; submitted: boolean; setSubmitted: (v: boolean) => void
+function EnquiryForm({ type, t, submitted, setSubmitted }: {
+  type: 'admission' | 'contact'; t: typeof siteText; submitted: boolean; setSubmitted: (v: boolean) => void
 }) {
   const [course, setCourse] = useState('')
+  const isContactForm = type === 'contact'
   return <form className="enquiry-form" onSubmit={e => { e.preventDefault(); setSubmitted(true) }}>
-    <div className="form-heading"><span><Send size={20}/></span><div><h3>{lang === 'mr' ? 'प्रवेश चौकशी अर्ज' : 'Admission Enquiry'}</h3><p>{lang === 'mr' ? 'खालील माहिती भरा' : 'Fill in your details'}</p></div></div>
-    {submitted ? <div className="form-success"><CheckCircle2 size={25}/><strong>{lang === 'mr' ? 'धन्यवाद!' : 'Thank you!'}</strong><p>{lang === 'mr' ? 'तुमची चौकशी पाठवली गेलेली नाही. कृपया फोनवरून संस्थेशी संपर्क साधा.' : 'Your enquiry has not been sent. Please call the institute to get in touch.'}</p></div> : <>
-      <label>{t.formName}<input required placeholder={lang === 'mr' ? 'पूर्ण नाव लिहा' : 'Enter full name'} /></label>
-      <label>{t.formPhone}<input required type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="+91" /></label>
-      <label>{t.formCourse}<select required value={course} onChange={e => setCourse(e.target.value)}><option value="">{t.selectCourse}</option>{t.courseOptions.map(c => <option key={c} value={c}>{c}</option>)}</select></label>
-      <label>{t.formMessage}<textarea rows={3} placeholder={lang === 'mr' ? 'तुमचा संदेश (ऐच्छिक)' : 'Your message (optional)'} /></label>
-      <button className="button button-maroon form-submit" type="submit">Submit Enquiry<ArrowRight size={17}/></button>
-      <p className="form-note">{t.formNote}</p>
+    <div className="form-heading"><span><Send size={20}/></span><div><h3>{isContactForm ? t.contactFormTitle : 'प्रवेश चौकशी अर्ज'}</h3><p>{isContactForm ? t.contactFormIntro : 'खालील माहिती भरा'}</p></div></div>
+    {submitted ? <div className="form-success"><CheckCircle2 size={25}/><strong>धन्यवाद!</strong><p>{isContactForm ? t.contactFormSuccess : 'तुमची चौकशी पाठवली गेलेली नाही. कृपया फोनवरून संस्थेशी संपर्क साधा.'}</p></div> : <>
+      <label>{isContactForm ? t.contactFormName : t.formName}<input required placeholder={isContactForm ? 'Enter your name' : 'पूर्ण नाव लिहा'} /></label>
+      <label>{isContactForm ? t.contactFormPhone : t.formPhone}<input required type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="+91" /></label>
+      {!isContactForm && <label>{t.formCourse}<select required value={course} onChange={e => setCourse(e.target.value)}><option value="">{t.selectCourse}</option>{t.courseOptions.map(c => <option key={c} value={c}>{c}</option>)}</select></label>}
+      <label>{isContactForm ? t.contactFormMessage : t.formMessage}<textarea rows={3} placeholder={isContactForm ? 'Enter your message' : 'तुमचा संदेश (ऐच्छिक)'} /></label>
+      <button className="button button-maroon form-submit" type="submit">{isContactForm ? t.contactSend : t.send}<ArrowRight size={17}/></button>
+      {!isContactForm && <p className="form-note">{t.formNote}</p>}
     </>}
   </form>
 }
