@@ -27,13 +27,13 @@ const siteText = {
   vedasIntroTitle: 'परंपरेतून ज्ञानाकडे – वागीश',
   vedasQualities: ['स्वरशुद्धी', 'एकाग्रता', 'शुद्ध उच्चारयुक्त', 'संस्कार'],
   studies: [
-    { name: 'ऋग्वेद', desc: 'ऋग्वेद संहिता, पदक्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['ऋग्वेद संहिता', 'पदक्रमपाठ', 'श्रौत', 'स्मार्त विषयांचे अध्ययन'] },
+    { name: 'ऋग्वेद', desc: 'ऋग्वेद संहिता, पदक्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['ऋग्वेद संहिता', 'पदपाठ','क्रमपाठ', 'श्रौत', 'स्मार्त विषयांचे अध्ययन'] },
     { name: 'यजुर्वेद – मैत्रायणी शाखा', desc: 'मैत्रायणी संहिता, पदपाठ, क्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['मैत्रायणी संहिता', 'पदपाठ', 'क्रमपाठ', 'श्रौत व स्मार्त विषयांचे अध्ययन'] },
     { name: 'अथर्ववेद', desc: 'अथर्ववेद संहिता आणि श्रौत व स्मार्त प्रयोगांचे अध्ययन.', topics: ['संहिता', 'श्रौत व स्मार्त प्रयोगांचे अध्ययन'] }
   ],
   goalsLabel: 'आमची उद्दिष्टे',
   goalsTitle: 'ज्ञानपरंपरेचे जतन',
-  goals: ['वैदिक पाठपरंपरेचे जतन व संवर्धन.', 'विद्यार्थ्यांमध्ये शुद्ध उच्चार, शिस्त आणि स्वाध्यायाची आवड निर्माण करणे.', 'संस्कृत व पारंपारिक शास्त्रज्ञानाच्या अध्ययनाला प्रोत्साहन देणे.', 'गुरु-शिष्य परंपरेतील ज्ञान पुढील पिढीपर्यंत पोहोचवणे.'],
+  goals: ['वैदिक पाठपरंपरेचे जतन व संवर्धन.', 'विद्यार्थ्यांमध्ये शुद्ध उच्चार, शिस्त आणि स्वाध्यायाची आवड निर्माण करणे.', 'संस्कृत व पारंपारिक शास्त्रांच्या अध्ययनाला प्रोत्साहन देणे.', 'गुरु-शिष्य परंपरेने ज्ञान पुढील पिढीपर्यंत पोहोचवणे.'],
   learnMore: 'Learn More',
   admissionTitle: 'वेदाध्ययनासाठी संपर्क साधा',
   admissionText: 'प्रवेशपात्रता, अभ्यासक्रम, शुल्क आणि उपलब्ध सुविधांबाबत अधिक माहितीसाठी पाठशाळेशी संपर्क साधा.',
@@ -65,8 +65,10 @@ const siteText = {
   pageAbout: 'About Us',
   pageAboutText: 'या विभागात पाठशाळेची स्थापना, इतिहास, संस्थापक, गुरुपरंपरा आणि भविष्यातील योजनांविषयी माहिती दिली आहे.',
   history: [
-    'या पाठशाळेची सुरुवात आहिताग्नी गवामयनसंवत्सर सत्रयाजी श्री नारायण गोविंद काळे, आहिताग्नी वेदमूर्ती विजय नारायण मणेरीकर आणि षट्शाखाध्यायी वेदमूर्ती जी. परमेश्वर दीक्षित या गुरुजनांच्या प्रेरणेतून झाली.',
-    'पाठशाळेची स्थापना इ. स. २०२४ साली झाली. आपल्या पाठशाळेत गुरुकुल पद्धतीने वेदाध्ययन केले जाते.'
+    'वेदविद्येचा पवित्र वारसा जतन करणे, त्याचे संवर्धन करणे आणि भावी पिढीपर्यंत वेदज्ञान पोहोचविणे या उदात्त हेतूने आपल्या पाठशाळेची स्थापना इ. स. २०२४ मध्ये झाली.',
+    'या पाठशाळेच्या स्थापनेमागे आहिताग्नी गवामयनसंवत्सर सत्रयाजी श्री नारायण गोविंद काळे (नाना काळे), आहिताग्नी श्री वेदमूर्ती विजय नारायण मणेरीकर आणि षट्शाखाध्यायी वेदमूर्ती श्री G. परमेश्वर दीक्षित या पूजनीय गुरुजनांची प्रेरणा व मार्गदर्शन लाभले आहे.',
+    'वागीश वेद विज्ञान संस्था या पाठशाळेत गुरुकुल पद्धतीने वेदाध्ययन केले जाते. विद्यार्थ्यांना वेदांच्या पारंपारिक अध्ययनासोबतच संस्कार, शिस्त, स्वावलंबन आणि भारतीय संस्कृतीचे ज्ञान दिले जाते.',
+    'संस्थेचे अध्यक्ष वेदमूर्ती श्री गणेश सुरेश वैद्य (सचिन वैद्य) यांच्या मार्गदर्शनाखाली पाठशाळेचे कार्य अविरतपणे सुरू आहे. वेदविद्येची परंपरा अखंडितपणे पुढे सुरू ठेवणे व संस्कारक्षम वैदिक विद्यार्थी घडविणे हेच पाठशाळेचे प्रमुख ध्येय आहे.'
   ],
   historyTitle: 'History',
   pageVedasText: 'वेदशाखा आणि त्यांच्या अध्ययनपरंपरेची माहिती.',
@@ -74,7 +76,7 @@ const siteText = {
   pageCurriculumText: 'वेदशास्त्र आणि ज्योतिषशास्त्रातील अध्ययनविषय.',
   curriculum: [
     { name: 'वेदशास्त्र', desc: 'वेदसंहिता, वेदपाठ, स्वरशुद्धी आणि वैदिक मंत्रांच्या अर्थाचा अभ्यास.', topics: [
-      { name: 'वेदपाठ', desc: 'संहितापाठ आणि संबंधित पारंपरिक पाठपद्धती.' },
+      { name: 'वेदपाठ', desc: 'संहितापाठ आणि संबंधित पारंपारिक पाठपद्धती.' },
       { name: 'स्वर व उच्चार', desc: 'आचार्यांच्या मार्गदर्शनाखाली श्रवण व अभ्यास.' },
       { name: 'संस्कृत', desc: 'देवनागरी वाचन, शब्दार्थ आणि आवश्यक व्याकरण.' },
       { name: 'शास्त्राध्ययन', desc: 'संस्थेत उपलब्ध असलेले संबंधित ग्रंथ व विषय.' },
@@ -104,7 +106,7 @@ const images = {
   hero: 'https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=1800&q=85',
   manuscript: 'https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=900&q=80',
   books: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
-  temple: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80',
+  temple: '/home-mission-gurukul.png',
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
 
@@ -195,7 +197,7 @@ export default function App() {
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src="/home-knowledge-tradition.png" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" />
+                <img src="/home-knowledge-tradition-new.jpg" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" />
                 <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
                 <div className="vertical-label">सनातन विद्या</div>
               </div>
@@ -298,7 +300,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </section>
         <section className="about-overview">
           <div className="about-image-wrap">
-            <img src={images.learning} alt="वेदाध्ययन आणि ग्रंथ" />
+            <img src="/about-vedic-books.png" alt="चार वेदांचे ग्रंथ" />
             <span>गुरुकुल पद्धतीने वेदाध्ययन</span>
           </div>
           <div className="about-copy">
@@ -323,8 +325,8 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = ['/vedas-rigveda.webp', '/vedas-shakha-image-2.png', '/vedas-shakha-image-3.webp']
-          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'वैदिक हस्तलिखितातील मंत्र', 'वैदिक हस्तलिखित आणि दीप']
+          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/atharvaveda-samhita.png']
+          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
               <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />
@@ -359,20 +361,20 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </div>
         <div className="student-life-grid">
           {[
-            { name: 'प्रातः संध्या वंदन', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.png', alt: 'प्रातः संध्या वंदन करताना विद्यार्थी' },
-            { name: 'अर्घ्य आणि जप', desc: 'मंत्रोच्चारासह अर्घ्य अर्पण आणि जप केला जातो.', image: '/student-life-arghya-jap.png', alt: 'शिष्य अर्घ्य अर्पण करताना' },
+            { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', image: '/student-life-arghya-jap.png', alt: 'शिष्य अर्घ्य अर्पण करताना' },
+            { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.png', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
             { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.png', alt: 'अग्निकार्य करताना शिष्य' },
-            { name: 'वेदाध्ययन', desc: 'गुरुजनांच्या मार्गदर्शनाखाली वेदमंत्रांचे पठण आणि अध्ययन केले जाते.', image: '/student-life-vedadhyayan.png', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
+            { name: 'वेदाध्यायन', desc: 'गुरुजींच्या मार्गदर्शना खाली वेदाध्यायन केले जाते.', image: '/student-life-vedadhyayan-new.jpg', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
           ].map((activity, i) => <article className="student-life-card" key={activity.name}>
             <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" /></div>
             <div className="student-life-card-copy"><span>{`०${i + 1}`}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
           </article>)}
         </div>
-        <p className="notice student-life-note">टीप: भोजन आणि निवासव्यवस्थेची सोय आहे.</p>
+        {/* <p className="notice student-life-note">टीप: भोजन आणि निवासव्यवस्थेची सोय आहे.</p> */}
       </div>}
       {page === 'activities' && <div><div className="gallery-grid">{[
         { image: '/gallery-submission-1.png', caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
-        { image: '/gallery-submission-2.png', caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन' },
+        { image: '/home-knowledge-tradition-new.jpg', caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' },
         { image: '/gallery-submission-3.png', caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
         { image: '/gallery-submission-4.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
         { image: '/gallery-submission-5.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
@@ -415,7 +417,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <article className="donation-info-card donation-tax">
             <span className="donation-info-label">Tax Benefits</span>
             <h3>Give with confidence</h3>
-            <p>वागीश वेदविज्ञान संस्था is FCRA approved non-profit organisation. Your contributions are eligible for tax benefit under section 80G.</p>
+            <p>वागीश वेदविज्ञान संस्था holds CSRA and ATG certificates. Your contributions are eligible for tax benefit under section 80G.</p>
           </article>
           <article className="donation-info-card">
             <span className="donation-info-label">Get in touch</span>
@@ -435,10 +437,10 @@ function InstituteInformation() {
   return <section className="institute-information" aria-label="संस्थेची माहिती">
     <div className="institute-facts">
       <h2>संस्थेची वैशिष्ट्ये</h2>
-      <p>संस्थेत प्रामुख्याने वेदपाठशाळा आणि ज्योतिषाचे शिक्षण दिले जाते.</p>
+      <p>संस्थेत प्रामुख्याने वेद, ज्योतिष आणि योगाचा अभ्यास घेतला जातो.</p>
       <ul>
-        <li>विद्यार्थ्यांना शालेय शिक्षणासह वेदपाठशाळेत वेदाध्ययनही दिले जाते.</li>
-        <li>ऋग्वेदी आणि यजुर्वेदी शाखा वेदपरंपरेचा भाग आहेत. भारतातील काही शाखा दुर्मिळ आहेत. मैत्रायणी ही यजुर्वेदाची एक शाखा आहे.</li>
+        <li>विद्यार्थ्यांना वेदपाठशाळेत वेदाध्ययनासह शालेय शिक्षणही दिले जाते.</li>
+        <li>ऋग्वेद आणि यजुर्वेद या प्राचीन वैदिक परंपरेतील महत्त्वपूर्ण वेदशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.</li>
       </ul>
     </div>
   </section>
