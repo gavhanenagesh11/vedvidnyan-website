@@ -125,8 +125,8 @@ const pageMetadata: Record<Page, { title: string; description: string }> = {
     description: '२०२४ मध्ये स्थापन झालेल्या वागीश वेदविज्ञान संस्थेचा इतिहास, गुरुपरंपरा, ध्येय आणि कासबा भूम येथील गुरुकुल पद्धतीच्या वेदाध्ययनाविषयी जाणून घ्या.'
   },
   vedas: {
-    title: 'Vedas & Shakhas | ऋग्वेद, मैत्रायणी, सामवेद व अथर्ववेद, कासबा भूम',
-    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेत ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद यांच्या पारंपरिक अध्ययनाविषयी माहिती.'
+    title: 'Vedas & Shakhas | ऋग्वेद, मैत्रायणी व अथर्ववेद, कासबा भूम',
+    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेच्या Vedas & Shakhas पानावर ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा आणि अथर्ववेदाच्या पारंपरिक अध्ययनाची माहिती.'
   },
   curriculum: {
     title: 'Curriculum | वेद, ज्योतिष व योग, कासबा भूम',
@@ -376,9 +376,9 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <p>{t.pageVedasText}</p>
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
-        <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/about-vedic-books.png', '/atharvaveda-samhita.png']
-          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'चार वेदांचे ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
+        <div className="vedas-study-grid">{t.studies.filter((study) => study.name !== 'सामवेद').map((study, i) => {
+          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/atharvaveda-samhita.png']
+          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
               <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />
