@@ -546,3 +546,9 @@ img{max-width:100%}
   .gallery-grid{grid-template-columns:1fr}
   .gallery-item img{height:300px}
 }
+
+.form-error{margin:0;padding:12px 14px;border:1px solid #e8b6a8;border-radius:3px;background:#fff2ef;color:#8f241e;font-size:13px;line-height:1.6}
+.form-submit:disabled{cursor:wait;opacity:.7}
+.form-honeypot{display:none!important}
+.footer-contact a{color:#f5a044;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.footer-contact a:hover{color:#fff}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import {
   Menu, X, ArrowUpRight, ArrowRight, BookOpen, ScrollText,
   GraduationCap, UsersRound, Phone, MapPin, Mail,
@@ -29,6 +29,7 @@ const siteText = {
   studies: [
     { name: 'ऋग्वेद', desc: 'ऋग्वेद संहिता, पदक्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['ऋग्वेद संहिता', 'पदपाठ','क्रमपाठ', 'श्रौत', 'स्मार्त विषयांचे अध्ययन'] },
     { name: 'यजुर्वेद – मैत्रायणी शाखा', desc: 'मैत्रायणी संहिता, पदपाठ, क्रमपाठ तसेच श्रौत व स्मार्त विषयांचे अध्ययन.', topics: ['मैत्रायणी संहिता', 'पदपाठ', 'क्रमपाठ', 'श्रौत व स्मार्त विषयांचे अध्ययन'] },
+    { name: 'सामवेद', desc: 'आचार्यांच्या मार्गदर्शनाखाली सामवेदाचे अध्ययन.', topics: ['सामवेद संहिता'] },
     { name: 'अथर्ववेद', desc: 'अथर्ववेद संहिता आणि श्रौत व स्मार्त प्रयोगांचे अध्ययन.', topics: ['संहिता', 'श्रौत व स्मार्त प्रयोगांचे अध्ययन'] }
   ],
   goalsLabel: 'आमची उद्दिष्टे',
@@ -60,8 +61,9 @@ const siteText = {
   contactFormTitle: 'Contact Us',
   contactFormIntro: 'Fill in the details below to send us a message.',
   contactSend: 'Send Message',
-  contactFormSuccess: 'Your message has not been sent. Please call the institute to get in touch.',
-  formNote: 'हा नमुना अर्ज आहे. चौकशी पाठवण्यासाठी तांत्रिक व्यवस्था जोडणे आवश्यक आहे.',
+  contactFormSuccess: 'तुमचा संदेश यशस्वीरीत्या पाठवला आहे. आम्ही लवकरच संपर्क करू.',
+  admissionFormSuccess: 'तुमची प्रवेश चौकशी यशस्वीरीत्या पाठवली आहे. आम्ही लवकरच संपर्क करू.',
+  formNote: 'ही चौकशी FormSubmit सेवेद्वारे संस्थेच्या ई-मेलवर पाठवली जाईल.',
   pageAbout: 'About Us',
   pageAboutText: 'या विभागात पाठशाळेची स्थापना, इतिहास, संस्थापक, गुरुपरंपरा आणि भविष्यातील योजनांविषयी माहिती दिली आहे.',
   history: [
@@ -97,7 +99,7 @@ const siteText = {
   pageAcharyas: 'Student Life',
   acharyaText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन जीवनात संध्या वंदन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
   viewDetails: 'View Details',
-  courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
+  courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'सामवेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
   selectCourse: 'अभ्यासक्रम निवडा',
   galleryNote: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरे अशा विविध कार्यक्रमांची माहिती व वृत्त येथे प्रसिद्ध केले जाईल.'
 } as const
@@ -110,7 +112,47 @@ const images = {
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
 
+const campusMapUrl = 'https://www.google.com/maps/search/?api=1&query=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504'
+
 const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
+const pageMetadata: Record<Page, { title: string; description: string }> = {
+  home: {
+    title: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कासबा भूम',
+    description: 'कासबा भूम, महाराष्ट्र येथील वागीश वेदविज्ञान संस्था. गुरुकुल पद्धतीने वेदाध्ययन, संस्कृत विद्या आणि भारतीय ज्ञानपरंपरेचे शिक्षण.'
+  },
+  about: {
+    title: 'About Us | वागीश वेदविज्ञान संस्था, कासबा भूम',
+    description: '२०२४ मध्ये स्थापन झालेल्या वागीश वेदविज्ञान संस्थेचा इतिहास, गुरुपरंपरा, ध्येय आणि कासबा भूम येथील गुरुकुल पद्धतीच्या वेदाध्ययनाविषयी जाणून घ्या.'
+  },
+  vedas: {
+    title: 'Vedas & Shakhas | ऋग्वेद, मैत्रायणी, सामवेद व अथर्ववेद, कासबा भूम',
+    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेत ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद यांच्या पारंपरिक अध्ययनाविषयी माहिती.'
+  },
+  curriculum: {
+    title: 'Curriculum | वेद, ज्योतिष व योग, कासबा भूम',
+    description: 'वागीश वेदविज्ञान संस्था, कासबा भूम येथील वेदाध्ययन, संस्कृत, ज्योतिष आणि योगविषयक अभ्यासक्रम व अध्ययनविषयांची माहिती.'
+  },
+  admissions: {
+    title: 'Admissions | वागीश वेदविज्ञान संस्था, कासबा भूम',
+    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेतील प्रवेश चौकशीसाठी संपर्क करा. वेदाध्ययन, अभ्यासक्रम, पात्रता आणि सुविधांबद्दल माहिती मिळवा.'
+  },
+  acharyas: {
+    title: 'Student Life | गुरुकुल दिनचर्या, कासबा भूम',
+    description: 'वागीश वेदविज्ञान संस्था, कासबा भूम येथील गुरुकुल जीवन, वेदाध्ययन, संध्यावंदन, जप आणि अग्निकार्य यांची माहिती.'
+  },
+  activities: {
+    title: 'Gallery | वागीश वेदविज्ञान संस्था, कासबा भूम',
+    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेतील वेदाध्ययन, विद्यार्थी उपक्रम, प्रार्थना आणि संस्थेच्या कार्यक्रमांची छायाचित्रे.'
+  },
+  donations: {
+    title: 'Donations & Support | वागीश वेदविज्ञान संस्था',
+    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेच्या वेदाध्ययन, विद्यार्थी साहाय्य, ग्रंथ आणि शैक्षणिक सुविधांना मदत करण्याचे मार्ग जाणून घ्या.'
+  },
+  contact: {
+    title: 'Contact & Location | वागीश वेदविज्ञान संस्था, कासबा भूम',
+    description: 'वागीश वेदविज्ञान संस्था, जैन मंदिराजवळ, कासबा भूम, महाराष्ट्र ४१३५०४. प्रवेश चौकशी, दूरध्वनी, ई-मेल आणि कॅम्पस नकाशा.'
+  }
+}
 const basePath = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, '')
 const pageFromPath = (): Page => {
   const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '')
@@ -131,8 +173,18 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = 'mr'
-    document.title = `${t.institute} | वेदविद्येचे जतन`
-  }, [t.institute])
+    const metadata = pageMetadata[page]
+    document.title = metadata.title
+
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (description) description.content = metadata.description
+
+    const openGraphTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
+    if (openGraphTitle) openGraphTitle.content = metadata.title
+
+    const openGraphDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
+    if (openGraphDescription) openGraphDescription.content = metadata.description
+  }, [page])
 
   const go = (target: Page) => {
     if (page !== target) window.history.pushState({}, '', `${import.meta.env.BASE_URL}${target === 'home' ? '' : target}`)
@@ -220,7 +272,7 @@ export default function App() {
               </div>
               <div className="study-grid">
                 {t.studies.map((study, i) => {
-                  const Icon = [ScrollText, BookOpen, GraduationCap][i]
+                  const Icon = [ScrollText, BookOpen, GraduationCap, ScrollText][i]
                   return <article className="study-card" key={study.name}>
                     <div className="study-card-top"><span className="card-number">0{i + 1}</span><span className="study-icon"><Icon size={23} strokeWidth={1.5} /></span></div>
                     <h3>{study.name}</h3><p>{study.desc}</p>
@@ -264,7 +316,7 @@ export default function App() {
             </div>
           </div>
           <div className="footer-nav"><h4>{t.footerLinks}</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
-          <div className="footer-contact"><h4>{t.contactTitle}</h4><p><Phone size={16} /> <span><a href="tel:+919420028961">+91 9420028961</a></span></p><p><MapPin size={16} /> <span>{t.addressValue}</span></p><p><Mail size={16} /> <span>{t.emailValue}</span></p></div>
+          <div className="footer-contact"><h4>{t.contactTitle}</h4><p><Phone size={16} /> <span><a href="tel:+919420028961">+91 9420028961</a></span></p><p><MapPin size={16} /> <span><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue} · View map</a></span></p><p><Mail size={16} /> <span><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></span></p></div>
         </div>
         <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Date().getFullYear()} Vagish Vedic Science Institute. All rights reserved.</span><span>श्रद्धा • संस्कृती • अध्ययन</span></div></div>
       </footer>
@@ -325,8 +377,8 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/atharvaveda-samhita.png']
-          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
+          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/about-vedic-books.png', '/atharvaveda-samhita.png']
+          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'चार वेदांचे ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
               <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />
@@ -364,7 +416,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
             { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', image: '/student-life-arghya-jap.png', alt: 'शिष्य अर्घ्य अर्पण करताना' },
             { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.png', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
             { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.png', alt: 'अग्निकार्य करताना शिष्य' },
-            { name: 'वेदाध्यायन', desc: 'गुरुजींच्या मार्गदर्शना खाली वेदाध्यायन केले जाते.', image: '/student-life-vedadhyayan-new.jpg', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
+            { name: 'वेदाध्ययन', desc: 'गुरुजींच्या मार्गदर्शनाखाली वेदाध्ययन केले जाते.', image: '/student-life-vedadhyayan-new.jpg', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
           ].map((activity, i) => <article className="student-life-card" key={activity.name}>
             <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" /></div>
             <div className="student-life-card-copy"><span>{`०${i + 1}`}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
@@ -422,13 +474,13 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <article className="donation-info-card">
             <span className="donation-info-label">Get in touch</span>
             <h3>Donation Contact Details</h3>
-            <p>गणेश वैद्य - <a href="tel:+919420028961">+91 9420028961</a></p>
-            <p>अमृता वैद्य - <a href="tel:+9194200287222">+91 94200287222</a></p>
+            <p>गणेश वैद्य - <a href="tel:+919420028961">+91 94200 28961</a></p>
+            <p>अमृता वैद्य - <a href="tel:+919420028722">+91 94200 28722</a></p>
             <p>Email - <a href="mailto:vvvs.2062024@gmail.com">vvvs.2062024@gmail.com</a></p>
           </article>
         </div>
       </div>}
-      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 9420028961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+9194200287222">+91 94200287222</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong>{t.addressValue}</strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong>{t.emailValue}</strong></div></div><div className="contact-map"><h3>Location</h3><iframe title="Map showing the institute location near Jain Mandir, Kasaba Bhoom" src="https://www.google.com/maps?q=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 94200 28961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+919420028722">+91 94200 28722</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a></strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></strong></div></div><div className="contact-map"><h3>Location</h3><a href={campusMapUrl} target="_blank" rel="noreferrer">View campus in Google Maps</a><iframe title="Map showing the institute location near Jain Mandir, Kasaba Bhoom" src="https://www.google.com/maps?q=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
     </div></section>
   </main>
 }
@@ -440,7 +492,7 @@ function InstituteInformation() {
       <p>संस्थेत प्रामुख्याने वेद, ज्योतिष आणि योगाचा अभ्यास घेतला जातो.</p>
       <ul>
         <li>विद्यार्थ्यांना वेदपाठशाळेत वेदाध्ययनासह शालेय शिक्षणही दिले जाते.</li>
-        <li>ऋग्वेद आणि यजुर्वेद या प्राचीन वैदिक परंपरेतील महत्त्वपूर्ण वेदशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.</li>
+        <li>ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद या वैदिक परंपरांतील महत्त्वपूर्ण अध्ययनशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.</li>
       </ul>
     </div>
   </section>
@@ -450,16 +502,56 @@ function EnquiryForm({ type, t, submitted, setSubmitted }: {
   type: 'admission' | 'contact'; t: typeof siteText; submitted: boolean; setSubmitted: (v: boolean) => void
 }) {
   const [course, setCourse] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const isContactForm = type === 'contact'
-  return <form className="enquiry-form" onSubmit={e => { e.preventDefault(); setSubmitted(true) }}>
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setSubmitError('')
+
+    const formData: Record<string, string> = {}
+    new FormData(event.currentTarget).forEach((value, key) => {
+      if (typeof value === 'string') formData[key] = value
+    })
+    formData._subject = isContactForm ? 'Website contact enquiry' : 'Website admission enquiry'
+    formData._template = 'table'
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/vvvs.2062024@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formData)
+      })
+      const result: unknown = await response.json()
+      const wasAccepted = typeof result === 'object' && result !== null && 'success' in result
+        && (result.success === true || result.success === 'true')
+
+      if (!response.ok || !wasAccepted) {
+        setSubmitError('चौकशी पाठवता आली नाही. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.')
+        return
+      }
+
+      setSubmitted(true)
+    } catch (error) {
+      console.error('Enquiry submission failed', error)
+      setSubmitError('चौकशी पाठवताना तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return <form className="enquiry-form" onSubmit={handleSubmit}>
     <div className="form-heading"><span><Send size={20}/></span><div><h3>{isContactForm ? t.contactFormTitle : 'प्रवेश चौकशी अर्ज'}</h3><p>{isContactForm ? t.contactFormIntro : 'खालील माहिती भरा'}</p></div></div>
-    {submitted ? <div className="form-success"><CheckCircle2 size={25}/><strong>धन्यवाद!</strong><p>{isContactForm ? t.contactFormSuccess : 'तुमची चौकशी पाठवली गेलेली नाही. कृपया फोनवरून संस्थेशी संपर्क साधा.'}</p></div> : <>
-      <label>{isContactForm ? t.contactFormName : t.formName}<input required placeholder={isContactForm ? 'Enter your name' : 'पूर्ण नाव लिहा'} /></label>
-      <label>{isContactForm ? t.contactFormPhone : t.formPhone}<input required type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="+91" /></label>
-      {!isContactForm && <label>{t.formCourse}<select required value={course} onChange={e => setCourse(e.target.value)}><option value="">{t.selectCourse}</option>{t.courseOptions.map(c => <option key={c} value={c}>{c}</option>)}</select></label>}
-      <label>{isContactForm ? t.contactFormMessage : t.formMessage}<textarea rows={3} placeholder={isContactForm ? 'Enter your message' : 'तुमचा संदेश (ऐच्छिक)'} /></label>
-      <button className="button button-maroon form-submit" type="submit">{isContactForm ? t.contactSend : t.send}<ArrowRight size={17}/></button>
-      {!isContactForm && <p className="form-note">{t.formNote}</p>}
+    {submitted ? <div className="form-success" role="status" aria-live="polite"><CheckCircle2 size={25}/><strong>धन्यवाद!</strong><p>{isContactForm ? t.contactFormSuccess : t.admissionFormSuccess}</p></div> : <>
+      <label>{isContactForm ? t.contactFormName : t.formName}<input name="name" required placeholder={isContactForm ? 'Enter your name' : 'पूर्ण नाव लिहा'} /></label>
+      <label>{isContactForm ? t.contactFormPhone : t.formPhone}<input name="phone" required type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="+91" /></label>
+      {!isContactForm && <label>{t.formCourse}<select name="course" required value={course} onChange={e => setCourse(e.target.value)}><option value="">{t.selectCourse}</option>{t.courseOptions.map(c => <option key={c} value={c}>{c}</option>)}</select></label>}
+      <label>{isContactForm ? t.contactFormMessage : t.formMessage}<textarea name="message" rows={3} required={isContactForm} placeholder={isContactForm ? 'Enter your message' : 'तुमचा संदेश (ऐच्छिक)'} /></label>
+      <input className="form-honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {submitError && <p className="form-error" role="alert">{submitError}</p>}
+      <button className="button button-maroon form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'पाठवत आहे…' : isContactForm ? t.contactSend : t.send}<ArrowRight size={17}/></button>
+      <p className="form-note">{t.formNote}</p>
     </>}
   </form>
 }
