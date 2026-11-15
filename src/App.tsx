@@ -111,7 +111,8 @@ const images = {
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
 
-const campusMapUrl = 'https://www.google.com/maps/search/?api=1&query=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504'
+const campusCoordinates = '18.459861,75.652611'
+const campusMapUrl = `https://www.google.com/maps/search/?api=1&query=${campusCoordinates}`
 
 const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
 const pageMetadata: Record<Page, { title: string; description: string }> = {
@@ -250,7 +251,7 @@ export default function App() {
               <div className="intro-image-wrap">
                 <img src="/home-knowledge-tradition-new.jpg" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" />
                 <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
-                <div className="vertical-label">सनातन विद्या</div>
+                {/* <div className="vertical-label">सनातन विद्या</div> */}
               </div>
               <div className="intro-copy">
                 <div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div>
@@ -479,7 +480,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           </article>
         </div>
       </div>}
-      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 94200 28961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+919420028722">+91 94200 28722</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a></strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></strong></div></div><div className="contact-map"><h3>Location</h3><a href={campusMapUrl} target="_blank" rel="noreferrer">View campus in Google Maps</a><iframe title="Map showing the institute location near Jain Mandir, Kasaba Bhoom" src="https://www.google.com/maps?q=Jain+Mandir%2C+Kasaba+Bhoom%2C+Maharashtra+413504&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 94200 28961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+919420028722">+91 94200 28722</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a><br /><small>18°27′35.5″N 75°39′09.4″E</small></strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></strong></div></div><div className="contact-map"><h3>Location</h3><a href={campusMapUrl} target="_blank" rel="noreferrer">View campus in Google Maps</a><iframe title="Map showing the institute campus at 18 degrees 27 minutes 35.5 seconds north, 75 degrees 39 minutes 9.4 seconds east" src={`https://www.google.com/maps?q=${campusCoordinates}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
     </div></section>
   </main>
 }
