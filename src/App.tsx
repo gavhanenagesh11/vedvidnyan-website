@@ -375,7 +375,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <p>{t.pageVedasText}</p>
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
-        <div className="vedas-study-grid">{t.studies.filter((study) => study.name !== 'सामवेद').map((study, i) => {
+        <div className="vedas-study-grid">{t.studies.map((study, i) => {
           const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/atharvaveda-samhita.png']
           const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
           return <article className="vedas-study-card" key={study.name}>
