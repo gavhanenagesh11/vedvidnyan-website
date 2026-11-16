@@ -356,7 +356,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
   }
   return <main className="inner-page">
     <section className="page-hero"><div className="container"><div className="eyebrow light"><span className="eyebrow-line" />{t.institute}</div><h1>{titleMap[page]}</h1><p>{introMap[page]}</p><div className="breadcrumbs"><button onClick={() => go('home')}>Home</button><span>/</span><span>{titleMap[page]}</span></div></div></section>
-    <section className="section-pad inner-content"><div className="container">
+    <section className={`section-pad inner-content ${page === 'vedas' ? 'vedas-inner-content' : ''}`}><div className="container">
       {page === 'about' && <div className="about-page">
         <section className="institute-information about-history">
           <div className="institute-facts">

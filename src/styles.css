@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 
 :root{font-family:'DM Sans','Noto Sans Devanagari',sans-serif;color:#2d2925;background:#fbf8f1;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--maroon:#792c22;--maroon-dark:#4c1d19;--saffron:#d9953e;--gold:#e8bf77;--cream:#fbf8f1;--muted:#786f64;--line:#e8dfd0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,input,textarea,select{font:inherit}button{cursor:pointer}.site-shell{overflow:hidden}.container{width:min(1160px,calc(100% - 48px));margin:0 auto}.topbar{background:#4a211c;color:#ead7b7;font-size:11px;letter-spacing:.06em}.topbar-inner{height:34px;display:flex;align-items:center;justify-content:space-between}.topbar-right{display:flex;align-items:center;gap:7px}.header{background:#fffdf8;border-bottom:1px solid #eee4d5;position:relative;z-index:10}.header-inner{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;color:var(--maroon);padding:0;min-width:240px}.brand-seal{width:47px;height:47px;border:1px solid #d9b36e;border-radius:50%;display:grid;place-items:center;color:#a76d2c;background:#fbf2df}.brand-copy{display:flex;flex-direction:column;gap:4px}.brand-copy strong{font-size:16px;font-weight:700;line-height:1.35}.brand-copy small{font-size:10px;color:#8e7963;letter-spacing:.03em}.nav{display:flex;align-items:center;gap:19px}.nav-link{background:none;border:0;padding:10px 0;color:#655b50;font-size:12px;white-space:nowrap;position:relative}.nav-link:after{content:'';height:2px;background:var(--saffron);position:absolute;left:0;right:100%;bottom:2px;transition:right .2s}.nav-link:hover:after,.nav-link.active:after{right:0}.nav-link.active{color:var(--maroon);font-weight:700}.header-actions{display:flex;align-items:center;gap:13px}.language-switch{display:flex;align-items:center;gap:6px;border:1px solid #e9decb;border-radius:20px;padding:7px 9px;color:#a16a32;font-size:11px;white-space:nowrap}.language-switch button{border:0;background:none;color:#83776a;padding:0;font-size:11px}.language-switch button.selected{color:var(--maroon);font-weight:700}.language-switch span{color:#c9bba6}.header-cta,.mobile-admission{border:0;background:var(--maroon);color:white;padding:12px 14px;display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}.menu-toggle,.mobile-admission{display:none}.hero{height:590px;position:relative;color:white;background:#281b17;isolation:isolate}.hero-photo,.hero-overlay{position:absolute;inset:0;z-index:-1}.hero-photo{background-image:url('https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=2000&q=90');background-size:cover;background-position:center 45%;filter:saturate(.7)}.hero-overlay{background:linear-gradient(90deg,rgba(43,20,15,.94) 0%,rgba(61,27,19,.83) 42%,rgba(40,23,16,.28) 100%),linear-gradient(0deg,rgba(35,17,13,.42),transparent 35%)}.hero-content{height:100%;display:flex;align-items:center;position:relative}.hero-copy{max-width:670px;padding-bottom:18px}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;color:#a56c32;font-size:10px;font-weight:700;letter-spacing:.13em;margin-bottom:18px}.eyebrow.light{color:#e8c58b}.eyebrow-line{width:27px;height:1px;background:currentColor;display:inline-block}.sanskrit{font-size:15px;letter-spacing:.08em;color:#eac68b;margin:22px 0 14px}.hero h1{font-family:'Noto Sans Devanagari','DM Sans',sans-serif;font-size:clamp(36px,4.5vw,59px);font-weight:600;line-height:1.35;letter-spacing:-.035em;max-width:670px;margin:0 0 18px;text-wrap:balance}.hero p{font-size:15px;line-height:1.95;color:#e7d9ca;max-width:560px;margin:0}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 19px;border:1px solid transparent;font-size:12px;font-weight:700;transition:transform .2s,background .2s;color:inherit}.button:hover{transform:translateY(-2px)}.button-gold{background:var(--gold);color:#40231a}.button-outline{background:transparent;border-color:rgba(255,255,255,.55);color:white}.button-light{background:#fff9ee;color:var(--maroon)}.button-maroon{background:var(--maroon);color:white}.hero-note{display:flex;align-items:center;gap:10px;margin-top:38px;font-size:11px;color:#e5d1b8}.note-icon{width:30px;height:30px;border:1px solid rgba(230,190,126,.5);display:grid;place-items:center;color:#e8bf77;border-radius:50%}.hero-stamp{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:142px;height:142px;border:1px solid rgba(235,198,135,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f1d49d;outline:1px solid rgba(235,198,135,.4);outline-offset:7px;background:rgba(65,30,21,.3)}.hero-stamp strong{font-family:'Noto Sans Devanagari',serif;font-size:31px;font-weight:500}.hero-stamp small{font-size:10px;letter-spacing:.15em;margin-top:5px}.hero-stamp>span{font-size:11px}.hero-bottom{position:absolute;bottom:0;left:0;right:0;border-top:1px solid rgba(255,255,255,.18);color:#e4d1b6;font-size:10px;letter-spacing:.15em}.hero-bottom-inner{height:42px;display:flex;justify-content:space-between;align-items:center}.section-pad{padding:95px 0}.intro{background:var(--cream)}.intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:center}.intro-image-wrap{position:relative;padding:0 28px 30px 0}.intro-image-wrap>img{display:block;width:100%;height:410px;object-fit:cover;filter:saturate(.65)}.intro-image-wrap:after{content:'';position:absolute;inset:15px 13px 15px 15px;border:1px solid rgba(224,182,111,.85);pointer-events:none}.image-caption{position:absolute;left:0;bottom:0;background:var(--maroon);color:#f5e5ca;display:flex;align-items:center;gap:12px;padding:15px 20px;z-index:2;font-size:12px}.caption-symbol{font-size:22px;color:#edc580}.vertical-label{position:absolute;right:0;top:30px;writing-mode:vertical-rl;background:#e8bf77;color:#4d291d;padding:12px 8px;font-size:9px;letter-spacing:.17em;z-index:2}.intro-copy h2,.section-heading h2,.mission-content h2,.admission-band h2,.inner-content h2{font-family:'Noto Sans Devanagari','DM Sans',sans-serif;font-size:clamp(28px,3.2vw,41px);line-height:1.45;color:var(--maroon-dark);margin:0 0 19px;font-weight:600}.lead{font-size:14px;line-height:2.05;color:#6c6258;margin:0}.intro-quote{border-left:2px solid #d9a452;margin:26px 0;padding:4px 0 4px 18px;display:flex;gap:12px;color:#b17a38}.intro-quote p{font-family:'Noto Sans Devanagari',serif;color:#695243;font-size:14px;line-height:1.8;margin:0}.text-link,.card-link{display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:var(--maroon);font-size:12px;font-weight:700;padding:10px 0}.study-section{background:#f3ecdf}.centered{text-align:center;align-items:center;flex-direction:column;gap:0}.centered .eyebrow{justify-content:center}.section-heading h2{margin-bottom:8px}.section-heading>p{font-size:13px;color:#827568;margin:0}.study-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:43px}.study-card{background:#fffdf8;border:1px solid #e7ddcc;padding:25px 22px 20px;min-height:225px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}.study-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(73,39,23,.08)}.study-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.card-number{font-size:11px;color:#b3a18a;letter-spacing:.1em}.study-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#f7ead1;color:#a56d30}.study-card h3{font-family:'Noto Sans Devanagari',sans-serif;color:var(--maroon);font-size:19px;margin:0 0 10px}.study-card p{font-size:12px;line-height:1.8;color:#817568;margin:0 0 18px}.card-link{margin-top:auto;justify-content:space-between;border-top:1px solid #eee4d6;width:100%;padding-top:14px}.availability-note{font-size:10px;color:#918372;text-align:center;margin:23px 0 0}.mission{background:#4a211c;display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:480px}.mission-image{min-height:480px}.mission-image img{width:100%;height:100%;min-height:480px;object-fit:cover;filter:saturate(.55);opacity:.8}.mission-content{padding:70px clamp(30px,6vw,90px);align-self:center}.mission-content h2{color:#fff3df}.mission-content ul{padding:0;list-style:none;margin:28px 0 30px;display:grid;gap:16px}.mission-content li{display:flex;align-items:flex-start;gap:12px;color:#e7d6c2;font-size:13px;line-height:1.8}.goal-check{color:#e9be78;margin-top:2px}.admission-band{background:#b26b32;color:#fff7e9;padding:48px 0}.admission-band-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}.admission-band .eyebrow{color:#f4d7a9;margin-bottom:10px}.admission-band h2{color:white;font-size:clamp(24px,3vw,34px);margin:0 0 8px}.admission-band p{font-size:13px;line-height:1.8;color:#ffead1;margin:0;max-width:700px}.footer{background:#281a17;color:#d7c5af}.footer-main{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:75px;padding-top:58px;padding-bottom:50px}.footer-logo{width:136px;height:136px;border:0;border-radius:0;display:block;margin-bottom:17px}
@@ -582,3 +582,95 @@ img{max-width:100%}
 .footer-contact a{color:#f4eadc;text-decoration:none}
 .footer-contact a:hover{color:#fff}
 .footer-contact a.footer-map-link{display:inline-block;margin-top:3px;color:#f5a044;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+:root{
+  color:#48251C;
+  background:#FFF8EF;
+  --maroon:#E96B08;
+  --maroon-dark:#48251C;
+  --saffron:#E96B08;
+  --gold:#E96B08;
+  --cream:#FFF8EF;
+  --muted:#75665A;
+  --line:#E9D6C0;
+}
+body,.site-shell{background:#FFF8EF;color:#48251C}
+.topbar,.footer,.mission{background:#48251C}
+.header,.nav,.study-section,.study-card,.vedas-study-card,.student-life-card,
+.curriculum-group,.enquiry-form,.contact-card,.donation-card,.institute-information{
+  background-color:#FFF8EF;
+}
+.header{border-color:#E9D6C0}
+.nav{border-bottom-color:#E9D6C0}
+.page-hero{background-image:linear-gradient(100deg,rgba(72,37,28,.96),rgba(72,37,28,.85)),url('/vedic-pathshala-hero.png')}
+.hero,.hero-overlay{background-color:#48251C}
+.hero-photo{background-image:url('/home-banner-gurukul.png');background-position:center 55%;filter:none}
+.hero-overlay{background:linear-gradient(90deg,rgba(72,37,28,.82) 0%,rgba(72,37,28,.62) 44%,rgba(72,37,28,.08) 82%),linear-gradient(0deg,rgba(72,37,28,.42),transparent 40%)}
+.admission-band,.header-cta,.mobile-admission,.button-maroon,.form-submit,.button-gold{background-color:#E96B08}
+.button-gold,.button-light{color:#48251C}
+.brand,.brand-copy strong,.nav-link.active,.eyebrow:not(.light),.text-link,.card-link{color:#E96B08}
+.nav-link:after{background-color:#E96B08}
+.study-icon,.form-heading>span,.contact-item>span{color:#E96B08;border-color:#E9D6C0}
+.footer-contact a.footer-map-link,.footer h4,.footer .footer-blessing{color:#E96B08}
+.institute-information,.study-card,.vedas-study-card,.student-life-card,.curriculum-group,
+.enquiry-form,.contact-card,.donation-card{border-color:#E9D6C0}
+::selection{background:#E9D6C0;color:#48251C}
+@media(max-width:640px){.hero-photo{background-position:68% center}}
+
+:root{font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif}
+body,button,input,textarea,select{font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif;letter-spacing:normal}
+h1,h2,h3,h4{font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif;letter-spacing:normal}
+.hero h1{font-size:48px;font-weight:700;line-height:1.3}
+.page-hero h1{font-size:42px;font-weight:700;line-height:1.3}
+.intro-copy h2,.section-heading h2,.mission-content h2,.admission-band h2,.inner-content h2,
+.about-copy h2,.student-life-heading h2,.donation-section-heading h2,.supplies-copy h2,
+.vedas-overview h2,.vedas-method-heading h2,.curriculum-features h2,.gurukul-routine h2{
+  font-size:32px;font-weight:700;line-height:1.35;letter-spacing:normal
+}
+.study-card h3,.inner-content h3,.detail-card h3,.vedas-study-content h3,
+.student-life-card h3,.vedas-method-card h3,.about-history-section h3,
+.curriculum-features h3,.gurukul-routine h3{
+  font-size:22px;font-weight:600;line-height:1.35;letter-spacing:normal
+}
+.footer h4,.detail-card h4{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:normal}
+.nav-link{font-size:14px;font-weight:500;letter-spacing:normal}
+.hero p,.page-hero p,.lead,.intro-quote p,.study-card p,.mission-content li,
+.admission-band p,.detail-card p,.curriculum-row p,.step p,.contact-card>p,
+.notice,.donation-card p,.vedas-overview>p,.vedas-study-content>p,
+.student-life-card-copy p,.gurukul-routine p,.gallery-intro{
+  font-size:16px;line-height:1.8;letter-spacing:normal
+}
+.small,.caption,.breadcrumbs,.card-number,.availability-note,.form-note{font-size:12px;font-weight:500}
+.eyebrow,.topbar,.topbar-blessing,.hero-bottom{letter-spacing:normal}
+@media(max-width:640px){
+  .hero h1{font-size:32px;line-height:1.3}
+  .page-hero h1{font-size:30px;line-height:1.3}
+  .intro-copy h2,.section-heading h2,.mission-content h2,.admission-band h2,.inner-content h2,
+  .about-copy h2,.student-life-heading h2,.donation-section-heading h2,.supplies-copy h2,
+  .vedas-overview h2,.vedas-method-heading h2,.curriculum-features h2,.gurukul-routine h2{
+    font-size:26px;line-height:1.35
+  }
+  .study-card h3,.inner-content h3,.detail-card h3,.vedas-study-content h3,
+  .student-life-card h3,.vedas-method-card h3,.about-history-section h3,
+  .curriculum-features h3,.gurukul-routine h3{font-size:20px;line-height:1.35}
+  .footer h4,.detail-card h4{font-size:17px}
+  .hero p,.page-hero p,.lead,.intro-quote p,.study-card p,.mission-content li,
+  .admission-band p,.detail-card p,.curriculum-row p,.step p,.contact-card>p,
+  .notice,.donation-card p,.vedas-overview>p,.vedas-study-content>p,
+  .student-life-card-copy p,.gurukul-routine p,.gallery-intro{font-size:15px;line-height:1.8}
+}
+
+.intro{background:#FFF8EF}
+.study-section{background:#F2E6D5}
+.study-section .study-card{background:#fff;border-color:#E9D6C0}
+.study-section .study-card h3,.study-section .section-heading h2{color:#E96B08}
+.study-section .section-heading>p,.study-section .study-card p,.study-section .availability-note{color:#48251C}
+.vedas-inner-content{background:#F2E6D5}
+.vedas-page .vedas-overview,.vedas-page .vedas-study-card{background:#fff}
+.vedas-page .vedas-overview h2,.vedas-page .vedas-study-content h3,
+.vedas-page .vedas-method-heading h2,.vedas-page .vedas-method-card h3{color:#E96B08}
+.vedas-page .vedas-overview>p,.vedas-page .vedas-study-content>p,
+.vedas-page .vedas-topics li,.vedas-page .vedas-method-heading p,
+.vedas-page .vedas-method-card p{color:#48251C}
+.vedas-page .vedas-method{background:transparent;border-color:#E9D6C0}
+.vedas-page .vedas-method-card{background:#fff;border-color:#E9D6C0}
