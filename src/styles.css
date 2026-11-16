@@ -332,13 +332,13 @@ img{max-width:100%}
 .donation-card-icon,.supplies-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:#fff0df;color:#c84f05}
 .donation-card h3{margin:19px 0 8px;color:var(--maroon-dark);font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif;font-size:19px}
 .donation-card p{margin:0;color:var(--muted);line-height:1.85}
-.supplies-callout{display:flex;align-items:center;gap:22px;padding:30px;background:linear-gradient(115deg,#fff1df,#fffaf3 68%);border:1px solid #f0d7b8;border-left:4px solid var(--saffron)}
+.supplies-callout{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:24px;padding:30px;background:linear-gradient(115deg,#fff1df,#fffaf3 68%);border:1px solid #f0d7b8;border-left:4px solid var(--saffron)}
 .supplies-icon{width:58px;height:58px}
-.supplies-copy{flex:1}
+.supplies-copy{min-width:0}
 .supplies-copy .eyebrow{margin-bottom:9px}
 .supplies-copy h2{font-size:24px;margin-bottom:8px}
 .supplies-copy p{max-width:720px;color:#6d6257;font-size:14px;line-height:1.9;margin:0}
-.supplies-link{flex:none}
+.supplies-link{flex:none;white-space:nowrap;min-height:48px;padding:13px 18px}
 .donation-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .donation-info-card{padding:26px 28px;background:#fffdf9;border:1px solid var(--line);border-radius:4px}
 .donation-info-label{display:block;color:#a35a19;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
@@ -346,6 +346,10 @@ img{max-width:100%}
 .donation-info-card p{margin:7px 0;color:var(--muted);font-size:14px;line-height:1.8}
 .donation-info-card a{color:var(--maroon);font-weight:700;text-decoration:none}
 .donation-info-card a:hover{text-decoration:underline}
+.donation-contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.donation-info-card .donation-contact-actions .button{min-height:44px;padding:11px 15px}
+.donation-info-card .donation-contact-actions .button-maroon{color:#3B1A13}
+.donation-info-card .donation-contact-actions .button-light{color:#48251C}
 .donation-tax{background:#fff7eb}
 @media(max-width:900px){
   .donation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -354,8 +358,11 @@ img{max-width:100%}
   .donation-page{gap:24px}
   .donation-grid,.donation-info-grid{grid-template-columns:1fr}
   .donation-card{min-height:0}
-  .supplies-callout{align-items:flex-start;flex-direction:column;padding:23px}
+  .supplies-callout{grid-template-columns:minmax(0,1fr);justify-items:start;gap:16px;padding:23px}
   .supplies-copy h2{font-size:21px}
+  .supplies-link{width:100%;justify-content:center}
+  .donation-contact-actions{display:grid;grid-template-columns:1fr}
+  .donation-contact-actions .button{width:100%;justify-content:center}
 }
 
 .student-life{display:flex;flex-direction:column;gap:28px}
@@ -630,6 +637,35 @@ body,.site-shell{background:#FFF8EF;color:#48251C}
     transition-duration:.01ms!important;
     animation-duration:.01ms!important;
     animation-iteration-count:1!important
+  }
+}
+
+.footer-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin-top:22px;
+}
+.footer-actions .button{
+  min-width:0;
+  min-height:48px;
+  padding:12px 14px;
+  justify-content:center;
+  text-align:center;
+  line-height:1.4;
+}
+@media(max-width:640px){
+  .footer-actions{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    max-width:340px;
+    margin-top:18px;
+  }
+  .footer-actions .button{
+    width:100%;
+    min-height:48px;
+    padding:13px 16px;
   }
 }
 

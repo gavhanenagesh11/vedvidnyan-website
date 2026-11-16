@@ -467,16 +467,15 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
       ].map(({ image, caption, alt }) => <div className="gallery-item" key={image}><img src={image} alt={alt} loading="lazy" decoding="async" /><span>{caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
       {page === 'donations' && <div className="donation-page">
         <div className="donation-section-heading">
-          <div className="eyebrow"><span className="eyebrow-line" />Ways to Support</div>
-          <h2>Your support helps sustain learning and tradition</h2>
-          <p>Choose an area where you would like to contribute.</p>
-          <button className="button button-maroon donation-enquiry" onClick={() => go('admissions')}>Enquiry<ArrowUpRight size={15}/></button>
+          <div className="eyebrow"><span className="eyebrow-line" />आमच्या शैक्षणिक कार्यासाठी</div>
+          <h2>संस्थेच्या शैक्षणिक कार्यासाठी आणि विद्यार्थ्यांच्या अध्ययनासाठी आपण आर्थिक स्वरूपात योगदान देऊ शकता.</h2>
+          <p>आपले आर्थिक सहकार्य वेदाध्ययन, विद्यार्थ्यांच्या शैक्षणिक गरजा आणि संस्थेच्या विविध उपक्रमांना बळ देण्यास मदत करते.</p>
         </div>
         <div className="donation-grid">{[
-          ['अन्नदान', 'विद्यार्थ्यांच्या भोजनव्यवस्थेसाठी सहकार्य.'],
-          ['ग्रंथदान', 'वेद, संस्कृत व शास्त्रविषयक ग्रंथांचे दान.'],
-          ['विद्यार्थी साहाय्य', 'विद्यार्थ्यांच्या अध्ययनासाठी मदत.'],
-          ['पायाभूत सुविधा', 'अध्ययन व इतर सुविधांच्या विकासासाठी सहकार्य.']
+          ['अन्नदान', 'विद्यार्थ्यांच्या दैनंदिन भोजनव्यवस्थेसाठी आपले आर्थिक सहकार्य मोलाचे ठरते.'],
+          ['ग्रंथदान', 'वेद, संस्कृत, पारंपरिक शास्त्रे आणि शैक्षणिक संदर्भग्रंथांच्या उपलब्धतेसाठी आर्थिक सहकार्य.'],
+          ['विद्यार्थी सहाय्य', 'विद्यार्थ्यांच्या शैक्षणिक गरजा, अध्ययन साहित्य आणि शिक्षणाशी संबंधित खर्चासाठी सहकार्य.'],
+          ['पायाभूत सुविधा', 'अध्ययनासाठी आवश्यक वर्गखोल्या, शैक्षणिक साधने आणि संस्थेच्या पायाभूत सुविधांच्या विकासासाठी सहकार्य.']
         ].map(([name, desc], i) => <article className="donation-card" key={name}>
           <span className="donation-card-number">0{i + 1}</span>
           <span className="donation-card-icon"><HeartHandshake size={24}/></span>
@@ -493,15 +492,14 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
             <p>Every contribution, big or small, makes a meaningful difference in continuing our educational mission.</p>
             <p>To make a donation or learn more about supporting our school, please contact us.</p>
           </div>
-          <a className="button button-maroon supplies-link" href="mailto:vvvs.2062024@gmail.com">
-            Write to us <ArrowUpRight size={16}/>
-          </a>
+          <button className="button button-maroon supplies-link" onClick={() => go('contact')}>Contact Us<ArrowUpRight size={16}/></button>
         </section>
         <div className="donation-info-grid">
           <article className="donation-info-card donation-tax">
             <span className="donation-info-label">Tax Benefits</span>
             <h3>Give with confidence</h3>
             <p>वागीश वेदविज्ञान संस्था holds CSRA and ATG certificates. Your contributions are eligible for tax benefit under section 80G.</p>
+            <p className="donation-tax-note"><strong>टीप:</strong> देणगी देण्यापूर्वी करसवलतीची पात्रता आणि आवश्यक कागदपत्रांसाठी संस्थेशी संपर्क साधावा.</p>
           </article>
           <article className="donation-info-card">
             <span className="donation-info-label">Get in touch</span>
@@ -509,6 +507,9 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
             <p>गणेश वैद्य - <a href="tel:+919420028961">+91 94200 28961</a></p>
             <p>अमृता वैद्य - <a href="tel:+919420028722">+91 94200 28722</a></p>
             <p>Email - <a href="mailto:vvvs.2062024@gmail.com">vvvs.2062024@gmail.com</a></p>
+            <div className="donation-contact-actions">
+              <a className="button button-maroon" href={`mailto:${t.emailValue}?subject=${encodeURIComponent('Donation enquiry')}`}>Write to us<ArrowUpRight size={15}/></a>
+            </div>
           </article>
         </div>
       </div>}
