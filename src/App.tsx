@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import pageMetadata from './pageMetadata.json'
 import {
   Menu, X, ArrowUpRight, ArrowRight, BookOpen, ScrollText,
   GraduationCap, UsersRound, Phone, MapPin, Mail,
@@ -122,7 +123,7 @@ const images = {
   hero: 'https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=1800&q=85',
   manuscript: 'https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=900&q=80',
   books: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
-  temple: '/home-mission-gurukul.png',
+  temple: '/home-mission-gurukul.jpg',
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
 
@@ -130,44 +131,6 @@ const campusCoordinates = '18.459861,75.652611'
 const campusMapUrl = `https://www.google.com/maps/search/?api=1&query=${campusCoordinates}`
 
 const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
-const pageMetadata: Record<Page, { title: string; description: string }> = {
-  home: {
-    title: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कासबा भूम',
-    description: 'कासबा भूम, महाराष्ट्र येथील वागीश वेदविज्ञान संस्था. गुरुकुल पद्धतीने वेदाध्ययन, संस्कृत विद्या आणि भारतीय ज्ञानपरंपरेचे शिक्षण.'
-  },
-  about: {
-    title: 'About Us | वागीश वेदविज्ञान संस्था, कासबा भूम',
-    description: '२०२४ मध्ये स्थापन झालेल्या वागीश वेदविज्ञान संस्थेचा इतिहास, गुरुपरंपरा, ध्येय आणि कासबा भूम येथील गुरुकुल पद्धतीच्या वेदाध्ययनाविषयी जाणून घ्या.'
-  },
-  vedas: {
-    title: 'Vedas & Shakhas | ऋग्वेद, मैत्रायणी व अथर्ववेद, कासबा भूम',
-    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेच्या Vedas & Shakhas पानावर ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा आणि अथर्ववेदाच्या पारंपरिक अध्ययनाची माहिती.'
-  },
-  curriculum: {
-    title: 'Curriculum | वेद, ज्योतिष व योग, कासबा भूम',
-    description: 'वागीश वेदविज्ञान संस्था, कासबा भूम येथील वेदाध्ययन, संस्कृत, ज्योतिष आणि योगविषयक अभ्यासक्रम व अध्ययनविषयांची माहिती.'
-  },
-  admissions: {
-    title: 'Admissions | वागीश वेदविज्ञान संस्था, कासबा भूम',
-    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेतील प्रवेश चौकशीसाठी संपर्क करा. वेदाध्ययन, अभ्यासक्रम, पात्रता आणि सुविधांबद्दल माहिती मिळवा.'
-  },
-  acharyas: {
-    title: 'Student Life | गुरुकुल दिनचर्या, कासबा भूम',
-    description: 'वागीश वेदविज्ञान संस्था, कासबा भूम येथील गुरुकुल जीवन, वेदाध्ययन, संध्यावंदन, जप आणि अग्निकार्य यांची माहिती.'
-  },
-  activities: {
-    title: 'Gallery | वागीश वेदविज्ञान संस्था, कासबा भूम',
-    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेतील वेदाध्ययन, विद्यार्थी उपक्रम, प्रार्थना आणि संस्थेच्या कार्यक्रमांची छायाचित्रे.'
-  },
-  donations: {
-    title: 'Donations & Support | वागीश वेदविज्ञान संस्था',
-    description: 'कासबा भूम येथील वागीश वेदविज्ञान संस्थेच्या वेदाध्ययन, विद्यार्थी साहाय्य, ग्रंथ आणि शैक्षणिक सुविधांना मदत करण्याचे मार्ग जाणून घ्या.'
-  },
-  contact: {
-    title: 'Contact & Location | वागीश वेदविज्ञान संस्था, कासबा भूम',
-    description: 'वागीश वेदविज्ञान संस्था, जैन मंदिराजवळ, कासबा भूम, महाराष्ट्र ४१३५०४. प्रवेश चौकशी, दूरध्वनी, ई-मेल आणि कॅम्पस नकाशा.'
-  }
-}
 const basePath = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, '')
 const pageFromPath = (): Page => {
   const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '')
@@ -179,12 +142,25 @@ export default function App() {
   const [page, setPage] = useState<Page>(pageFromPath)
   const [menuOpen, setMenuOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
   const t = siteText
   useEffect(() => {
     const onPopState = () => { setPage(pageFromPath()); setMenuOpen(false) }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuToggleRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   useEffect(() => {
     document.documentElement.lang = 'mr'
@@ -227,7 +203,7 @@ export default function App() {
           </button>
           <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
             {navPages.map((p, i) => (
-              <button key={p} className={`nav-link ${page === p ? 'active' : ''}`} onClick={() => go(p)}>{navLabels[i]}</button>
+              <button key={p} className={`nav-link ${page === p ? 'active' : ''}`} aria-current={page === p ? 'page' : undefined} onClick={() => go(p)}>{navLabels[i]}</button>
             ))}
             <div className="mobile-header-actions">
               <button className="mobile-donation" onClick={() => go('donations')}>Donate</button>
@@ -235,7 +211,7 @@ export default function App() {
           </nav>
           <div className="header-actions">
             <button className="header-cta donation-cta" onClick={() => go('donations')}>Donate<HeartHandshake size={14} /></button>
-            <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
+            <button ref={menuToggleRef} className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
       </header>
@@ -264,7 +240,7 @@ export default function App() {
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src="/home-knowledge-tradition-new.jpg" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" />
+                <img src="/home-knowledge-tradition-new.jpg" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" loading="lazy" decoding="async" />
                 <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
                 {/* <div className="vertical-label">सनातन विद्या</div> */}
               </div>
@@ -300,7 +276,7 @@ export default function App() {
           </section>
 
           <section className="mission section-pad">
-            <div className="mission-image"><img src={images.temple} alt="भारतीय मंदिर स्थापत्य" /></div>
+            <div className="mission-image"><img src={images.temple} alt="भारतीय मंदिर स्थापत्य" loading="lazy" decoding="async" /></div>
             <div className="mission-content">
               <div className="eyebrow light"><span className="eyebrow-line" />{t.goalsLabel}</div>
               <h2>{t.goalsTitle}</h2>
@@ -323,7 +299,7 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <div className="footer-logo"><img src="/vagish-logo-transparent.png" alt="वागीश वेद विज्ञान संस्था" /></div>
+            <div className="footer-logo"><img src="/vagish-logo-transparent-optimized.png" alt="वागीश वेद विज्ञान संस्था" loading="lazy" decoding="async" /></div>
             <h3>वागीश वेदविज्ञान संस्था</h3><p>॥ स्वाध्यायान्मा प्रमदः ॥</p>
             <div className="footer-actions">
               <button className="button button-gold" onClick={() => go('donations')}>Donations &amp; Support<ArrowUpRight size={15} /></button>
@@ -370,7 +346,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </section>
         <section className="about-overview">
           <div className="about-image-wrap">
-            <img src="/about-vedic-books.png" alt="चार वेदांचे ग्रंथ" />
+            <img src="/about-vedic-books.jpg" alt="चार वेदांचे ग्रंथ" loading="lazy" decoding="async" />
             <span>गुरुकुल पद्धतीने वेदाध्ययन</span>
           </div>
           <div className="about-copy">
@@ -395,7 +371,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = ['/rigveda-samhita.png', '/maitrayani-samhita.png', '/atharvaveda-samhita.png']
+          const studyImages = ['/rigveda-samhita.jpg', '/maitrayani-samhita.jpg', '/atharvaveda-samhita.jpg']
           const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
           const studyDescriptions = [
             'ऋग्वेद हा प्राचीन वैदिक ज्ञानपरंपरेचा महत्त्वपूर्ण स्रोत आहे. यामध्ये विविध देवतांची स्तुती करणाऱ्या ऋचा आणि सूक्तांचा समावेश आहे. ऋग्वेद संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
@@ -404,7 +380,7 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           ]
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
-              <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" />
+              <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" decoding="async" />
               <span className="vedas-study-number">{`०${i + 1}`}</span>
             </div>
             <div className="vedas-study-content">
@@ -463,12 +439,12 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </div>
         <div className="student-life-grid">
           {[
-            { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', image: '/student-life-arghya-jap.png', alt: 'शिष्य अर्घ्य अर्पण करताना' },
-            { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.png', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
-            { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.png', alt: 'अग्निकार्य करताना शिष्य' },
+            { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', image: '/student-life-arghya-jap.jpg', alt: 'शिष्य अर्घ्य अर्पण करताना' },
+            { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.jpg', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
+            { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.jpg', alt: 'अग्निकार्य करताना शिष्य' },
             { name: 'वेदाध्ययन', desc: 'गुरुजींच्या मार्गदर्शनाखाली वेदाध्ययन केले जाते.', image: '/student-life-vedadhyayan-new.jpg', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
           ].map((activity, i) => <article className="student-life-card" key={activity.name}>
-            <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" /></div>
+            <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" decoding="async" /></div>
             <div className="student-life-card-copy"><span>{`०${i + 1}`}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
           </article>)}
         </div>
@@ -481,14 +457,14 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
       {page === 'activities' && <div className="gallery-page">
         <p className="gallery-intro">वागीश वेदविज्ञान संस्थेतील वेदाध्ययन, विद्यार्थ्यांचे दैनंदिन जीवन, धार्मिक कार्यक्रम आणि विविध शैक्षणिक उपक्रमांच्या आठवणींचा हा छायाचित्र संग्रह.</p>
         <div className="gallery-grid">{[
-        { image: '/gallery-submission-1.png', caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
+        { image: '/gallery-submission-1.jpg', caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
         { image: '/home-knowledge-tradition-new.jpg', caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' },
-        { image: '/gallery-submission-3.png', caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
-        { image: '/gallery-submission-4.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
-        { image: '/gallery-submission-5.png', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
-        { image: '/gallery-submission-6.png', caption: 'अग्निकार्य', alt: 'अग्निकार्य करताना विद्यार्थी' },
-        { image: '/gallery-submission-8.png', caption: 'प्रार्थना', alt: 'प्रार्थना करताना विद्यार्थी' }
-      ].map(({ image, caption, alt }) => <div className="gallery-item" key={image}><img src={image} alt={alt} loading="lazy" /><span>{caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
+        { image: '/gallery-submission-3.jpg', caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
+        { image: '/gallery-submission-4.jpg', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
+        { image: '/gallery-submission-5.jpg', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
+        { image: '/gallery-submission-6.jpg', caption: 'अग्निकार्य', alt: 'अग्निकार्य करताना विद्यार्थी' },
+        { image: '/gallery-submission-8.jpg', caption: 'प्रार्थना', alt: 'प्रार्थना करताना विद्यार्थी' }
+      ].map(({ image, caption, alt }) => <div className="gallery-item" key={image}><img src={image} alt={alt} loading="lazy" decoding="async" /><span>{caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
       {page === 'donations' && <div className="donation-page">
         <div className="donation-section-heading">
           <div className="eyebrow"><span className="eyebrow-line" />Ways to Support</div>

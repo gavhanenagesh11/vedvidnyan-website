@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The production build prepares the project for GitHub Pages, including direct entry pages for each site section.
+The production build prepares direct entry pages for each site section and writes route-specific page titles and descriptions from `src/pageMetadata.json`.
 
 ## GitHub Pages
 
