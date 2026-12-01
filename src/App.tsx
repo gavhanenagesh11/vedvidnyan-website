@@ -46,7 +46,7 @@ const siteText = {
   phone: 'दूरध्वनी',
   address: 'संस्थेचा पत्ता',
   email: 'ई-मेल',
-  addressValue: 'जैन मंदिराजवळ, कासबा भूम, महाराष्ट्र – ४१३५०४',
+  addressValue: 'जैन मंदिराजवळ, कसबा भूम, महाराष्ट्र – ४१३५०४',
   emailValue: 'vvvs.2062024@gmail.com',
   contactPeople: 'गणेश वैद्य / अमृता वैद्य',
   footerText: 'वैदिक ज्ञान, संस्कृत विद्या आणि गुरु-शिष्य परंपरेच्या संवर्धनासाठी समर्पित.',
@@ -508,15 +508,15 @@ const englishPageMetadata = {
   contact: { title: 'Contact & Location | Vagish Ved Vidyan Organisation', description: 'Contact Vagish Ved Vidyan Organisation near Jain Temple, Kasba Bhoom, Maharashtra 413504. Find phone, email, admissions, and campus location.' }
 }
 const marathiPageTitles: Record<Page, string> = {
-  home: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कासबा भूम',
-  about: 'आमच्याविषयी | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  home: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कसबा भूम',
+  about: 'आमच्याविषयी | वागीश वेदविज्ञान संस्था, कसबा भूम',
   vedas: 'वेद व शाखा | ऋग्वेद, मैत्रायणी व अथर्ववेद',
   curriculum: 'अभ्यासक्रम | वेद, ज्योतिष व योग',
-  admissions: 'प्रवेश | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  admissions: 'प्रवेश | वागीश वेदविज्ञान संस्था, कसबा भूम',
   acharyas: 'विद्यार्थी जीवन | गुरुकुल दिनचर्या',
-  activities: 'छायाचित्रे | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  activities: 'छायाचित्रे | वागीश वेदविज्ञान संस्था, कसबा भूम',
   donations: 'देणगी व सहकार्य | वागीश वेदविज्ञान संस्था',
-  contact: 'संपर्क व ठिकाण | वागीश वेदविज्ञान संस्था, कासबा भूम'
+  contact: 'संपर्क व ठिकाण | वागीश वेदविज्ञान संस्था, कसबा भूम'
 }
 
 const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
