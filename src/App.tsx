@@ -531,7 +531,7 @@ export default function App() {
   const [page, setPage] = useState<Page>(pageFromPath)
   const [language, setLanguage] = useState<'mr' | 'en'>(() => {
     const savedLanguage = window.localStorage.getItem('vvvs-language')
-    return savedLanguage === 'en' ? 'en' : 'mr'
+    return savedLanguage === 'mr' ? 'mr' : 'en'
   })
   const [menuOpen, setMenuOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
