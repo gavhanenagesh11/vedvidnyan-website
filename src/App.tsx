@@ -9,19 +9,19 @@ import {
 type Page = 'home' | 'about' | 'vedas' | 'curriculum' | 'admissions' | 'acharyas' | 'activities' | 'donations' | 'contact'
 
 const siteText = {
-  nav: ['Home', 'About Us', 'Vedas & Shakhas', 'Curriculum', 'Student Life', 'Gallery', 'Donations & Support', 'Admissions', 'Contact'],
+  nav: ['मुख्यपृष्ठ', 'आमच्याविषयी', 'वेद व शाखा', 'अभ्यासक्रम', 'विद्यार्थी जीवन', 'छायाचित्रे', 'देणगी व सहकार्य', 'प्रवेश', 'संपर्क'],
   institute: 'वागीश वेदविज्ञान संस्था',
-  pageHome: 'Home',
-  pageVedas: 'Vedas & Shakhas',
-  pageContact: 'Contact',
+  pageHome: 'मुख्यपृष्ठ',
+  pageVedas: 'वेद व शाखा',
+  pageContact: 'संपर्क',
   eyebrow: 'वैदिक ज्ञान · संस्कृत विद्या · गुरु-शिष्य परंपरा',
   blessing: '॥ श्रीगुरुभ्यो नमः ॥',
   heroTitle: 'वागीश वेदविज्ञान संस्था',
   heroText: 'वैदिक ज्ञानपरंपरेचे जतन, संवर्धन आणि वेदाध्ययनाच्या प्रसारासाठी समर्पित संस्था. येथे वेद, संस्कृत, ज्योतिष आणि योगाचे अध्ययन केले जाते.',
   heroAbout: 'संस्थेविषयी जाणून घ्या',
   heroContact: 'संपर्क साधा',
-  admission: 'Enquire About Admission',
-  courses: 'Explore Courses',
+  admission: 'प्रवेशासाठी चौकशी करा',
+  courses: 'अभ्यासक्रम पहा',
   aboutLabel: 'आमच्या पाठशाळेविषयी',
   aboutTitle: 'परंपरेतून ज्ञानाकडे',
   aboutText: 'वागीश वेदविज्ञान संस्था ही वेदाध्ययन, संस्कृतविद्या आणि पारंपारिक भारतीय ज्ञानपरंपरेच्या संवर्धनासाठी समर्पित आहे. आचार्यांच्या मार्गदर्शनाखाली विद्यार्थ्यांना वेदपाठ, स्वरशुद्धी, उच्चारशुद्धी आणि स्वाध्यायाची संधी उपलब्ध करून देणे हे आमचे उद्दिष्ट आहे.',
@@ -50,23 +50,23 @@ const siteText = {
   emailValue: 'vvvs.2062024@gmail.com',
   contactPeople: 'गणेश वैद्य / अमृता वैद्य',
   footerText: 'वैदिक ज्ञान, संस्कृत विद्या आणि गुरु-शिष्य परंपरेच्या संवर्धनासाठी समर्पित.',
-  footerLinks: 'Quick Links',
+  footerLinks: 'महत्त्वाचे दुवे',
   allRights: 'सर्व हक्क राखीव.',
   formName: 'विद्यार्थ्याचे नाव',
-  contactFormName: 'Your Name',
-  contactFormPhone: 'Phone Number',
-  contactFormMessage: 'Message',
+  contactFormName: 'आपले नाव',
+  contactFormPhone: 'दूरध्वनी क्रमांक',
+  contactFormMessage: 'संदेश',
   formPhone: 'मोबाईल क्रमांक',
   formCourse: 'अभ्यासक्रम निवडा',
   formMessage: 'संदेश',
-  send: 'Submit Enquiry',
-  contactFormTitle: 'Contact Us',
-  contactFormIntro: 'Fill in the details below to send us a message.',
-  contactSend: 'Send Message',
+  send: 'चौकशी पाठवा',
+  contactFormTitle: 'संपर्क साधा',
+  contactFormIntro: 'संदेश पाठवण्यासाठी खालील माहिती भरा.',
+  contactSend: 'संदेश पाठवा',
   contactFormSuccess: 'तुमचा संदेश यशस्वीरीत्या पाठवला आहे. आम्ही लवकरच संपर्क करू.',
   admissionFormSuccess: 'तुमची प्रवेश चौकशी यशस्वीरीत्या पाठवली आहे. आम्ही लवकरच संपर्क करू.',
   formNote: 'ही चौकशी FormSubmit सेवेद्वारे संस्थेच्या ई-मेलवर पाठवली जाईल.',
-  pageAbout: 'About Us',
+  pageAbout: 'आमच्याविषयी',
   pageAboutText: 'संस्थेची स्थापना, इतिहास, उद्दिष्टे आणि वैदिक ज्ञानपरंपरेच्या जतनासाठी केलेल्या कार्याची माहिती.',
   history: [
     {
@@ -84,7 +84,7 @@ const siteText = {
   ],
   historyTitle: 'संस्थेचा इतिहास',
   pageVedasText: 'वेदशाखा आणि त्यांच्या अध्ययनपरंपरेची माहिती.',
-  pageCurriculum: 'Curriculum',
+  pageCurriculum: 'अभ्यासक्रम',
   pageCurriculumText: 'वेदशास्त्र आणि ज्योतिषशास्त्रातील विविध अध्ययनविषयांची माहिती.',
   curriculum: [
     { name: 'वेदशास्त्र', desc: 'वेदसंहिता, वेदपाठ, स्वरशुद्धी आणि वैदिक मंत्रांच्या अर्थाचा अभ्यास.', topics: [
@@ -100,24 +100,383 @@ const siteText = {
       { name: 'ज्योतिष विशारद', desc: 'दशा, गोचर आणि कुंडलीतील योगांचा सखोल अभ्यास व फलितविचार.' }
     ] }
   ],
-  pageAdmissions: 'Admissions',
+  pageAdmissions: 'प्रवेश',
   admissionSteps: [
     { title: 'प्रवेश चौकशी अर्ज भरा.', description: 'विद्यार्थ्याची प्राथमिक माहिती भरून प्रवेशासाठी चौकशी नोंदवा.' },
     { title: 'पाठशाळेशी संपर्क साधा.', description: 'प्रवेशासंबंधी अधिक माहिती व मार्गदर्शन मिळवा.' },
     { title: 'आचार्य किंवा व्यवस्थापनाशी चर्चा करा.', description: 'अभ्यासक्रम, अध्ययनपद्धती आणि प्रवेशासंबंधी माहिती जाणून घ्या.' },
     { title: 'आवश्यक कागदपत्रे व पात्रता तपासा.', description: 'प्रवेशासाठी आवश्यक कागदपत्रे आणि पात्रतेची माहिती निश्चित करा.' }
   ],
-  pageActivities: 'Gallery',
+  pageActivities: 'छायाचित्रे',
   activityText: 'संस्थेतील वेदाध्ययन, वैदिक उपक्रम, धार्मिक कार्यक्रम आणि विद्यार्थ्यांच्या विविध गतिविधींची छायाचित्रे.',
-  pageDonations: 'Donations & Support',
+  pageDonations: 'देणगी व सहकार्य',
   donationText: 'अन्नदान, ग्रंथदान, विद्यार्थी साहाय्य आणि पायाभूत सुविधांच्या विकासासाठी आपण सहकार्य करू शकता.',
-  pageAcharyas: 'Student Life',
+  pageAcharyas: 'विद्यार्थी जीवन',
   acharyaText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन दिनचर्येत संध्या वंदन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
   viewDetails: 'अधिक माहिती',
   courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'सामवेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
   selectCourse: 'अभ्यासक्रम निवडा',
-  galleryNote: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरे अशा विविध कार्यक्रमांची माहिती व वृत्त येथे प्रसिद्ध केले जाईल.'
+  galleryNote: 'वेदपारायण, वार्षिक परीक्षा, संस्कृत संभाषण, ग्रंथपूजन, व्याख्याने आणि शैक्षणिक शिबिरे अशा विविध कार्यक्रमांची माहिती व वृत्त येथे प्रसिद्ध केले जाईल.',
+  ui: {
+    home: 'मुख्यपृष्ठ',
+    brandName: 'वागीश वेदविज्ञान संस्था',
+    brandAlt: 'वागीश वेद विज्ञान संस्था',
+    menuOpen: 'मेनू उघडा',
+    menuClose: 'मेनू बंद करा',
+    donationButton: 'देणगी द्या',
+    languageEnglish: 'English',
+    languageMarathi: 'मराठी',
+    heroNote: 'श्रुतीपरंपरेचा आदर · ज्ञानाचा अखंड प्रवाह',
+    heroBottom: 'परंपरा • साधना • ज्ञान',
+    introImageAlt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी',
+    introCaption: 'ज्ञानपरंपरेचा वारसा',
+    introQuote: 'विद्या ही केवळ अभ्यास नसून ती जीवनाला दिशा देणारी साधना आहे.',
+    studySubtitle: 'प्रत्येक शाखेची वैशिष्ट्ये जाणून घ्या.',
+    availabilityNote: '* प्रत्येक वेदशाखेतील अध्ययनपद्धती, उपलब्ध पाठ्यसाहित्य आणि अभ्यासक्रमासंबंधी अधिक माहितीसाठी कृपया संस्थेशी संपर्क साधावा.',
+    templeAlt: 'भारतीय मंदिर स्थापत्य',
+    admissionEyebrow: 'प्रवेश चौकशी',
+    footerDonations: 'देणगी व सहकार्य',
+    footerMotto: '॥ स्वाध्यायान्मा प्रमदः ॥',
+    mapLink: 'नकाशावर पहा ↗',
+    footerCopyright: 'सर्व हक्क राखीव.',
+    footerTagline: 'श्रद्धा · संस्कृती · अध्यापन',
+    floatingContact: 'संपर्क',
+    pageHomeTitle: 'मुख्यपृष्ठ',
+    aboutYear: 'स्थापना – २०२४',
+    aboutImageAlt: 'चार वेदांचे ग्रंथ',
+    aboutImageCaption: 'गुरुकुल पद्धतीने वेदाध्ययन',
+    aboutGoalsTitle: 'ध्येय व उद्दिष्टे',
+    instituteInfoLabel: 'संस्थेची माहिती',
+    instituteInfoTitle: 'संस्थेची वैशिष्ट्ये',
+    instituteInfoIntro: 'संस्थेत प्रामुख्याने वेद, ज्योतिष आणि योगाचा अभ्यास घेतला जातो.',
+    instituteInfoFacts: [
+      'विद्यार्थ्यांना वेदपाठशाळेत वेदाध्ययनासह शालेय शिक्षणही दिले जाते.',
+      'ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद या वैदिक परंपरांतील महत्त्वपूर्ण अध्ययनशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.'
+    ],
+    vedasTradition: 'अध्ययनपरंपरा',
+    vedasStudyImageAlts: ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ'],
+    vedasStudyDescriptions: [
+      'ऋग्वेद हा प्राचीन वैदिक ज्ञानपरंपरेचा महत्त्वपूर्ण स्रोत आहे. यामध्ये विविध देवतांची स्तुती करणाऱ्या ऋचा आणि सूक्तांचा समावेश आहे. ऋग्वेद संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
+      'मैत्रायणी शाखा ही कृष्ण यजुर्वेदाची एक प्राचीन शाखा आहे. यामध्ये यज्ञविधी, मंत्र आणि वैदिक कर्मकांडांचे ज्ञान समाविष्ट आहे. मैत्रायणी संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
+      'अथर्ववेद हा चार वेदांपैकी एक महत्त्वपूर्ण वेद आहे. यामध्ये जीवन, आरोग्य, शांती, प्रार्थना आणि विविध वैदिक विषयांचा समावेश आहे. अथर्ववेद संहिता आणि त्यातील वैदिक मंत्रांचे अध्ययन केले जाते.'
+    ],
+    vedasMethodTitle: 'अध्ययनाची पारंपरिक पद्धती',
+    vedasMethodText: 'वैदिक ज्ञानाचे अध्ययन पारंपरिक पाठपरंपरेनुसार केले जाते. आचार्यांच्या मार्गदर्शनाखाली मंत्रांचे शुद्ध उच्चार, स्वर, पाठांतर आणि नियमित स्वाध्याय यांना महत्त्व दिले जाते.',
+    vedasMethods: [
+      { title: 'संहितापाठ', description: 'वैदिक मंत्रांचे अध्ययन' },
+      { title: 'स्वर व उच्चार', description: 'शुद्ध उच्चारांचा सराव' },
+      { title: 'पदपाठ व क्रमपाठ', description: 'पारंपरिक पाठपद्धतींचा अभ्यास' },
+      { title: 'स्वाध्याय', description: 'नियमित अध्ययन व अभ्यास' }
+    ],
+    curriculumFeaturesTitle: 'अध्ययनाची वैशिष्ट्ये',
+    curriculumFeatures: [
+      'आचार्यांच्या मार्गदर्शनाखाली अध्ययन.',
+      'नियमित स्वाध्याय आणि पाठांतर.',
+      'शुद्ध उच्चार व स्वरांचा सराव.',
+      'मौखिक परीक्षा आणि अध्ययनाचे मूल्यमापन.'
+    ],
+    curriculumNote: 'अभ्यासक्रमाचा कालावधी, शुल्क, परीक्षा व प्रमाणपत्रासंबंधी सविस्तर माहितीसाठी संस्थेशी संपर्क साधावा.',
+    admissionStepsEyebrow: 'प्रवेशाचे टप्पे',
+    admissionStepsTitle: 'प्रवेश कसा घ्यावा?',
+    admissionNote: 'वयोमर्यादा, शुल्क, शिष्यवृत्ती आणि निवासव्यवस्थेबाबत अधिक माहितीसाठी कृपया संस्थेशी संपर्क साधावा.',
+    studentLifeTitle: 'शिष्यांची दिनचर्या',
+    studentLifeActivities: [
+      { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', alt: 'शिष्य अर्घ्य अर्पण करताना' },
+      { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
+      { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', alt: 'अग्निकार्य करताना शिष्य' },
+      { name: 'वेदाध्ययन', desc: 'गुरुजींच्या मार्गदर्शनाखाली वेदाध्ययन केले जाते.', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
+    ],
+    gurukulRoutineTitle: 'गुरुकुलातील दिनचर्या',
+    gurukulRoutineText: 'गुरुकुलातील विद्यार्थ्यांचे जीवन हे शिस्त, स्वाध्याय, साधना आणि अध्ययन यांवर आधारित असते. दैनंदिन उपक्रमांमधून विद्यार्थ्यांमध्ये नियमितता, एकाग्रता आणि वैदिक संस्कारांची जाणीव विकसित करण्याचा प्रयत्न केला जातो.',
+    galleryIntro: 'वागीश वेदविज्ञान संस्थेतील वेदाध्ययन, विद्यार्थ्यांचे दैनंदिन जीवन, धार्मिक कार्यक्रम आणि विविध शैक्षणिक उपक्रमांच्या आठवणींचा हा छायाचित्र संग्रह.',
+    galleryItems: [
+      { caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
+      { caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' },
+      { caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
+      { caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
+      { caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
+      { caption: 'अग्निकार्य', alt: 'अग्निकार्य करताना विद्यार्थी' },
+      { caption: 'प्रार्थना', alt: 'प्रार्थना करताना विद्यार्थी' }
+    ],
+    donationEyebrow: 'आमच्या शैक्षणिक कार्यासाठी',
+    donationHeading: 'संस्थेच्या शैक्षणिक कार्यासाठी आणि विद्यार्थ्यांच्या अध्ययनासाठी आपण आर्थिक स्वरूपात योगदान देऊ शकता.',
+    donationIntro: 'आपले आर्थिक सहकार्य वेदाध्ययन, विद्यार्थ्यांच्या शैक्षणिक गरजा आणि संस्थेच्या विविध उपक्रमांना बळ देण्यास मदत करते.',
+    donationCategories: [
+      { name: 'अन्नदान', desc: 'विद्यार्थ्यांच्या दैनंदिन भोजनव्यवस्थेसाठी आपले आर्थिक सहकार्य मोलाचे ठरते.' },
+      { name: 'ग्रंथदान', desc: 'वेद, संस्कृत, पारंपरिक शास्त्रे आणि शैक्षणिक संदर्भग्रंथांच्या उपलब्धतेसाठी आर्थिक सहकार्य.' },
+      { name: 'विद्यार्थी सहाय्य', desc: 'विद्यार्थ्यांच्या शैक्षणिक गरजा, अध्ययन साहित्य आणि शिक्षणाशी संबंधित खर्चासाठी सहकार्य.' },
+      { name: 'पायाभूत सुविधा', desc: 'अध्ययनासाठी आवश्यक वर्गखोल्या, शैक्षणिक साधने आणि संस्थेच्या पायाभूत सुविधांच्या विकासासाठी सहकार्य.' }
+    ],
+    donationCalloutEyebrow: 'देणगीद्वारे आमच्या पाठशाळेला सहकार्य करा',
+    donationCalloutTitle: 'वैदिक शिक्षणाचे जतन आणि प्रसार करण्यासाठी सहकार्य करा',
+    donationCalloutParagraphs: [
+      'आपले आर्थिक सहकार्य वागीश वेदविज्ञान संस्थेला पारंपरिक वैदिक शिक्षणासाठी आणि विद्यार्थ्यांना उत्तम अध्ययन वातावरण उपलब्ध करून देण्यासाठी मदत करते.',
+      'पाठशाळेचे शैक्षणिक उपक्रम, विद्यार्थ्यांचे अध्ययन साहित्य, पायाभूत सुविधा आणि वैदिक ज्ञानाचे जतन यांसाठी देणगीचे स्वागत आहे.',
+      'आपली प्रत्येक देणगी, लहान असो वा मोठी, संस्थेचे शैक्षणिक कार्य पुढे नेण्यासाठी मोलाची ठरते.',
+      'देणगी देण्यासाठी किंवा पाठशाळेला सहकार्य करण्याविषयी अधिक माहिती जाणून घेण्यासाठी कृपया आमच्याशी संपर्क साधा.'
+    ],
+    donationContactButton: 'संपर्क साधा',
+    taxBenefits: 'करसवलतीची माहिती',
+    taxHeading: 'विश्वासाने देणगी द्या',
+    taxDescription: 'वागीश वेदविज्ञान संस्थेकडे CSRA आणि ATG प्रमाणपत्रे आहेत. देणगीवर आयकर कायद्याच्या कलम ८०G अंतर्गत करसवलत मिळू शकते.',
+    taxNote: 'देणगी देण्यापूर्वी करसवलतीची पात्रता आणि आवश्यक कागदपत्रांसाठी संस्थेशी संपर्क साधावा.',
+    getInTouch: 'संपर्क साधा',
+    donationContactTitle: 'देणगीसाठी संपर्क तपशील',
+    writeToUs: 'आम्हाला लिहा',
+    contactNames: ['गणेश वैद्य', 'अमृता वैद्य'],
+    emailLabel: 'ई-मेल',
+    contactUsTitle: 'संपर्क साधा',
+    contactMapLink: 'गूगल नकाशावर संस्थेचे ठिकाण पहा',
+    contactMapTitle: '१८ अंश २७ मिनिटे ३५.५ सेकंद उत्तर आणि ७५ अंश ३९ मिनिटे ९.४ सेकंद पूर्व येथे संस्थेचे ठिकाण दर्शविणारा नकाशा',
+    admissionFormTitle: 'प्रवेश चौकशी अर्ज',
+    admissionFormIntro: 'खालील माहिती भरा',
+    admissionFormName: 'पूर्ण नाव लिहा',
+    admissionFormMessage: 'तुमचा संदेश (ऐच्छिक)',
+    formSubmitError: 'चौकशी पाठवता आली नाही. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.',
+    formSubmitSending: 'पाठवत आहे…',
+    formThankYou: 'धन्यवाद!',
+    contactFormPlaceholderName: 'आपले नाव लिहा',
+    contactFormPlaceholderMessage: 'आपला संदेश लिहा'
+  }
 } as const
+
+type Localized<T> = T extends string
+  ? string
+  : T extends readonly (infer Item)[]
+    ? readonly Localized<Item>[]
+    : T extends object
+      ? { [Key in keyof T]: Localized<T[Key]> }
+      : T
+
+const englishText: Localized<typeof siteText> = {
+  ...siteText,
+  nav: ['Home', 'About Us', 'Vedas & Shakhas', 'Curriculum', 'Student Life', 'Gallery', 'Donations & Support', 'Admissions', 'Contact'],
+  institute: 'Vagish Vedic Science Institute',
+  pageHome: 'Home',
+  pageVedas: 'The Vedas',
+  pageContact: 'Contact',
+  eyebrow: 'Vedic knowledge · Sanskrit learning · Guru–disciple tradition',
+  blessing: '॥ Shri Gurubhyo Namah ॥',
+  heroTitle: 'Vagish Vedic Science Institute',
+  heroText: 'An institute dedicated to preserving and sharing the Vedic knowledge tradition through Vedic study. Students learn the Vedas, Sanskrit, Jyotish, and Yoga.',
+  heroAbout: 'Discover the Institute',
+  heroContact: 'Contact Us',
+  admission: 'Enquire About Admission',
+  courses: 'Explore Courses',
+  aboutLabel: 'About our pathshala',
+  aboutTitle: 'From tradition to knowledge',
+  aboutText: 'Vagish Vedic Science Institute is dedicated to Vedic learning, Sanskrit, and the preservation of India’s traditional knowledge. Under the guidance of acharyas, students have the opportunity to learn Vedic recitation, accurate accent and pronunciation, and self-study.',
+  studyLabel: 'What we study',
+  studyTitle: 'An introduction to the Vedas and their branches',
+  vedasIntroTitle: 'From tradition to knowledge – Vagish',
+  vedasQualities: ['Accurate Vedic accent', 'Concentration', 'Clear pronunciation', 'Values'],
+  studies: [
+    { name: 'Rigveda', desc: 'Study of the Rigveda Samhita, Padapatha and Kramapatha, along with Shrauta and Smarta subjects.', topics: ['Rigveda Samhita', 'Padapatha', 'Kramapatha', 'Shrauta', 'Smarta studies'] },
+    { name: 'Yajurveda – Maitrayani Shakha', desc: 'Study of the Maitrayani Samhita, Padapatha and Kramapatha, along with Shrauta and Smarta subjects.', topics: ['Maitrayani Samhita', 'Padapatha', 'Kramapatha', 'Shrauta and Smarta studies'] },
+    { name: 'Atharvaveda', desc: 'Study of the Atharvaveda Samhita and Shrauta and Smarta practices.', topics: ['Samhita', 'Shrauta and Smarta practices'] }
+  ],
+  goalsLabel: 'Our mission',
+  goalsTitle: 'Preserving the Vedic tradition',
+  goals: [
+    'Preserve Vedic knowledge through traditional study and recitation.',
+    'Provide students with a disciplined and supportive learning environment.',
+    'Encourage the study of Sanskrit and traditional subjects.',
+    'Pass the Vedic tradition on to future generations.'
+  ],
+  learnMore: 'Learn More',
+  admissionTitle: 'Get in touch to learn about Vedic study',
+  admissionText: 'Contact the pathshala for information about admission, curriculum, fees, and available facilities.',
+  contactTitle: 'Contact Information',
+  contactText: 'Contact us to learn more about admissions, courses, Vedic study, and activities at the institute.',
+  contactPerson: 'Contact person',
+  phone: 'Phone',
+  address: 'Institute address',
+  email: 'Email',
+  addressValue: 'Near Jain Temple, Kasba Bhoom, Maharashtra – 413504',
+  emailValue: 'vvvs.2062024@gmail.com',
+  contactPeople: 'Ganesh Vaidya / Amruta Vaidya',
+  footerText: 'Dedicated to Vedic knowledge, Sanskrit learning, and the guru–disciple tradition.',
+  footerLinks: 'Quick Links',
+  allRights: 'All rights reserved.',
+  formName: 'Student name',
+  contactFormName: 'Your Name',
+  contactFormPhone: 'Phone Number',
+  contactFormMessage: 'Message',
+  formPhone: 'Mobile number',
+  formCourse: 'Select a course',
+  formMessage: 'Message',
+  send: 'Submit Enquiry',
+  contactFormTitle: 'Contact Us',
+  contactFormIntro: 'Fill in the details below to send us a message.',
+  contactSend: 'Send Message',
+  contactFormSuccess: 'Your message has been sent successfully. We will be in touch soon.',
+  admissionFormSuccess: 'Your admission enquiry has been sent successfully. We will be in touch soon.',
+  formNote: 'This enquiry will be sent to the institute by email through FormSubmit.',
+  pageAbout: 'About Us',
+  pageAboutText: 'Learn about the institute’s history, mission, and work to preserve the Vedic knowledge tradition.',
+  history: [
+    { title: 'The Institute’s Origins', text: 'Vagish Vedic Science Institute was established in 2024 with the aim of preserving the sacred legacy of Vedic learning and passing this knowledge on to future generations.' },
+    { title: 'Founders and Guides', text: 'The institute was inspired and guided by the revered teachers Ahitagni Gavamayanasamvatsara Satrayaji Shri Narayan Govind Kale (Nana Kale), Ahitagni Vedamurti Shri Vijay Narayan Manerikar, and Shatshakhadhyayi Vedamurti Shri G. Parameshwar Dikshit.' },
+    { title: 'The Institute’s Work', text: 'Vedic study is taught in the gurukul tradition at Vagish Vedic Science Institute. Alongside traditional Vedic learning, students develop discipline, self-reliance, and an understanding of Indian culture. Under the guidance of the institute’s president, Vedamurti Shri Ganesh Suresh Vaidya (Sachin Vaidya), the pathshala continues its work to preserve the Vedic tradition and nurture students grounded in its values.' }
+  ],
+  historyTitle: 'The Institute’s History',
+  pageVedasText: 'Learn about Vedic branches and their traditional methods of study.',
+  pageCurriculum: 'Curriculum',
+  pageCurriculumText: 'Explore the subjects offered in Vedic studies and Jyotish.',
+  curriculum: [
+    { name: 'Vedic Studies', desc: 'Study of Vedic texts, recitation, accurate accent, and the meaning of Vedic mantras.', topics: [
+      { name: 'Vedic recitation', desc: 'Samhita recitation and related traditional methods.' },
+      { name: 'Accent and pronunciation', desc: 'Listening and practice under the guidance of acharyas.' },
+      { name: 'Sanskrit', desc: 'Devanagari reading, vocabulary, and essential grammar.' },
+      { name: 'Traditional texts', desc: 'Relevant texts and subjects available at the institute.' },
+      { name: 'Assessment', desc: 'Memorisation, oral examinations, and progress reviews.' }
+    ] },
+    { name: 'Jyotish', desc: 'Foundations of Vedanga Jyotish, calendar calculation, nakshatras, and the Panchanga.', topics: [
+      { name: 'Jyotish Prabodh', desc: 'Introduction to planets, zodiac signs, nakshatras, and the Panchanga.' },
+      { name: 'Jyotish Pragya', desc: 'Study of birth charts, houses, planetary positions, and introductory interpretation.' },
+      { name: 'Jyotish Visharad', desc: 'In-depth study of dashas, transits, chart combinations, and interpretation.' }
+    ] }
+  ],
+  pageAdmissions: 'Admissions',
+  admissionSteps: [
+    { title: 'Submit an admission enquiry', description: 'Share the student’s basic information to register an admission enquiry.' },
+    { title: 'Contact the pathshala', description: 'Get further information and guidance about admission.' },
+    { title: 'Speak with an acharya or the administration', description: 'Learn about the curriculum, study methods, and admission process.' },
+    { title: 'Check the documents and eligibility', description: 'Confirm the documents and eligibility requirements for admission.' }
+  ],
+  pageActivities: 'Gallery',
+  activityText: 'Photographs of Vedic study, traditional observances, institute events, and student activities.',
+  pageDonations: 'Donations & Support',
+  donationText: 'Your contribution can support student meals, books, educational needs, and the development of institute facilities.',
+  pageAcharyas: 'Student Life',
+  acharyaText: 'A gurukul day includes Sandhya Vandana, japa, Agnikarya, and Vedic study, alongside discipline and self-study.',
+  viewDetails: 'Learn More',
+  courseOptions: ['Rigveda', 'Maitrayani Shakha', 'Yajurveda', 'Samaveda', 'Atharvaveda', 'Jyotish', 'Sanskrit Studies', 'Other enquiry'],
+  selectCourse: 'Select a course',
+  galleryNote: 'Updates and information about Veda recitations, annual examinations, Sanskrit conversation, book worship, lectures, and educational camps will be shared here.',
+  ui: {
+    ...siteText.ui,
+    home: 'Home',
+    brandName: 'Vagish Vedic Science Institute',
+    brandAlt: 'Vagish Vedic Science Institute',
+    menuOpen: 'Open menu',
+    menuClose: 'Close menu',
+    donationButton: 'Donate',
+    languageEnglish: 'English',
+    languageMarathi: 'मराठी',
+    heroNote: 'Rooted in the Vedic tradition · A continuous stream of knowledge',
+    heroBottom: 'Tradition • Practice • Knowledge',
+    introImageAlt: 'Students studying the Vedas under the guidance of an acharya',
+    introCaption: 'A legacy of knowledge',
+    introQuote: 'Learning is not only the pursuit of knowledge; it is a practice that guides life.',
+    studySubtitle: 'Discover the distinctive features of each branch.',
+    availabilityNote: '* Please contact the institute for details about the study methods, available learning materials, and curriculum for each Vedic branch.',
+    templeAlt: 'Traditional Indian temple architecture',
+    admissionEyebrow: 'Admission enquiry',
+    footerDonations: 'Donations & Support',
+    footerMotto: '॥ Swādhyāyān Mā Pramadaḥ ॥',
+    mapLink: 'View on map ↗',
+    footerCopyright: 'All rights reserved.',
+    footerTagline: 'Faith · Culture · Learning',
+    floatingContact: 'Contact',
+    pageHomeTitle: 'Home',
+    aboutYear: 'Established 2024',
+    aboutImageAlt: 'Books of the four Vedas',
+    aboutImageCaption: 'Vedic study in the gurukul tradition',
+    aboutGoalsTitle: 'Our Mission and Goals',
+    instituteInfoLabel: 'About the Institute',
+    instituteInfoTitle: 'Key Features of the Institution',
+    instituteInfoIntro: 'The institute primarily offers the study of the Vedas, Jyotish, and Yoga.',
+    instituteInfoFacts: [
+      'Students receive school education alongside Vedic study at the Veda Pathshala.',
+      'Rigveda, the Maitrayani branch of Yajurveda, Samaveda, and Atharvaveda are important branches of the Vedic tradition. The Maitrayani Samhita is a precious legacy of an ancient and rare Vedic tradition. Our pathshala works to preserve, nurture, and pass the study of these branches on to future generations.'
+    ],
+    vedasTradition: 'Study traditions',
+    vedasStudyImageAlts: ['A copy of the Rigveda Samhita', 'A copy of the Maitrayani Samhita', 'A copy of the Atharvaveda Samhita'],
+    vedasStudyDescriptions: [
+      'The Rigveda is an important source of ancient Vedic knowledge, containing hymns and verses in praise of various deities. Students study the Rigveda Samhita, Padapatha, and Kramapatha.',
+      'The Maitrayani Shakha is an ancient branch of the Krishna Yajurveda. It preserves knowledge of rituals, mantras, and Vedic practice. Students study the Maitrayani Samhita, Padapatha, and Kramapatha.',
+      'The Atharvaveda is one of the four important Vedas. It covers life, well-being, peace, prayer, and a range of Vedic subjects. Students study the Atharvaveda Samhita and its Vedic mantras.'
+    ],
+    vedasMethodTitle: 'Traditional methods of study',
+    vedasMethodText: 'Vedic knowledge is studied through the traditional oral teaching lineage. Under the guidance of acharyas, emphasis is placed on accurate pronunciation, accent, memorisation, and regular self-study.',
+    vedasMethods: [
+      { title: 'Samhita recitation', description: 'Study of Vedic mantras' },
+      { title: 'Accent and pronunciation', description: 'Practice of accurate pronunciation' },
+      { title: 'Padapatha and Kramapatha', description: 'Study of traditional recitation methods' },
+      { title: 'Self-study', description: 'Regular study and practice' }
+    ],
+    curriculumFeaturesTitle: 'How learning takes place',
+    curriculumFeatures: [
+      'Study guided by experienced acharyas.',
+      'Regular self-study and memorisation.',
+      'Practice of accurate pronunciation and Vedic accent.',
+      'Oral examinations and assessment of learning.'
+    ],
+    curriculumNote: 'Please contact the institute for details about curriculum duration, fees, examinations, and certificates.',
+    admissionStepsEyebrow: 'Admission process',
+    admissionStepsTitle: 'How to apply',
+    admissionNote: 'Please contact the institute for details about age requirements, fees, scholarships, and accommodation.',
+    studentLifeTitle: 'A student’s daily routine',
+    studentLifeActivities: [
+      { name: 'Offering arghya', desc: 'An offering is made to the Sun with the recitation of mantras.', alt: 'Students offering arghya' },
+      { name: 'Morning Sandhya Vandana and japa', desc: 'The day begins with the morning Sandhya Vandana.', alt: 'Students performing morning Sandhya Vandana and japa' },
+      { name: 'Agnikarya', desc: 'Agnikarya is performed according to Vedic tradition under the guidance of acharyas.', alt: 'Students performing Agnikarya' },
+      { name: 'Vedic study', desc: 'Students study the Vedas under the guidance of their acharyas.', alt: 'Students studying the Vedas under the guidance of an acharya' }
+    ],
+    gurukulRoutineTitle: 'Daily life at the gurukul',
+    gurukulRoutineText: 'Life at the gurukul is shaped by discipline, self-study, practice, and learning. Daily activities help students develop regularity, concentration, and an understanding of Vedic values.',
+    galleryIntro: 'A collection of moments from Vedic study, student life, traditional observances, and educational activities at Vagish Vedic Science Institute.',
+    galleryItems: [
+      { caption: 'Student activities', alt: 'Students taking part in a group activity' },
+      { caption: 'Vedic study', alt: 'Students studying the Vedas under the guidance of an acharya' },
+      { caption: 'Clay modelling', alt: 'A model made by students from clay' },
+      { caption: 'Institute event', alt: 'Women attending an institute event' },
+      { caption: 'Institute event', alt: 'A group photograph at an institute event' },
+      { caption: 'Agnikarya', alt: 'Students performing Agnikarya' },
+      { caption: 'Prayer', alt: 'Students offering a prayer' }
+    ],
+    donationEyebrow: 'Support our educational work',
+    donationHeading: 'You can contribute financially to the institute’s educational work and the learning of its students.',
+    donationIntro: 'Your support helps strengthen Vedic study, meet students’ educational needs, and sustain the institute’s activities.',
+    donationCategories: [
+      { name: 'Food donation', desc: 'Your financial support helps provide daily meals for students.' },
+      { name: 'Book donation', desc: 'Support access to Vedic, Sanskrit, traditional studies, and educational reference books.' },
+      { name: 'Student assistance', desc: 'Help meet students’ educational needs, learning materials, and study-related expenses.' },
+      { name: 'Infrastructure', desc: 'Support classrooms, educational resources, and the development of institute facilities.' }
+    ],
+    donationCalloutEyebrow: 'Support our school through donations',
+    donationCalloutTitle: 'Help us preserve and promote Vedic education',
+    donationCalloutParagraphs: [
+      'Your generous financial contribution helps Vagish Vedic Institute support traditional Vedic education and provide a better learning environment for students.',
+      'We welcome donations to support our educational activities, student learning resources, infrastructure, and the preservation of Vedic knowledge.',
+      'Every contribution, big or small, makes a meaningful difference in continuing our educational mission.',
+      'To make a donation or learn more about supporting our school, please contact us.'
+    ],
+    donationContactButton: 'Contact Us',
+    taxBenefits: 'Tax benefits',
+    taxHeading: 'Give with confidence',
+    taxDescription: 'Vagish Vedic Science Institute holds CSRA and ATG certificates. Your contributions are eligible for tax benefits under Section 80G.',
+    taxNote: 'Please contact the institute before donating to confirm eligibility for tax benefits and the required documents.',
+    getInTouch: 'Get in touch',
+    donationContactTitle: 'Donation contact details',
+    writeToUs: 'Write to us',
+    contactNames: ['Ganesh Vaidya', 'Amruta Vaidya'],
+    emailLabel: 'Email',
+    contactUsTitle: 'Contact Us',
+    contactMapLink: 'View campus in Google Maps',
+    contactMapTitle: 'Map showing the institute campus at 18 degrees 27 minutes 35.5 seconds north, 75 degrees 39 minutes 9.4 seconds east',
+    admissionFormTitle: 'Admission enquiry form',
+    admissionFormIntro: 'Enter the following information',
+    admissionFormName: 'Enter your full name',
+    admissionFormMessage: 'Your message (optional)',
+    formSubmitError: 'Your enquiry could not be sent. Please try again or call +91 9420028961.',
+    formSubmitSending: 'Sending…',
+    formThankYou: 'Thank you!',
+    contactFormPlaceholderName: 'Enter your name',
+    contactFormPlaceholderMessage: 'Enter your message'
+  }
+}
 
 const images = {
   hero: 'https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=1800&q=85',
@@ -129,6 +488,32 @@ const images = {
 
 const campusCoordinates = '18.459861,75.652611'
 const campusMapUrl = `https://www.google.com/maps/search/?api=1&query=${campusCoordinates}`
+const formatIndex = (index: number, language: 'mr' | 'en') => {
+  const numeral = new Intl.NumberFormat(language === 'mr' ? 'mr-IN' : 'en-IN', { useGrouping: false }).format(index)
+  return numeral.padStart(2, language === 'mr' ? '०' : '0')
+}
+const englishPageMetadata = {
+  home: { title: 'Vagish Vedic Science Institute | Vedic Learning, Kasba Bhoom', description: 'Vagish Vedic Science Institute in Kasba Bhoom, Maharashtra, is dedicated to traditional Vedic learning, Sanskrit, and India’s knowledge traditions.' },
+  about: { title: 'About Us | Vagish Vedic Science Institute, Kasba Bhoom', description: 'Learn about the history, mission, and gurukul-based Vedic learning at Vagish Vedic Science Institute, established in 2024 in Kasba Bhoom.' },
+  vedas: { title: 'The Vedas | Rigveda, Maitrayani and Atharvaveda', description: 'Learn about the traditional study of the Rigveda, Maitrayani branch of the Yajurveda, and Atharvaveda at Vagish Vedic Science Institute.' },
+  curriculum: { title: 'Curriculum | Vedic Study, Jyotish and Yoga', description: 'Explore Vedic learning, Sanskrit, Jyotish, and Yoga studies at Vagish Vedic Science Institute in Kasba Bhoom.' },
+  admissions: { title: 'Admissions | Vagish Vedic Science Institute', description: 'Contact Vagish Vedic Science Institute in Kasba Bhoom to learn about admissions, eligibility, courses, and student facilities.' },
+  acharyas: { title: 'Student Life | Gurukul Daily Routine', description: 'Discover gurukul life, Vedic study, Sandhya Vandana, japa, and Agnikarya at Vagish Vedic Science Institute.' },
+  activities: { title: 'Gallery | Vagish Vedic Science Institute', description: 'Photographs of Vedic learning, student activities, prayers, and events at Vagish Vedic Science Institute in Kasba Bhoom.' },
+  donations: { title: 'Donations & Support | Vagish Vedic Science Institute', description: 'Learn how to support Vedic learning, student assistance, books, and educational facilities at Vagish Vedic Science Institute.' },
+  contact: { title: 'Contact & Location | Vagish Vedic Science Institute', description: 'Contact Vagish Vedic Science Institute near Jain Temple, Kasba Bhoom, Maharashtra 413504. Find phone, email, admissions, and campus location.' }
+}
+const marathiPageTitles: Record<Page, string> = {
+  home: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कासबा भूम',
+  about: 'आमच्याविषयी | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  vedas: 'वेद व शाखा | ऋग्वेद, मैत्रायणी व अथर्ववेद',
+  curriculum: 'अभ्यासक्रम | वेद, ज्योतिष व योग',
+  admissions: 'प्रवेश | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  acharyas: 'विद्यार्थी जीवन | गुरुकुल दिनचर्या',
+  activities: 'छायाचित्रे | वागीश वेदविज्ञान संस्था, कासबा भूम',
+  donations: 'देणगी व सहकार्य | वागीश वेदविज्ञान संस्था',
+  contact: 'संपर्क व ठिकाण | वागीश वेदविज्ञान संस्था, कासबा भूम'
+}
 
 const pageKeys: Page[] = ['home', 'about', 'vedas', 'curriculum', 'acharyas', 'activities', 'donations', 'admissions', 'contact']
 const basePath = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, '')
@@ -140,10 +525,14 @@ const pageFromPath = (): Page => {
 
 export default function App() {
   const [page, setPage] = useState<Page>(pageFromPath)
+  const [language, setLanguage] = useState<'mr' | 'en'>(() => {
+    const savedLanguage = window.localStorage.getItem('vvvs-language')
+    return savedLanguage === 'en' ? 'en' : 'mr'
+  })
   const [menuOpen, setMenuOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
-  const t = siteText
+  const t: Localized<typeof siteText> = language === 'en' ? englishText : siteText
   useEffect(() => {
     const onPopState = () => { setPage(pageFromPath()); setMenuOpen(false) }
     window.addEventListener('popstate', onPopState)
@@ -163,19 +552,23 @@ export default function App() {
   }, [menuOpen])
 
   useEffect(() => {
-    document.documentElement.lang = 'mr'
-    const metadata = pageMetadata[page]
-    document.title = metadata.title
+    document.documentElement.lang = language
+    window.localStorage.setItem('vvvs-language', language)
+    const metadata = language === 'en' ? englishPageMetadata[page] : pageMetadata[page]
+    const title = language === 'en' ? metadata.title : marathiPageTitles[page]
+    document.title = title
 
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (description) description.content = metadata.description
 
     const openGraphTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
-    if (openGraphTitle) openGraphTitle.content = metadata.title
+    if (openGraphTitle) openGraphTitle.content = title
 
     const openGraphDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
     if (openGraphDescription) openGraphDescription.content = metadata.description
-  }, [page])
+  }, [page, language])
+
+  const changeLanguage = (nextLanguage: 'mr' | 'en') => setLanguage(nextLanguage)
 
   const go = (target: Page) => {
     if (page !== target) window.history.pushState({}, '', `${import.meta.env.BASE_URL}${target === 'home' ? '' : target}`)
@@ -192,26 +585,33 @@ export default function App() {
     <div className="site-shell">
       <div className="topbar">
         <div className="container topbar-inner">
-          <span className="topbar-blessing">॥ श्रीगुरुभ्यो नमः ॥</span>
+          <span className="topbar-blessing">{t.blessing}</span>
+          <div className="topbar-controls">
+            <div className="language-switch" role="group" aria-label={language === 'en' ? 'Select language' : 'भाषा निवडा'}>
+              <button type="button" className={language === 'en' ? 'selected' : ''} aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>{t.ui.languageEnglish}</button>
+              <span aria-hidden="true">|</span>
+              <button type="button" className={language === 'mr' ? 'selected' : ''} aria-pressed={language === 'mr'} onClick={() => changeLanguage('mr')}>{t.ui.languageMarathi}</button>
+            </div>
+          </div>
         </div>
       </div>
       <header className="header">
         <div className="container header-inner">
-          <button className="brand" onClick={() => go('home')} aria-label="Home">
-            <img className="brand-seal" src="/vagish-logo.jpeg" alt="वागीश वेद विज्ञान संस्था" />
-            <span className="brand-copy"><strong>वागीश वेदविज्ञान संस्था</strong></span>
+          <button className="brand" onClick={() => go('home')} aria-label={t.ui.home}>
+            <img className="brand-seal" src="/vagish-logo.jpeg" alt={t.ui.brandAlt} />
+            <span className="brand-copy"><strong>{t.ui.brandName}</strong></span>
           </button>
-          <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
+          <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label={language === 'en' ? 'Main navigation' : 'मुख्य नेव्हिगेशन'}>
             {navPages.map((p, i) => (
               <button key={p} className={`nav-link ${page === p ? 'active' : ''}`} aria-current={page === p ? 'page' : undefined} onClick={() => go(p)}>{navLabels[i]}</button>
             ))}
             <div className="mobile-header-actions">
-              <button className="mobile-donation" onClick={() => go('donations')}>Donate</button>
+              <button className="mobile-donation" onClick={() => go('donations')}>{t.ui.donationButton}</button>
             </div>
           </nav>
           <div className="header-actions">
-            <button className="header-cta donation-cta" onClick={() => go('donations')}>Donate<HeartHandshake size={14} /></button>
-            <button ref={menuToggleRef} className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
+            <button className="header-cta donation-cta" onClick={() => go('donations')}>{t.ui.donationButton}<HeartHandshake size={14} /></button>
+            <button ref={menuToggleRef} className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.ui.menuClose : t.ui.menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
           </div>
         </div>
       </header>
@@ -231,24 +631,24 @@ export default function App() {
                   <button className="button button-gold" onClick={() => go('about')}>{t.heroAbout}<ArrowUpRight size={17} /></button>
                   <button className="button button-outline" onClick={() => go('contact')}>{t.heroContact}<ArrowRight size={17} /></button>
                 </div>
-                <div className="hero-note"><span className="note-icon"><Sparkles size={17} /></span><span>श्रुतीपरंपरेचा आदर · ज्ञानाचा अखंड प्रवाह</span></div>
+                <div className="hero-note"><span className="note-icon"><Sparkles size={17} /></span><span>{t.ui.heroNote}</span></div>
               </div>
             </div>
-            <div className="hero-bottom"><div className="container hero-bottom-inner"><span>परंपरा • साधना • ज्ञान</span><span>०१ / ०४</span></div></div>
+            <div className="hero-bottom"><div className="container hero-bottom-inner"><span>{t.ui.heroBottom}</span><span>{formatIndex(1, language)} / {formatIndex(4, language)}</span></div></div>
           </section>
 
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src="/home-knowledge-tradition-new.jpg" alt="आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी" loading="lazy" decoding="async" />
-                <div className="image-caption"><span className="caption-symbol">ॐ</span><span>ज्ञानपरंपरेचा वारसा</span></div>
+                <img src="/home-knowledge-tradition-new.jpg" alt={t.ui.introImageAlt} loading="lazy" decoding="async" />
+                <div className="image-caption"><span className="caption-symbol">ॐ</span><span>{t.ui.introCaption}</span></div>
                 {/* <div className="vertical-label">सनातन विद्या</div> */}
               </div>
               <div className="intro-copy">
                 <div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div>
                 <h2>{t.aboutTitle}</h2>
                 <p className="lead">{t.aboutText}</p>
-                <div className="intro-quote"><Quote size={23} /><p>विद्या ही केवळ अभ्यास नसून ती जीवनाला दिशा देणारी साधना आहे.</p></div>
+                <div className="intro-quote"><Quote size={23} /><p>{t.ui.introQuote}</p></div>
                 <button className="text-link" onClick={() => go('about')}>{t.learnMore}<ArrowRight size={17} /></button>
               </div>
             </div>
@@ -259,24 +659,24 @@ export default function App() {
               <div className="section-heading centered">
                 <div className="eyebrow"><span className="eyebrow-line" />{t.studyLabel}<span className="eyebrow-line" /></div>
                 <h2>{t.studyTitle}</h2>
-                <p>प्रत्येक शाखेची वैशिष्ट्ये जाणून घ्या.</p>
+                <p>{t.ui.studySubtitle}</p>
               </div>
               <div className="study-grid">
                 {t.studies.map((study, i) => {
                   const Icon = [ScrollText, BookOpen, GraduationCap, ScrollText][i]
                   return <article className="study-card" key={study.name}>
-                    <div className="study-card-top"><span className="card-number">0{i + 1}</span><span className="study-icon"><Icon size={23} strokeWidth={1.5} /></span></div>
+                    <div className="study-card-top"><span className="card-number">{formatIndex(i + 1, language)}</span><span className="study-icon"><Icon size={23} strokeWidth={1.5} /></span></div>
                     <h3>{study.name}</h3><p>{study.desc}</p>
                     <button className="card-link" onClick={() => go('vedas')}>{t.viewDetails}<ArrowUpRight size={16} /></button>
                   </article>
                 })}
               </div>
-              <p className="availability-note">* प्रत्येक वेदशाखेतील अध्ययनपद्धती, उपलब्ध पाठ्यसाहित्य आणि अभ्यासक्रमासंबंधी अधिक माहितीसाठी कृपया संस्थेशी संपर्क साधावा.</p>
+              <p className="availability-note">{t.ui.availabilityNote}</p>
             </div>
           </section>
 
           <section className="mission section-pad">
-            <div className="mission-image"><img src={images.temple} alt="भारतीय मंदिर स्थापत्य" loading="lazy" decoding="async" /></div>
+            <div className="mission-image"><img src={images.temple} alt={t.ui.templeAlt} loading="lazy" decoding="async" /></div>
             <div className="mission-content">
               <div className="eyebrow light"><span className="eyebrow-line" />{t.goalsLabel}</div>
               <h2>{t.goalsTitle}</h2>
@@ -287,37 +687,37 @@ export default function App() {
 
           <section className="admission-band">
             <div className="container admission-band-inner">
-              <div><div className="eyebrow light"><span className="eyebrow-line" />प्रवेश चौकशी</div><h2>{t.admissionTitle}</h2><p>{t.admissionText}</p></div>
+              <div><div className="eyebrow light"><span className="eyebrow-line" />{t.ui.admissionEyebrow}</div><h2>{t.admissionTitle}</h2><p>{t.admissionText}</p></div>
               <button className="button button-light" onClick={() => go('admissions')}>{t.admission}<ArrowUpRight size={17} /></button>
             </div>
           </section>
         </>
       ) : (
-        <InnerPage page={page} t={t} go={go} submitted={submitted} setSubmitted={setSubmitted} />
+        <InnerPage page={page} language={language} t={t} go={go} submitted={submitted} setSubmitted={setSubmitted} />
       )}
 
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <div className="footer-logo"><img src="/vagish-logo-transparent-optimized.png" alt="वागीश वेद विज्ञान संस्था" loading="lazy" decoding="async" /></div>
-            <h3>वागीश वेदविज्ञान संस्था</h3><p>॥ स्वाध्यायान्मा प्रमदः ॥</p>
+            <div className="footer-logo"><img src="/vagish-logo-transparent-optimized.png" alt={t.ui.brandAlt} loading="lazy" decoding="async" /></div>
+            <h3>{t.ui.brandName}</h3><p>{t.ui.footerMotto}</p>
             <div className="footer-actions">
-              <button className="button button-gold" onClick={() => go('donations')}>Donations &amp; Support<ArrowUpRight size={15} /></button>
+              <button className="button button-gold" onClick={() => go('donations')}>{t.ui.footerDonations}<ArrowUpRight size={15} /></button>
               <button className="button button-light" onClick={() => go('admissions')}>{t.admission}<ArrowUpRight size={15} /></button>
             </div>
           </div>
           <div className="footer-nav"><h4>{t.footerLinks}</h4>{navPages.map((p, i) => <button key={p} onClick={() => go(p)}>{navLabels[i]}</button>)}</div>
-          <div className="footer-contact"><h4>{t.contactTitle}</h4><p><Phone size={16} /> <span><a href="tel:+919420028961">+91 9420028961</a></span></p><p><MapPin size={16} /> <span><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a><br /><a className="footer-map-link" href={campusMapUrl} target="_blank" rel="noreferrer">नकाशावर पहा ↗</a></span></p><p><Mail size={16} /> <span><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></span></p></div>
+          <div className="footer-contact"><h4>{t.contactTitle}</h4><p><Phone size={16} /> <span><a href="tel:+919420028961">+91 9420028961</a></span></p><p><MapPin size={16} /> <span><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a><br /><a className="footer-map-link" href={campusMapUrl} target="_blank" rel="noreferrer">{t.ui.mapLink}</a></span></p><p><Mail size={16} /> <span><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></span></p></div>
         </div>
-        <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Intl.NumberFormat('mr-IN', { useGrouping: false }).format(new Date().getFullYear())} वागीश वेदविज्ञान संस्था. सर्व हक्क राखीव.</span><span>श्रद्धा · संस्कृती · अध्यापन</span></div></div>
+        <div className="footer-bottom"><div className="container footer-bottom-inner"><span>© {new Intl.NumberFormat(language === 'mr' ? 'mr-IN' : 'en-IN', { useGrouping: false }).format(new Date().getFullYear())} {t.ui.brandName}. {t.ui.footerCopyright}</span><span>{t.ui.footerTagline}</span></div></div>
       </footer>
-      <button className="floating-contact" aria-label="Contact" onClick={() => go('contact')}><Phone size={19} /></button>
+      <button className="floating-contact" aria-label={t.ui.floatingContact} onClick={() => go('contact')}><Phone size={19} /></button>
     </div>
   )
 }
 
-function InnerPage({ page, t, go, submitted, setSubmitted }: {
-  page: Page;     t: typeof siteText; go: (p: Page) => void;
+function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
+  page: Page; language: 'mr' | 'en'; t: Localized<typeof siteText>; go: (p: Page) => void;
   submitted: boolean; setSubmitted: (v: boolean) => void
 }) {
   const titleMap: Record<Page, string> = {
@@ -331,12 +731,12 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
     donations: t.donationText, contact: t.contactText
   }
   return <main className="inner-page">
-    <section className="page-hero"><div className="container"><div className="eyebrow light"><span className="eyebrow-line" />{t.institute}</div><h1>{titleMap[page]}</h1><p>{introMap[page]}</p><div className="breadcrumbs"><button onClick={() => go('home')}>Home</button><span>/</span><span>{titleMap[page]}</span></div></div></section>
+    <section className="page-hero"><div className="container"><div className="eyebrow light"><span className="eyebrow-line" />{t.institute}</div><h1>{titleMap[page]}</h1><p>{introMap[page]}</p><div className="breadcrumbs"><button onClick={() => go('home')}>{t.ui.home}</button><span>/</span><span>{titleMap[page]}</span></div></div></section>
     <section className={`section-pad inner-content ${page === 'vedas' ? 'vedas-inner-content' : ''}`}><div className="container">
       {page === 'about' && <div className="about-page">
-        <section className="institute-information about-history">
+        <section className="institute-information about-history" data-year={language === 'mr' ? '२०२४' : '2024'}>
           <div className="institute-facts">
-            <span className="about-year">स्थापना – २०२४</span>
+            <span className="about-year">{t.ui.aboutYear}</span>
             <h2>{t.historyTitle}</h2>
             {t.history.map(({ title, text }) => <div className="about-history-section" key={title}>
               <h3>{title}</h3>
@@ -346,66 +746,58 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         </section>
         <section className="about-overview">
           <div className="about-image-wrap">
-            <img src="/about-vedic-books.jpg" alt="चार वेदांचे ग्रंथ" loading="lazy" decoding="async" />
-            <span>गुरुकुल पद्धतीने वेदाध्ययन</span>
+            <img src="/about-vedic-books.jpg" alt={t.ui.aboutImageAlt} loading="lazy" decoding="async" />
+            <span>{t.ui.aboutImageCaption}</span>
           </div>
           <div className="about-copy">
             <div className="eyebrow"><span className="eyebrow-line" />{t.aboutLabel}</div>
             <h2>{t.aboutTitle}</h2>
             <p className="lead">{t.aboutText}</p>
-            <h3>ध्येय व उद्दिष्टे</h3>
+            <h3>{t.ui.aboutGoalsTitle}</h3>
             <ul className="about-goals">{t.goals.map((goal, i) => <li key={goal}>
-              <span>{`०${i + 1}`}</span><p>{goal}</p>
+              <span>{formatIndex(i + 1, language)}</span><p>{goal}</p>
             </li>)}</ul>
           </div>
         </section>
         <div className="about-details">
-          <InstituteInformation />
+          <InstituteInformation t={t} />
         </div>
       </div>}
       {page === 'vedas' && <div className="vedas-page">
         <section className="vedas-overview">
-          <div className="eyebrow"><span className="eyebrow-line" />अध्ययनपरंपरा</div>
+          <div className="eyebrow"><span className="eyebrow-line" />{t.ui.vedasTradition}</div>
           <h2>{t.vedasIntroTitle}</h2>
           <p>{t.pageVedasText}</p>
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
           const studyImages = ['/rigveda-samhita.jpg', '/maitrayani-samhita.jpg', '/atharvaveda-samhita.jpg']
-          const imageAlt = ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ']
-          const studyDescriptions = [
-            'ऋग्वेद हा प्राचीन वैदिक ज्ञानपरंपरेचा महत्त्वपूर्ण स्रोत आहे. यामध्ये विविध देवतांची स्तुती करणाऱ्या ऋचा आणि सूक्तांचा समावेश आहे. ऋग्वेद संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
-            'मैत्रायणी शाखा ही कृष्ण यजुर्वेदाची एक प्राचीन शाखा आहे. यामध्ये यज्ञविधी, मंत्र आणि वैदिक कर्मकांडांचे ज्ञान समाविष्ट आहे. मैत्रायणी संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
-            'अथर्ववेद हा चार वेदांपैकी एक महत्त्वपूर्ण वेद आहे. यामध्ये जीवन, आरोग्य, शांती, प्रार्थना आणि विविध वैदिक विषयांचा समावेश आहे. अथर्ववेद संहिता आणि त्यातील वैदिक मंत्रांचे अध्ययन केले जाते.'
-          ]
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
-              <img src={studyImages[i]} alt={imageAlt[i]} loading="lazy" decoding="async" />
-              <span className="vedas-study-number">{`०${i + 1}`}</span>
+              <img src={studyImages[i]} alt={t.ui.vedasStudyImageAlts[i]} loading="lazy" decoding="async" />
+              <span className="vedas-study-number">{formatIndex(i + 1, language)}</span>
             </div>
             <div className="vedas-study-content">
               <h3>{study.name}</h3>
-              <p>{studyDescriptions[i]}</p>
+              <p>{t.ui.vedasStudyDescriptions[i]}</p>
               <ul className="vedas-topics">{study.topics.map((topic) => <li key={topic}><CheckCircle2 size={17}/>{topic}</li>)}</ul>
             </div>
           </article>
         })}</div>
         <section className="vedas-method">
           <div className="vedas-method-heading">
-            <h2>अध्ययनाची पारंपरिक पद्धती</h2>
-            <p>वैदिक ज्ञानाचे अध्ययन पारंपरिक पाठपरंपरेनुसार केले जाते. आचार्यांच्या मार्गदर्शनाखाली मंत्रांचे शुद्ध उच्चार, स्वर, पाठांतर आणि नियमित स्वाध्याय यांना महत्त्व दिले जाते.</p>
+            <h2>{t.ui.vedasMethodTitle}</h2>
+            <p>{t.ui.vedasMethodText}</p>
           </div>
           <div className="vedas-method-grid">
-            {[
-              { title: 'संहितापाठ', description: 'वैदिक मंत्रांचे अध्ययन', Icon: ScrollText },
-              { title: 'स्वर व उच्चार', description: 'शुद्ध उच्चारांचा सराव', Icon: BookOpen },
-              { title: 'पदपाठ व क्रमपाठ', description: 'पारंपरिक पाठपद्धतींचा अभ्यास', Icon: GraduationCap },
-              { title: 'स्वाध्याय', description: 'नियमित अध्ययन व अभ्यास', Icon: Sparkles }
-            ].map(({ title, description, Icon }) => <article className="vedas-method-card" key={title}>
+            {t.ui.vedasMethods.map(({ title, description }, i) => {
+              const Icon = [ScrollText, BookOpen, GraduationCap, Sparkles][i]
+              return <article className="vedas-method-card" key={title}>
               <span className="vedas-method-icon"><Icon size={22} strokeWidth={1.6} /></span>
               <h3>{title}</h3>
               <p>{description}</p>
-            </article>)}
+            </article>
+            })}
           </div>
         </section>
       </div>}
@@ -420,64 +812,52 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
           </article>)}
         </section>)}
         <section className="curriculum-features">
-          <h2>अध्ययनाची वैशिष्ट्ये</h2>
-          <ul>{[
-            'आचार्यांच्या मार्गदर्शनाखाली अध्ययन.',
-            'नियमित स्वाध्याय आणि पाठांतर.',
-            'शुद्ध उच्चार व स्वरांचा सराव.',
-            'मौखिक परीक्षा आणि अध्ययनाचे मूल्यमापन.'
-          ].map((feature) => <li key={feature}><CheckCircle2 size={19} /><span>{feature}</span></li>)}</ul>
+          <h2>{t.ui.curriculumFeaturesTitle}</h2>
+          <ul>{t.ui.curriculumFeatures.map((feature) => <li key={feature}><CheckCircle2 size={19} /><span>{feature}</span></li>)}</ul>
         </section>
-        <p className="notice">अभ्यासक्रमाचा कालावधी, शुल्क, परीक्षा व प्रमाणपत्रासंबंधी सविस्तर माहितीसाठी संस्थेशी संपर्क साधावा.</p>
+        <p className="notice">{t.ui.curriculumNote}</p>
       </div>}
-      {page === 'admissions' && <div className="admission-layout"><div><div className="eyebrow"><span className="eyebrow-line" />प्रवेशाचे टप्पे</div><h2>प्रवेश कसा घ्यावा?</h2><div className="steps">{t.admissionSteps.map(({ title, description }, i) => <div className="step" key={title}><span>{`०${i+1}`}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><p className="notice">वयोमर्यादा, शुल्क, शिष्यवृत्ती आणि निवासव्यवस्थेबाबत अधिक माहितीसाठी कृपया संस्थेशी संपर्क साधावा.</p></div><EnquiryForm type="admission" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'admissions' && <div className="admission-layout"><div><div className="eyebrow"><span className="eyebrow-line" />{t.ui.admissionStepsEyebrow}</div><h2>{t.ui.admissionStepsTitle}</h2><div className="steps">{t.admissionSteps.map(({ title, description }, i) => <div className="step" key={title}><span>{formatIndex(i + 1, language)}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><p className="notice">{t.ui.admissionNote}</p></div><EnquiryForm type="admission" language={language} t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
       {page === 'acharyas' && <div className="student-life">
         <div className="student-life-heading">
           <div className="eyebrow"><span className="eyebrow-line" />{t.pageAcharyas}</div>
-          <h2>शिष्यांची दिनचर्या</h2>
+          <h2>{t.ui.studentLifeTitle}</h2>
           <p className="lead">{t.acharyaText}</p>
         </div>
         <div className="student-life-grid">
-          {[
-            { name: 'अर्घ्य प्रदान', desc: 'मंत्रोच्चारासह सूर्यास अर्घ्य अर्पण केले जाते.', image: '/student-life-arghya-jap.jpg', alt: 'शिष्य अर्घ्य अर्पण करताना' },
-            { name: 'प्रात: संध्या वंदन, जप', desc: 'दिवसाची सुरुवात प्रातःकाळच्या संध्या वंदनाने होते.', image: '/student-life-pratah-sandhya.jpg', alt: 'प्रात: संध्या वंदन, जप करताना विद्यार्थी' },
-            { name: 'अग्निकार्य', desc: 'वैदिक परंपरेनुसार अग्निकार्य आचार्यांच्या मार्गदर्शनाखाली केले जाते.', image: '/student-life-agnikarya.jpg', alt: 'अग्निकार्य करताना शिष्य' },
-            { name: 'वेदाध्ययन', desc: 'गुरुजींच्या मार्गदर्शनाखाली वेदाध्ययन केले जाते.', image: '/student-life-vedadhyayan-new.jpg', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' }
-          ].map((activity, i) => <article className="student-life-card" key={activity.name}>
-            <div className="student-life-image"><img src={activity.image} alt={activity.alt} loading="lazy" decoding="async" /></div>
-            <div className="student-life-card-copy"><span>{`०${i + 1}`}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
-          </article>)}
+          {t.ui.studentLifeActivities.map((activity, i) => {
+            const activityImages = ['/student-life-arghya-jap.jpg', '/student-life-pratah-sandhya.jpg', '/student-life-agnikarya.jpg', '/student-life-vedadhyayan-new.jpg']
+            return <article className="student-life-card" key={activity.name}>
+              <div className="student-life-image"><img src={activityImages[i]} alt={activity.alt} loading="lazy" decoding="async" /></div>
+              <div className="student-life-card-copy"><span>{formatIndex(i + 1, language)}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
+            </article>
+          })}
         </div>
         <section className="gurukul-routine">
-          <h2>गुरुकुलातील दिनचर्या</h2>
-          <p>गुरुकुलातील विद्यार्थ्यांचे जीवन हे शिस्त, स्वाध्याय, साधना आणि अध्ययन यांवर आधारित असते. दैनंदिन उपक्रमांमधून विद्यार्थ्यांमध्ये नियमितता, एकाग्रता आणि वैदिक संस्कारांची जाणीव विकसित करण्याचा प्रयत्न केला जातो.</p>
+          <h2>{t.ui.gurukulRoutineTitle}</h2>
+          <p>{t.ui.gurukulRoutineText}</p>
         </section>
         {/* <p className="notice student-life-note">टीप: भोजन आणि निवासव्यवस्थेची सोय आहे.</p> */}
       </div>}
       {page === 'activities' && <div className="gallery-page">
-        <p className="gallery-intro">वागीश वेदविज्ञान संस्थेतील वेदाध्ययन, विद्यार्थ्यांचे दैनंदिन जीवन, धार्मिक कार्यक्रम आणि विविध शैक्षणिक उपक्रमांच्या आठवणींचा हा छायाचित्र संग्रह.</p>
+        <p className="gallery-intro">{t.ui.galleryIntro}</p>
         <div className="gallery-grid">{[
-        { image: '/gallery-submission-1.jpg', caption: 'विद्यार्थी उपक्रम', alt: 'विद्यार्थी एकत्रित उपक्रमात सहभागी' },
-        { image: '/home-knowledge-tradition-new.jpg', caption: 'वेदाध्ययन', alt: 'आचार्यांच्या मार्गदर्शनाखाली वेदाध्ययन करणारे विद्यार्थी' },
-        { image: '/gallery-submission-3.jpg', caption: 'मृत्तिका निर्मिती', alt: 'विद्यार्थ्यांनी मातीपासून तयार केलेली प्रतिकृती' },
-        { image: '/gallery-submission-4.jpg', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेतील कार्यक्रमात सहभागी महिला' },
-        { image: '/gallery-submission-5.jpg', caption: 'संस्थेतील कार्यक्रम', alt: 'संस्थेच्या कार्यक्रमातील समूहछायाचित्र' },
-        { image: '/gallery-submission-6.jpg', caption: 'अग्निकार्य', alt: 'अग्निकार्य करताना विद्यार्थी' },
-        { image: '/gallery-submission-8.jpg', caption: 'प्रार्थना', alt: 'प्रार्थना करताना विद्यार्थी' }
-      ].map(({ image, caption, alt }) => <div className="gallery-item" key={image}><img src={image} alt={alt} loading="lazy" decoding="async" /><span>{caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
+          '/gallery-submission-1.jpg',
+          '/home-knowledge-tradition-new.jpg',
+          '/gallery-submission-3.jpg',
+          '/gallery-submission-4.jpg',
+          '/gallery-submission-5.jpg',
+          '/gallery-submission-6.jpg',
+          '/gallery-submission-8.jpg'
+        ].map((image, i) => <div className="gallery-item" key={image}><img src={image} alt={t.ui.galleryItems[i].alt} loading="lazy" decoding="async" /><span>{t.ui.galleryItems[i].caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
       {page === 'donations' && <div className="donation-page">
         <div className="donation-section-heading">
-          <div className="eyebrow"><span className="eyebrow-line" />आमच्या शैक्षणिक कार्यासाठी</div>
-          <h2>संस्थेच्या शैक्षणिक कार्यासाठी आणि विद्यार्थ्यांच्या अध्ययनासाठी आपण आर्थिक स्वरूपात योगदान देऊ शकता.</h2>
-          <p>आपले आर्थिक सहकार्य वेदाध्ययन, विद्यार्थ्यांच्या शैक्षणिक गरजा आणि संस्थेच्या विविध उपक्रमांना बळ देण्यास मदत करते.</p>
+          <div className="eyebrow"><span className="eyebrow-line" />{t.ui.donationEyebrow}</div>
+          <h2>{t.ui.donationHeading}</h2>
+          <p>{t.ui.donationIntro}</p>
         </div>
-        <div className="donation-grid">{[
-          ['अन्नदान', 'विद्यार्थ्यांच्या दैनंदिन भोजनव्यवस्थेसाठी आपले आर्थिक सहकार्य मोलाचे ठरते.'],
-          ['ग्रंथदान', 'वेद, संस्कृत, पारंपरिक शास्त्रे आणि शैक्षणिक संदर्भग्रंथांच्या उपलब्धतेसाठी आर्थिक सहकार्य.'],
-          ['विद्यार्थी सहाय्य', 'विद्यार्थ्यांच्या शैक्षणिक गरजा, अध्ययन साहित्य आणि शिक्षणाशी संबंधित खर्चासाठी सहकार्य.'],
-          ['पायाभूत सुविधा', 'अध्ययनासाठी आवश्यक वर्गखोल्या, शैक्षणिक साधने आणि संस्थेच्या पायाभूत सुविधांच्या विकासासाठी सहकार्य.']
-        ].map(([name, desc], i) => <article className="donation-card" key={name}>
-          <span className="donation-card-number">0{i + 1}</span>
+        <div className="donation-grid">{t.ui.donationCategories.map(({ name, desc }, i) => <article className="donation-card" key={name}>
+          <span className="donation-card-number">{formatIndex(i + 1, language)}</span>
           <span className="donation-card-icon"><HeartHandshake size={24}/></span>
           <h3>{name}</h3>
           <p>{desc}</p>
@@ -485,54 +865,48 @@ function InnerPage({ page, t, go, submitted, setSubmitted }: {
         <section className="supplies-callout">
           <div className="supplies-icon"><HeartHandshake size={30}/></div>
           <div className="supplies-copy">
-            <div className="eyebrow"><span className="eyebrow-line" />Support Our School Through Donations</div>
-            <h2>Help Us Preserve and Promote Vedic Education</h2>
-            <p>Your generous financial contribution helps Vagish Vedic Institute support traditional Vedic education and provide a better learning environment for students.</p>
-            <p>We welcome donations to support our school's educational activities, student learning resources, infrastructure, and the preservation of Vedic knowledge.</p>
-            <p>Every contribution, big or small, makes a meaningful difference in continuing our educational mission.</p>
-            <p>To make a donation or learn more about supporting our school, please contact us.</p>
+            <div className="eyebrow"><span className="eyebrow-line" />{t.ui.donationCalloutEyebrow}</div>
+            <h2>{t.ui.donationCalloutTitle}</h2>
+            {t.ui.donationCalloutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <button className="button button-maroon supplies-link" onClick={() => go('contact')}>Contact Us<ArrowUpRight size={16}/></button>
+          <button className="button button-maroon supplies-link" onClick={() => go('contact')}>{t.ui.donationContactButton}<ArrowUpRight size={16}/></button>
         </section>
         <div className="donation-info-grid">
           <article className="donation-info-card donation-tax">
-            <span className="donation-info-label">Tax Benefits</span>
-            <h3>Give with confidence</h3>
-            <p>वागीश वेदविज्ञान संस्था holds CSRA and ATG certificates. Your contributions are eligible for tax benefit under section 80G.</p>
-            <p className="donation-tax-note"><strong>टीप:</strong> देणगी देण्यापूर्वी करसवलतीची पात्रता आणि आवश्यक कागदपत्रांसाठी संस्थेशी संपर्क साधावा.</p>
+            <span className="donation-info-label">{t.ui.taxBenefits}</span>
+            <h3>{t.ui.taxHeading}</h3>
+            <p>{t.ui.taxDescription}</p>
+            <p className="donation-tax-note"><strong>{language === 'mr' ? 'टीप:' : 'Note:'}</strong> {t.ui.taxNote}</p>
           </article>
           <article className="donation-info-card">
-            <span className="donation-info-label">Get in touch</span>
-            <h3>Donation Contact Details</h3>
-            <p>गणेश वैद्य - <a href="tel:+919420028961">+91 94200 28961</a></p>
-            <p>अमृता वैद्य - <a href="tel:+919420028722">+91 94200 28722</a></p>
-            <p>Email - <a href="mailto:vvvs.2062024@gmail.com">vvvs.2062024@gmail.com</a></p>
+            <span className="donation-info-label">{t.ui.getInTouch}</span>
+            <h3>{t.ui.donationContactTitle}</h3>
+            <p>{t.ui.contactNames[0]} - <a href="tel:+919420028961">+91 94200 28961</a></p>
+            <p>{t.ui.contactNames[1]} - <a href="tel:+919420028722">+91 94200 28722</a></p>
+            <p>{t.ui.emailLabel} - <a href="mailto:vvvs.2062024@gmail.com">vvvs.2062024@gmail.com</a></p>
             <div className="donation-contact-actions">
-              <a className="button button-maroon" href={`mailto:${t.emailValue}?subject=${encodeURIComponent('Donation enquiry')}`}>Write to us<ArrowUpRight size={15}/></a>
+              <a className="button button-maroon" href={`mailto:${t.emailValue}?subject=${encodeURIComponent(language === 'mr' ? 'देणगीविषयक चौकशी' : 'Donation enquiry')}`}>{t.ui.writeToUs}<ArrowUpRight size={15}/></a>
             </div>
           </article>
         </div>
       </div>}
-      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>गणेश वैद्य</small><strong><a href="tel:+919420028961">+91 94200 28961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>अमृता वैद्य</small><strong><a href="tel:+919420028722">+91 94200 28722</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a><br /><small>18°27′35.5″N 75°39′09.4″E</small></strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></strong></div></div><div className="contact-map"><h3>Location</h3><a href={campusMapUrl} target="_blank" rel="noreferrer">View campus in Google Maps</a><iframe title="Map showing the institute campus at 18 degrees 27 minutes 35.5 seconds north, 75 degrees 39 minutes 9.4 seconds east" src={`https://www.google.com/maps?q=${campusCoordinates}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
+      {page === 'contact' && <div className="contact-layout"><div className="contact-card"><div className="eyebrow"><span className="eyebrow-line" />{t.institute}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-item"><span><Phone size={19}/></span><div><small>{t.ui.contactNames[0]}</small><strong><a href="tel:+919420028961">+91 94200 28961</a></strong></div></div><div className="contact-item"><span><Phone size={19}/></span><div><small>{t.ui.contactNames[1]}</small><strong><a href="tel:+919420028722">+91 94200 28722</a></strong></div></div><div className="contact-item"><span><MapPin size={19}/></span><div><small>{t.address}</small><strong><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.addressValue}</a><br /><small>18°27′35.5″N 75°39′09.4″E</small></strong></div></div><div className="contact-item"><span><Mail size={19}/></span><div><small>{t.email}</small><strong><a href={`mailto:${t.emailValue}`}>{t.emailValue}</a></strong></div></div><div className="contact-map"><h3>{t.ui.contactUsTitle}</h3><a href={campusMapUrl} target="_blank" rel="noreferrer">{t.ui.contactMapLink}</a><iframe title={t.ui.contactMapTitle} src={`https://www.google.com/maps?q=${campusCoordinates}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div><EnquiryForm type="contact" language={language} t={t} submitted={submitted} setSubmitted={setSubmitted} /></div>}
     </div></section>
   </main>
 }
 
-function InstituteInformation() {
-  return <section className="institute-information" aria-label="संस्थेची माहिती">
+function InstituteInformation({ t }: { t: Localized<typeof siteText> }) {
+  return <section className="institute-information" aria-label={t.ui.instituteInfoLabel}>
     <div className="institute-facts">
-      <h2>संस्थेची वैशिष्ट्ये</h2>
-      <p>संस्थेत प्रामुख्याने वेद, ज्योतिष आणि योगाचा अभ्यास घेतला जातो.</p>
-      <ul>
-        <li>विद्यार्थ्यांना वेदपाठशाळेत वेदाध्ययनासह शालेय शिक्षणही दिले जाते.</li>
-        <li>ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद या वैदिक परंपरांतील महत्त्वपूर्ण अध्ययनशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.</li>
-      </ul>
+      <h2>{t.ui.instituteInfoTitle}</h2>
+      <p>{t.ui.instituteInfoIntro}</p>
+      <ul>{t.ui.instituteInfoFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
     </div>
   </section>
 }
 
-function EnquiryForm({ type, t, submitted, setSubmitted }: {
-  type: 'admission' | 'contact'; t: typeof siteText; submitted: boolean; setSubmitted: (v: boolean) => void
+function EnquiryForm({ type, language, t, submitted, setSubmitted }: {
+  type: 'admission' | 'contact'; language: 'mr' | 'en'; t: Localized<typeof siteText>; submitted: boolean; setSubmitted: (v: boolean) => void
 }) {
   const [course, setCourse] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -547,7 +921,9 @@ function EnquiryForm({ type, t, submitted, setSubmitted }: {
     new FormData(event.currentTarget).forEach((value, key) => {
       if (typeof value === 'string') formData[key] = value
     })
-    formData._subject = isContactForm ? 'Website contact enquiry' : 'Website admission enquiry'
+    formData._subject = isContactForm
+      ? language === 'mr' ? 'वेबसाइट संपर्क चौकशी' : 'Website contact enquiry'
+      : language === 'mr' ? 'वेबसाइट प्रवेश चौकशी' : 'Website admission enquiry'
     formData._template = 'table'
 
     try {
@@ -561,29 +937,31 @@ function EnquiryForm({ type, t, submitted, setSubmitted }: {
         && (result.success === true || result.success === 'true')
 
       if (!response.ok || !wasAccepted) {
-        setSubmitError('चौकशी पाठवता आली नाही. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.')
+        setSubmitError(t.ui.formSubmitError)
         return
       }
 
       setSubmitted(true)
     } catch (error) {
       console.error('Enquiry submission failed', error)
-      setSubmitError('चौकशी पाठवताना तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.')
+      setSubmitError(language === 'mr'
+        ? 'चौकशी पाठवताना तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा किंवा +91 9420028961 या क्रमांकावर संपर्क साधा.'
+        : 'A technical issue prevented your enquiry from being sent. Please try again or call +91 9420028961.')
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return <form className="enquiry-form" onSubmit={handleSubmit}>
-    <div className="form-heading"><span><Send size={20}/></span><div><h3>{isContactForm ? t.contactFormTitle : 'प्रवेश चौकशी अर्ज'}</h3><p>{isContactForm ? t.contactFormIntro : 'खालील माहिती भरा'}</p></div></div>
-    {submitted ? <div className="form-success" role="status" aria-live="polite"><CheckCircle2 size={25}/><strong>धन्यवाद!</strong><p>{isContactForm ? t.contactFormSuccess : t.admissionFormSuccess}</p></div> : <>
-      <label>{isContactForm ? t.contactFormName : t.formName}<input name="name" required placeholder={isContactForm ? 'Enter your name' : 'पूर्ण नाव लिहा'} /></label>
+    <div className="form-heading"><span><Send size={20}/></span><div><h3>{isContactForm ? t.contactFormTitle : t.ui.admissionFormTitle}</h3><p>{isContactForm ? t.contactFormIntro : t.ui.admissionFormIntro}</p></div></div>
+    {submitted ? <div className="form-success" role="status" aria-live="polite"><CheckCircle2 size={25}/><strong>{t.ui.formThankYou}</strong><p>{isContactForm ? t.contactFormSuccess : t.admissionFormSuccess}</p></div> : <>
+      <label>{isContactForm ? t.contactFormName : t.formName}<input name="name" required placeholder={isContactForm ? t.ui.contactFormPlaceholderName : t.ui.admissionFormName} /></label>
       <label>{isContactForm ? t.contactFormPhone : t.formPhone}<input name="phone" required type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="+91" /></label>
       {!isContactForm && <label>{t.formCourse}<select name="course" required value={course} onChange={e => setCourse(e.target.value)}><option value="">{t.selectCourse}</option>{t.courseOptions.map(c => <option key={c} value={c}>{c}</option>)}</select></label>}
-      <label>{isContactForm ? t.contactFormMessage : t.formMessage}<textarea name="message" rows={3} required={isContactForm} placeholder={isContactForm ? 'Enter your message' : 'तुमचा संदेश (ऐच्छिक)'} /></label>
+      <label>{isContactForm ? t.contactFormMessage : t.formMessage}<textarea name="message" rows={3} required={isContactForm} placeholder={isContactForm ? t.ui.contactFormPlaceholderMessage : t.ui.admissionFormMessage} /></label>
       <input className="form-honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {submitError && <p className="form-error" role="alert">{submitError}</p>}
-      <button className="button button-maroon form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'पाठवत आहे…' : isContactForm ? t.contactSend : t.send}<ArrowRight size={17}/></button>
+      <button className="button button-maroon form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? t.ui.formSubmitSending : isContactForm ? t.contactSend : t.send}<ArrowRight size={17}/></button>
       <p className="form-note">{t.formNote}</p>
     </>}
   </form>
