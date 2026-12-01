@@ -113,6 +113,7 @@ const siteText = {
   donationText: 'अन्नदान, ग्रंथदान, विद्यार्थी साहाय्य आणि पायाभूत सुविधांच्या विकासासाठी आपण सहकार्य करू शकता.',
   pageAcharyas: 'विद्यार्थी जीवन',
   acharyaText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन दिनचर्येत संध्या वंदन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
+  acharyaHeroText: 'गुरुकुलातील विद्यार्थ्यांच्या दैनंदिन दिनचर्येत संध्याकाळचे प्रार्थन, जप, अग्निकार्य आणि वेदाध्ययन यांचा समावेश असतो.',
   viewDetails: 'अधिक माहिती',
   courseOptions: ['ऋग्वेद', 'मैत्रायणी शाखा', 'यजुर्वेद', 'सामवेद', 'अथर्ववेद', 'ज्योतिषशास्त्र', 'संस्कृत अध्ययन', 'इतर चौकशी'],
   selectCourse: 'अभ्यासक्रम निवडा',
@@ -154,6 +155,7 @@ const siteText = {
       'ऋग्वेद, यजुर्वेदाची मैत्रायणी शाखा, सामवेद आणि अथर्ववेद या वैदिक परंपरांतील महत्त्वपूर्ण अध्ययनशाखा आहेत. यजुर्वेदाची मैत्रायणी संहिता ही प्राचीन व दुर्मिळ वैदिक परंपरेचा अनमोल ठेवा आहे. या वैदिक शाखांचे जतन, संवर्धन आणि अध्ययन पुढील पिढीपर्यंत पोहोचविण्याचे कार्य आपली पाठशाळा करीत आहे.'
     ],
     vedasTradition: 'अध्ययनपरंपरा',
+    vedasTopicsTitle: 'अध्ययन विषय',
     vedasStudyImageAlts: ['ऋग्वेद संहितेचा ग्रंथ', 'मैत्रायणी संहितेचा ग्रंथ', 'अथर्ववेद संहितेचा ग्रंथ'],
     vedasStudyDescriptions: [
       'ऋग्वेद हा प्राचीन वैदिक ज्ञानपरंपरेचा महत्त्वपूर्ण स्रोत आहे. यामध्ये विविध देवतांची स्तुती करणाऱ्या ऋचा आणि सूक्तांचा समावेश आहे. ऋग्वेद संहिता, पदपाठ आणि क्रमपाठ यांचे अध्ययन केले जाते.',
@@ -264,24 +266,24 @@ const englishText: Localized<typeof siteText> = {
   admission: 'Enquire About Admission',
   courses: 'Explore Courses',
   aboutLabel: 'About our pathshala',
-  aboutTitle: 'From tradition to knowledge',
-  aboutText: 'Vagish Ved Vidyan Organisation is dedicated to Vedic learning, Sanskrit, and the preservation of India’s traditional knowledge. Under the guidance of acharyas, students have the opportunity to learn Vedic recitation, accurate accent and pronunciation, and self-study.',
+  aboutTitle: 'From Tradition to Knowledge',
+  aboutText: 'Vagish Ved Vidyan Organisation is dedicated to the preservation and promotion of Vedic studies, Sanskrit learning, and traditional Indian knowledge systems. Under the guidance of our Acharyas (Vedic teachers), we aim to provide students with opportunities to learn Vedic recitation, develop clear pronunciation, master correct intonation, and cultivate the habit of self-study (Swadhyaya).',
   studyLabel: 'What we study',
   studyTitle: 'An introduction to the Vedas and their branches',
-  vedasIntroTitle: 'From tradition to knowledge – Vagish',
-  vedasQualities: ['Accurate Vedic accent', 'Concentration', 'Clear pronunciation', 'Values'],
+  vedasIntroTitle: 'FROM TRADITION TO KNOWLEDGE – VAGISH',
+  vedasQualities: ['Self-discipline', 'Concentration', 'Correct Pronunciation', 'Moral and Cultural Values (Sanskar)'],
   studies: [
-    { name: 'Rigveda', desc: 'Study of the Rigveda Samhita, Padapatha and Kramapatha, along with Shrauta and Smarta subjects.', topics: ['Rigveda Samhita', 'Padapatha', 'Kramapatha', 'Shrauta', 'Smarta studies'] },
-    { name: 'Yajurveda – Maitrayani Shakha', desc: 'Study of the Maitrayani Samhita, Padapatha and Kramapatha, along with Shrauta and Smarta subjects.', topics: ['Maitrayani Samhita', 'Padapatha', 'Kramapatha', 'Shrauta and Smarta studies'] },
-    { name: 'Atharvaveda', desc: 'Study of the Atharvaveda Samhita and Shrauta and Smarta practices.', topics: ['Samhita', 'Shrauta and Smarta practices'] }
+    { name: 'RIGVEDA', desc: 'Students study the Rigveda Samhita, Padapatha, and Kramapatha.', topics: ['Rigveda Samhita', '2. Padapatha (Word-by-Word Recitation)', '3. Kramapatha (Sequential Recitation)', '4. Shrauta (Vedic Ritual Studies)', '5. Study of Smarta Subjects (Traditional Religious and Ritual Studies)'] },
+    { name: 'YAJURVEDA – MAITRAYANI SHAKHA', desc: 'Students study the Maitrayani Samhita, Padapatha, and Kramapatha.', topics: ['Maitrayani Samhita', '2. Padapatha (Word-by-Word Recitation)', '3. Kramapatha (Sequential Recitation)', '4. Study of Shrauta and Smarta Subjects (Vedic Rituals and Traditional Religious Practices)'] },
+    { name: 'ATHARVAVEDA', desc: 'Students study the Atharvaveda Samhita and its Vedic mantras.', topics: ['Samhita', '2. Study of Shrauta and Smarta Practices (Vedic Rituals and Traditional Religious Practices)'] }
   ],
-  goalsLabel: 'Our Goals',
+  goalsLabel: 'Vision and Objectives',
   goalsTitle: 'Preservation of Vedic Knowledge and Traditions',
   goals: [
-    'To preserve and promote the traditional Vedic recitation system.',
-    'To develop correct pronunciation, discipline, and a passion for self-study among students.',
-    'To encourage the study of Sanskrit and traditional scriptures.',
-    'To pass on knowledge to future generations through the Guru-Shishya (Teacher-Disciple) tradition.'
+    'Preservation and promotion of the traditional Vedic education system.',
+    'Developing correct pronunciation, discipline, and a passion for self-study among students.',
+    'Encouraging the study of Sanskrit and traditional scriptures.',
+    'Passing on knowledge to future generations through the Guru-Shishya (Teacher-Disciple) tradition.'
   ],
   learnMore: 'Learn More',
   admissionTitle: 'Get in touch to learn about Vedic study',
@@ -320,21 +322,21 @@ const englishText: Localized<typeof siteText> = {
     { title: 'Activities of the Organisation', text: 'Vagish Ved Vidyan Organisation conducts Vedic studies through the traditional Gurukul system. Along with the traditional study of the Vedas, students are imparted values, discipline, self-reliance, and knowledge of Indian culture. Under the guidance of the organisation’s president, Vedamurti Shri Ganesh Suresh Vaidya (Sachin Vaidya), the activities of the Gurukul are progressing continuously. The primary objective of the organisation is to preserve and carry forward the Vedic tradition while nurturing Vedic students who are rooted in traditional values and cultural heritage.' }
   ],
   historyTitle: 'History of the Organisation',
-  pageVedasText: 'Learn about Vedic branches and their traditional methods of study.',
+  pageVedasText: 'Information about Vedic Branches and Their Traditional Methods of Study',
   pageCurriculum: 'Curriculum',
-  pageCurriculumText: 'Explore the subjects offered in Vedic studies and Jyotish.',
+  pageCurriculumText: 'Information about various subjects of study in Vedic Studies and Jyotish Shastra (Vedic Astrology).',
   curriculum: [
-    { name: 'Vedic Studies', desc: 'Study of Vedic texts, recitation, accurate accent, and the meaning of Vedic mantras.', topics: [
-      { name: 'Vedic recitation', desc: 'Samhita recitation and related traditional methods.' },
-      { name: 'Accent and pronunciation', desc: 'Listening and practice under the guidance of acharyas.' },
-      { name: 'Sanskrit', desc: 'Devanagari reading, vocabulary, and essential grammar.' },
-      { name: 'Traditional texts', desc: 'Relevant texts and subjects available at the organisation.' },
-      { name: 'Assessment', desc: 'Memorisation, oral examinations, and progress reviews.' }
+    { name: 'VEDIC STUDIES (VEDASHASTRA)', desc: 'Study of the Vedic Samhitas, Vedic recitation, correct pronunciation, and the meaning of Vedic mantras.', topics: [
+      { name: 'Veda Patha (Vedic Recitation)', desc: 'Samhita Patha and related traditional methods of Vedic recitation.' },
+      { name: '2. Swar and Pronunciation', desc: 'Listening, learning, and practice under the guidance of Acharyas (Vedic teachers).' },
+      { name: '3. Sanskrit', desc: 'Devanagari reading, word meanings, and essential Sanskrit grammar.' },
+      { name: '4. Study of Traditional Scriptures (Shastradhyayan)', desc: 'Study of relevant texts and subjects available at the organisation.' },
+      { name: '5. Assessment (Mulyamapan)', desc: 'Revision of recitation, oral examinations, and evaluation of student progress.' }
     ] },
-    { name: 'Jyotish', desc: 'Foundations of Vedanga Jyotish, calendar calculation, nakshatras, and the Panchanga.', topics: [
-      { name: 'Jyotish Prabodh', desc: 'Introduction to planets, zodiac signs, nakshatras, and the Panchanga.' },
-      { name: 'Jyotish Pragya', desc: 'Study of birth charts, houses, planetary positions, and introductory interpretation.' },
-      { name: 'Jyotish Visharad', desc: 'In-depth study of dashas, transits, chart combinations, and interpretation.' }
+    { name: 'JYOTISH SHASTRA (VEDIC ASTROLOGY)', desc: 'An introduction to the fundamentals of Vedanga Jyotisha, time calculation, Nakshatras, and the Panchanga.', topics: [
+      { name: 'Jyotish Prabodh (Introduction to Astrology)', desc: 'Introduction to the fundamental concepts of Jyotish Shastra, including Grahas (planets), Rashis (zodiac signs), Nakshatras (lunar constellations), and Panchanga.' },
+      { name: '2. Jyotish Prajna (Elementary Astrology)', desc: 'Study of Janma Kundali (birth chart), Bhavas (houses), and Graha Sthiti (planetary positions), along with basic predictive astrology.' },
+      { name: '3. Jyotish Visharad (Advanced Astrology)', desc: 'In-depth study of Dashas, Gochar (planetary transits), and Yogas in the birth chart, along with predictive astrology.' }
     ] }
   ],
   pageAdmissions: 'Admissions',
@@ -349,7 +351,8 @@ const englishText: Localized<typeof siteText> = {
   pageDonations: 'Donations & Support',
   donationText: 'Your contribution can support student meals, books, educational needs, and the development of organisation facilities.',
   pageAcharyas: 'Student Life',
-  acharyaText: 'A gurukul day includes Sandhya Vandana, japa, Agnikarya, and Vedic study, alongside discipline and self-study.',
+  acharyaText: 'The daily routine of students in the Gurukul includes Sandhya Vandan (daily prayers), Japa (chanting), Agnihotra (Vedic fire rituals), and Vedic studies.',
+  acharyaHeroText: 'The daily routine of students in Gurukuls includes evening prayers, chanting, firework, and Vedic study.',
   viewDetails: 'Learn More',
   courseOptions: ['Rigveda', 'Maitrayani Shakha', 'Yajurveda', 'Samaveda', 'Atharvaveda', 'Jyotish', 'Sanskrit Studies', 'Other enquiry'],
   selectCourse: 'Select a course',
@@ -384,45 +387,46 @@ const englishText: Localized<typeof siteText> = {
     aboutImageAlt: 'Books of the four Vedas',
     aboutImageCaption: 'Vedic study in the gurukul tradition',
     aboutGoalsTitle: 'Our Mission and Goals',
-    instituteInfoLabel: 'About the Organisation',
-    instituteInfoTitle: 'Key Features of the Organisation',
-    instituteInfoIntro: 'The organisation primarily offers the study of the Vedas, Jyotish, and Yoga.',
+    instituteInfoLabel: 'UNIQUE FEATURES OF THE ORGANIZATION',
+    instituteInfoTitle: 'Key Features',
+    instituteInfoIntro: 'This organization primarily focuses on the study of the Vedas, Astrology (Jyotish), and Yoga.',
     instituteInfoFacts: [
-      'Students receive school education alongside Vedic study at the Veda Pathshala.',
-      'Rigveda, the Maitrayani branch of Yajurveda, Samaveda, and Atharvaveda are important branches of the Vedic tradition. The Maitrayani Samhita is a precious legacy of an ancient and rare Vedic tradition. Our pathshala works to preserve, nurture, and pass the study of these branches on to future generations.'
+      'Students receive formal academic education along with Vedic studies through the traditional Gurukul system.',
+      'The Rigveda, Yajurveda\'s Maitrayani Shakha, Samaveda, and Atharvaveda are important branches of the Vedic tradition. The Maitrayani Samhita of the Yajurveda is a priceless treasure of ancient and rare Vedic heritage. Our Gurukul is committed to preserving, promoting, and studying these Vedic branches and passing this valuable knowledge on to future generations.'
     ],
-    vedasTradition: 'Study traditions',
+    vedasTradition: 'Our Core Values',
+    vedasTopicsTitle: 'Subjects of Study',
     vedasStudyImageAlts: ['A copy of the Rigveda Samhita', 'A copy of the Maitrayani Samhita', 'A copy of the Atharvaveda Samhita'],
     vedasStudyDescriptions: [
-      'The Rigveda is an important source of ancient Vedic knowledge, containing hymns and verses in praise of various deities. Students study the Rigveda Samhita, Padapatha, and Kramapatha.',
-      'The Maitrayani Shakha is an ancient branch of the Krishna Yajurveda. It preserves knowledge of rituals, mantras, and Vedic practice. Students study the Maitrayani Samhita, Padapatha, and Kramapatha.',
-      'The Atharvaveda is one of the four important Vedas. It covers life, well-being, peace, prayer, and a range of Vedic subjects. Students study the Atharvaveda Samhita and its Vedic mantras.'
+      'The Rigveda is one of the most important sources of ancient Vedic knowledge and tradition. It contains hymns and Suktas dedicated to various deities.',
+      'The Maitrayani Shakha is an ancient branch of the Krishna Yajurveda. It contains knowledge of Yajna rituals, Vedic mantras, and traditional Vedic practices.',
+      'The Atharvaveda is one of the four important Vedas. It encompasses knowledge related to life, health, peace, prayers, and various Vedic subjects.'
     ],
-    vedasMethodTitle: 'Traditional methods of study',
-    vedasMethodText: 'Vedic knowledge is studied through the traditional oral teaching lineage. Under the guidance of acharyas, emphasis is placed on accurate pronunciation, accent, memorisation, and regular self-study.',
+    vedasMethodTitle: 'TRADITIONAL METHOD OF VEDIC STUDY',
+    vedasMethodText: 'Vedic knowledge is taught according to the traditional system of Vedic recitation. Under the guidance of Acharyas (Vedic teachers), special importance is given to the correct pronunciation of mantras, intonation (Svara), recitation (Pathantara), and regular self-study (Swadhyaya).',
     vedasMethods: [
-      { title: 'Samhita recitation', description: 'Study of Vedic mantras' },
-      { title: 'Accent and pronunciation', description: 'Practice of accurate pronunciation' },
-      { title: 'Padapatha and Kramapatha', description: 'Study of traditional recitation methods' },
-      { title: 'Self-study', description: 'Regular study and practice' }
+      { title: 'Samhita Patha', description: 'Study and recitation of Vedic mantras.' },
+      { title: '2. Swar and Pronunciation', description: 'Practice of correct Vedic intonation and pronunciation.' },
+      { title: '3. Padapatha and Kramapatha', description: 'Study of traditional Vedic recitation methods.' },
+      { title: '4. Swadhyaya (Self-Study)', description: 'Regular study, revision, and practice.' }
     ],
-    curriculumFeaturesTitle: 'How learning takes place',
+    curriculumFeaturesTitle: 'FEATURES OF THE STUDY PROGRAMME',
     curriculumFeatures: [
-      'Study guided by experienced acharyas.',
-      'Regular self-study and memorisation.',
-      'Practice of accurate pronunciation and Vedic accent.',
-      'Oral examinations and assessment of learning.'
+      'Learning under the guidance of experienced Acharyas (Vedic teachers).',
+      '2. Regular self-study (Swadhyaya) and revision of lessons.',
+      '3. Practice of correct pronunciation and Vedic intonation (Swar).',
+      '4. Oral examinations and assessment of academic progress.'
     ],
-    curriculumNote: 'Please contact the organisation for details about curriculum duration, fees, examinations, and certificates.',
+    curriculumNote: 'For detailed information regarding the course duration, fees, examinations, and certification, please contact the organisation.',
     admissionStepsEyebrow: 'Admission process',
     admissionStepsTitle: 'How to apply',
     admissionNote: 'Please contact the organisation for details about age requirements, fees, scholarships, and accommodation.',
-    studentLifeTitle: 'A student’s daily routine',
+    studentLifeTitle: 'Daily Routine of Students',
     studentLifeActivities: [
-      { name: 'Offering arghya', desc: 'An offering is made to the Sun with the recitation of mantras.', alt: 'Students offering arghya' },
-      { name: 'Morning Sandhya Vandana and japa', desc: 'The day begins with the morning Sandhya Vandana.', alt: 'Students performing morning Sandhya Vandana and japa' },
-      { name: 'Agnikarya', desc: 'Agnikarya is performed according to Vedic tradition under the guidance of acharyas.', alt: 'Students performing Agnikarya' },
-      { name: 'Vedic study', desc: 'Students study the Vedas under the guidance of their acharyas.', alt: 'Students studying the Vedas under the guidance of an acharya' }
+      { name: 'Offering Arghya (अर्घ्य प्रदान)', desc: 'Water is offered to the Sun (Surya) while chanting sacred Vedic mantras.', alt: 'Students offering arghya to the Sun' },
+      { name: 'Morning Sandhya Vandan and Japa (प्रातः संध्या वंदन, जप)', desc: 'The day begins with the traditional morning Sandhya Vandan (prayers and rituals) and chanting of sacred mantras.', alt: 'Students performing morning Sandhya Vandan and japa' },
+      { name: 'Agnikarya (अग्निकार्य)', desc: 'Sacred fire rituals are performed according to Vedic traditions under the guidance of the Acharya (teacher).', alt: 'Students performing sacred fire rituals under an Acharya’s guidance' },
+      { name: 'Vedic Studies (वेदाध्ययन)', desc: 'Students study and recite the Vedas under the guidance of their Guru (teacher).', alt: 'Students studying and reciting the Vedas under their Guru’s guidance' }
     ],
     gurukulRoutineTitle: 'Daily life at the gurukul',
     gurukulRoutineText: 'Life at the gurukul is shaped by discipline, self-study, practice, and learning. Daily activities help students develop regularity, concentration, and an understanding of Vedic values.',
@@ -727,7 +731,7 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
   }
   const introMap: Record<Page, string> = {
     home: t.heroText, about: t.pageAboutText, vedas: t.pageVedasText, curriculum: t.pageCurriculumText,
-    admissions: t.admissionText, acharyas: t.acharyaText, activities: t.activityText,
+    admissions: t.admissionText, acharyas: t.acharyaHeroText, activities: t.activityText,
     donations: t.donationText, contact: t.contactText
   }
   return <main className="inner-page">
@@ -780,6 +784,7 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
             <div className="vedas-study-content">
               <h3>{study.name}</h3>
               <p>{t.ui.vedasStudyDescriptions[i]}</p>
+              <h4>{t.ui.vedasTopicsTitle}</h4>
               <ul className="vedas-topics">{study.topics.map((topic) => <li key={topic}><CheckCircle2 size={17}/>{topic}</li>)}</ul>
             </div>
           </article>
