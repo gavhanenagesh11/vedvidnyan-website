@@ -486,9 +486,11 @@ const images = {
   hero: 'https://images.unsplash.com/photo-1604608672516-8d9f5b4c9f0b?auto=format&fit=crop&w=1800&q=85',
   manuscript: 'https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=900&q=80',
   books: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=80',
-  temple: '/home-mission-gurukul.jpg',
+  temple: 'home-mission-gurukul.jpg',
   learning: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
 }
+
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 
 const campusCoordinates = '18.459861,75.652611'
 const campusMapUrl = `https://www.google.com/maps/search/?api=1&query=${campusCoordinates}`
@@ -570,6 +572,12 @@ export default function App() {
 
     const openGraphDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
     if (openGraphDescription) openGraphDescription.content = metadata.description
+
+    const pageUrl = `https://vedvidnyan.co.in/${page === 'home' ? '' : `${page}/`}`
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) canonical.href = pageUrl
+    const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
+    if (openGraphUrl) openGraphUrl.content = pageUrl
   }, [page, language])
 
   const changeLanguage = (nextLanguage: 'mr' | 'en') => setLanguage(nextLanguage)
@@ -602,7 +610,10 @@ export default function App() {
       <header className="header">
         <div className="container header-inner">
           <button className="brand" onClick={() => go('home')} aria-label={t.ui.home}>
-            <img className="brand-seal" src="/vagish-logo.jpeg" alt={t.ui.brandAlt} />
+            <img className="brand-seal"
+              src={`${import.meta.env.BASE_URL}vagish-logo.jpeg`}
+              alt={t.ui.brandAlt}
+            />
             <span className="brand-copy"><strong>{t.ui.brandName}</strong></span>
           </button>
           <nav id="main-navigation" className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label={language === 'en' ? 'Main navigation' : 'मुख्य नेव्हिगेशन'}>
@@ -644,7 +655,7 @@ export default function App() {
           <section className="intro section-pad">
             <div className="container intro-grid">
               <div className="intro-image-wrap">
-                <img src="/home-knowledge-tradition-new.jpg" alt={t.ui.introImageAlt} loading="lazy" decoding="async" />
+                <img src={publicAsset('home-knowledge-tradition-new.jpg')} alt={t.ui.introImageAlt} loading="lazy" decoding="async" />
                 <div className="image-caption"><span className="caption-symbol">ॐ</span><span>{t.ui.introCaption}</span></div>
                 {/* <div className="vertical-label">सनातन विद्या</div> */}
               </div>
@@ -680,7 +691,7 @@ export default function App() {
           </section>
 
           <section className="mission section-pad">
-            <div className="mission-image"><img src={images.temple} alt={t.ui.templeAlt} loading="lazy" decoding="async" /></div>
+            <div className="mission-image"><img src={publicAsset(images.temple)} alt={t.ui.templeAlt} loading="lazy" decoding="async" /></div>
             <div className="mission-content">
               <div className="eyebrow light"><span className="eyebrow-line" />{t.goalsLabel}</div>
               <h2>{t.goalsTitle}</h2>
@@ -703,7 +714,7 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
-            <div className="footer-logo"><img src="/vagish-logo-transparent-optimized.png" alt={t.ui.brandAlt} loading="lazy" decoding="async" /></div>
+            <div className="footer-logo"><img src={`${import.meta.env.BASE_URL}vagish-logo-transparent-optimized.png`} alt={t.ui.brandAlt} loading="lazy" decoding="async" /></div>
             <h3>{t.ui.brandName}</h3><p>{t.ui.footerMotto}</p>
             <div className="footer-actions">
               <button className="button button-gold" onClick={() => go('donations')}>{t.ui.footerDonations}<ArrowUpRight size={15} /></button>
@@ -750,7 +761,7 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
         </section>
         <section className="about-overview">
           <div className="about-image-wrap">
-            <img src="/about-vedic-books.jpg" alt={t.ui.aboutImageAlt} loading="lazy" decoding="async" />
+            <img src={`${import.meta.env.BASE_URL}about-vedic-books.jpg`} alt={t.ui.aboutImageAlt} loading="lazy" decoding="async" />
             <span>{t.ui.aboutImageCaption}</span>
           </div>
           <div className="about-copy">
@@ -775,10 +786,10 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
           <ul className="vedas-qualities">{t.vedasQualities.map((quality) => <li key={quality}><CheckCircle2 size={17}/>{quality}</li>)}</ul>
         </section>
         <div className="vedas-study-grid">{t.studies.map((study, i) => {
-          const studyImages = ['/rigveda-samhita.jpg', '/maitrayani-samhita.jpg', '/atharvaveda-samhita.jpg']
+          const studyImages = ['rigveda-samhita.jpg', 'maitrayani-samhita.jpg', 'atharvaveda-samhita.jpg']
           return <article className="vedas-study-card" key={study.name}>
             <div className="vedas-study-image">
-              <img src={studyImages[i]} alt={t.ui.vedasStudyImageAlts[i]} loading="lazy" decoding="async" />
+              <img src={publicAsset(studyImages[i])} alt={t.ui.vedasStudyImageAlts[i]} loading="lazy" decoding="async" />
               <span className="vedas-study-number">{formatIndex(i + 1, language)}</span>
             </div>
             <div className="vedas-study-content">
@@ -832,9 +843,9 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
         </div>
         <div className="student-life-grid">
           {t.ui.studentLifeActivities.map((activity, i) => {
-            const activityImages = ['/student-life-arghya-jap.jpg', '/student-life-pratah-sandhya.jpg', '/student-life-agnikarya.jpg', '/student-life-vedadhyayan-new.jpg']
+            const activityImages = ['student-life-arghya-jap.jpg', 'student-life-pratah-sandhya.jpg', 'student-life-agnikarya.jpg', 'student-life-vedadhyayan-new.jpg']
             return <article className="student-life-card" key={activity.name}>
-              <div className="student-life-image"><img src={activityImages[i]} alt={activity.alt} loading="lazy" decoding="async" /></div>
+              <div className="student-life-image"><img src={publicAsset(activityImages[i])} alt={activity.alt} loading="lazy" decoding="async" /></div>
               <div className="student-life-card-copy"><span>{formatIndex(i + 1, language)}</span><div><h3>{activity.name}</h3><p>{activity.desc}</p></div></div>
             </article>
           })}
@@ -848,14 +859,14 @@ function InnerPage({ page, language, t, go, submitted, setSubmitted }: {
       {page === 'activities' && <div className="gallery-page">
         <p className="gallery-intro">{t.ui.galleryIntro}</p>
         <div className="gallery-grid">{[
-          '/gallery-submission-1.jpg',
-          '/home-knowledge-tradition-new.jpg',
-          '/gallery-submission-3.jpg',
-          '/gallery-submission-4.jpg',
-          '/gallery-submission-5.jpg',
-          '/gallery-submission-6.jpg',
-          '/gallery-submission-8.jpg'
-        ].map((image, i) => <div className="gallery-item" key={image}><img src={image} alt={t.ui.galleryItems[i].alt} loading="lazy" decoding="async" /><span>{t.ui.galleryItems[i].caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
+          'gallery-submission-1.jpg',
+          'home-knowledge-tradition-new.jpg',
+          'gallery-submission-3.jpg',
+          'gallery-submission-4.jpg',
+          'gallery-submission-5.jpg',
+          'gallery-submission-6.jpg',
+          'gallery-submission-8.jpg'
+        ].map((image, i) => <div className="gallery-item" key={image}><img src={publicAsset(image)} alt={t.ui.galleryItems[i].alt} loading="lazy" decoding="async" /><span>{t.ui.galleryItems[i].caption}</span></div>)}</div><p className="notice">{t.galleryNote}</p></div>}
       {page === 'donations' && <div className="donation-page">
         <div className="donation-section-heading">
           <div className="eyebrow"><span className="eyebrow-line" />{t.ui.donationEyebrow}</div>

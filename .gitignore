@@ -1,12 +1,10 @@
-<<<<<<< HEAD
-﻿node_modules/
+﻿﻿node_modules/
 dist/
 build/
 *.tsbuildinfo
 .env
 .env.*
 !.env.example
-=======
 # Logs
 logs
 *.log
@@ -164,4 +162,5 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
->>>>>>> ac07fecba8baf437ec121d78b638f245b353e924
+
+\n

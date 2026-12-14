@@ -189,7 +189,7 @@ img{max-width:100%}
 .text-link,.card-link{color:#bd4c06}
 .footer h4{color:#f3a44d}
 ::selection{background:#f9d5b5;color:#49240f}
-.hero-photo{background-image:url('/vedic-pathshala-hero.jpg');background-position:center 48%}
+.hero-photo{background-image:url('../vedic-pathshala-hero.jpg');background-position:center 48%}
 @media(max-width:640px){.hero-photo{background-position:63% center}}
 /* Give the seal enough physical size for its Devanagari ring text. */
 .header-inner{height:104px}
@@ -631,9 +631,9 @@ body,.site-shell{background:#FFF8EF;color:#48251C}
 }
 .header{border-color:#E9D6C0}
 .nav{border-bottom-color:#E9D6C0}
-.page-hero{background-image:linear-gradient(100deg,rgba(72,37,28,.96),rgba(72,37,28,.85)),url('/vedic-pathshala-hero.jpg')}
+.page-hero{background-image:linear-gradient(100deg,rgba(72,37,28,.96),rgba(72,37,28,.85)),url('../vedic-pathshala-hero.jpg')}
 .hero,.hero-overlay{background-color:#48251C}
-.hero-photo{background-image:url('/home-banner-gurukul.jpg');background-position:center 55%;filter:none}
+.hero-photo{background-image:url('../home-banner-gurukul.jpg');background-position:center 55%;filter:none}
 .hero-overlay{background:linear-gradient(90deg,rgba(72,37,28,.82) 0%,rgba(72,37,28,.62) 44%,rgba(72,37,28,.08) 82%),linear-gradient(0deg,rgba(72,37,28,.42),transparent 40%)}
 .admission-band,.header-cta,.mobile-admission,.button-maroon,.form-submit,.button-gold{background-color:#E96B08}
 .button-gold,.button-light{color:#48251C}

@@ -17,5 +17,7 @@ for (const route of routes) {
   html = updateMeta(html, /(<meta name="description" content=")[^"]*(" \/>)/, metadata.description, 'description')
   html = updateMeta(html, /(<meta property="og:title" content=")[^"]*(" \/>)/, metadata.title, 'Open Graph title')
   html = updateMeta(html, /(<meta property="og:description" content=")[^"]*(" \/>)/, metadata.description, 'Open Graph description')
+  html = html.replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1https://vedvidnyan.co.in/${route === 'home' ? '' : `${route}/`}$2`)
+  html = html.replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1https://vedvidnyan.co.in/${route === 'home' ? '' : `${route}/`}$2`)
   writeFileSync(`${outputDir}/${route}/index.html`, html)
 }
