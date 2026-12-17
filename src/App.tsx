@@ -499,7 +499,7 @@ const formatIndex = (index: number, language: 'mr' | 'en') => {
   return numeral.padStart(2, language === 'mr' ? '०' : '0')
 }
 const englishPageMetadata = {
-  home: { title: 'Vagish Ved Vidyan Organisation | Vedic Learning, Kasba Bhoom', description: 'Vagish Ved Vidyan Organisation in Kasba Bhoom, Maharashtra, is dedicated to traditional Vedic learning, Sanskrit, and India’s knowledge traditions.' },
+  home: { title: 'Vagish Ved Vidyan Organisation | Official Website', description: 'Welcome to Vagish Ved Vidyan Organisation. Visit our official website to learn about our organisation, activities, services, programmes and initiatives.' },
   about: { title: 'About Us | Vagish Ved Vidyan Organisation, Kasba Bhoom', description: 'Learn about the history, mission, and gurukul-based Vedic learning at Vagish Ved Vidyan Organisation, established in 2024 in Kasba Bhoom.' },
   vedas: { title: 'The Vedas | Rigveda, Maitrayani and Atharvaveda', description: 'Learn about the traditional study of the Rigveda, Maitrayani branch of the Yajurveda, and Atharvaveda at Vagish Ved Vidyan Organisation.' },
   curriculum: { title: 'Curriculum | Vedic Study, Jyotish and Yoga', description: 'Explore Vedic learning, Sanskrit, Jyotish, and Yoga studies at Vagish Ved Vidyan Organisation in Kasba Bhoom.' },
