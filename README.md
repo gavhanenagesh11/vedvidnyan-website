@@ -1,6 +1,6 @@
-﻿# Vagish Ved Vidyan Organisation
+﻿# Vagish Ved Vidnyan Organisation
 
-Static informational website for Vagish Ved Vidyan Organisation, built with React 18, TypeScript, and Vite.
+Static informational website for Vagish Ved Vidnyan Organisation, built with React 18, TypeScript, and Vite.
 
 ## Local development
 

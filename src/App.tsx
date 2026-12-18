@@ -253,13 +253,13 @@ type Localized<T> = T extends string
 const englishText: Localized<typeof siteText> = {
   ...siteText,
   nav: ['Home', 'About Us', 'Vedas & Shakhas', 'Curriculum', 'Student Life', 'Gallery', 'Donations & Support', 'Admissions', 'Contact'],
-  institute: 'Vagish Ved Vidyan Organisation',
+  institute: 'Vagish Ved Vidnyan Organisation',
   pageHome: 'Home',
   pageVedas: 'The Vedas',
   pageContact: 'Contact',
   eyebrow: 'Vedic knowledge · Sanskrit learning · Guru–disciple tradition',
   blessing: '॥ Shri Gurubhyo Namah ॥',
-  heroTitle: 'Vagish Ved Vidyan Organisation',
+  heroTitle: 'Vagish Ved Vidnyan Organisation',
   heroText: 'An organisation dedicated to preserving and sharing the Vedic knowledge tradition through Vedic study. Students learn the Vedas, Sanskrit, Jyotish, and Yoga.',
   heroAbout: 'Discover the Organisation',
   heroContact: 'Contact Us',
@@ -267,7 +267,7 @@ const englishText: Localized<typeof siteText> = {
   courses: 'Explore Courses',
   aboutLabel: 'About our pathshala',
   aboutTitle: 'From Tradition to Knowledge',
-  aboutText: 'Vagish Ved Vidyan Organisation is dedicated to the preservation and promotion of Vedic studies, Sanskrit learning, and traditional Indian knowledge systems. Under the guidance of our Acharyas (Vedic teachers), we aim to provide students with opportunities to learn Vedic recitation, develop clear pronunciation, master correct intonation, and cultivate the habit of self-study (Swadhyaya).',
+  aboutText: 'Vagish Ved Vidnyan Organisation is dedicated to the preservation and promotion of Vedic studies, Sanskrit learning, and traditional Indian knowledge systems. Under the guidance of our Acharyas (Vedic teachers), we aim to provide students with opportunities to learn Vedic recitation, develop clear pronunciation, master correct intonation, and cultivate the habit of self-study (Swadhyaya).',
   studyLabel: 'What we study',
   studyTitle: 'An introduction to the Vedas and their branches',
   vedasIntroTitle: 'FROM TRADITION TO KNOWLEDGE – VAGISH',
@@ -319,7 +319,7 @@ const englishText: Localized<typeof siteText> = {
   history: [
     { title: 'Background of Establishment', text: 'With the noble vision of preserving the sacred heritage of Vedic knowledge, promoting its development, and passing it on to future generations, our Gurukul was established in 2024.' },
     { title: 'Founder and Guiding Mentors', text: 'The establishment of this Gurukul was inspired and guided by the blessings, motivation, and valuable guidance of our revered Gurus: His Holiness Shri Narayan Govind Kale (Nana Kale), Ahitagni Shri Vedamurti Vijay Narayan Manerikar, and Ahitagni Shri Vedamurti G. Parameshwar Dixit, Ghatashakhadhyayi.' },
-    { title: 'Activities of the Organisation', text: 'Vagish Ved Vidyan Organisation conducts Vedic studies through the traditional Gurukul system. Along with the traditional study of the Vedas, students are imparted values, discipline, self-reliance, and knowledge of Indian culture. Under the guidance of the organisation’s president, Vedamurti Shri Ganesh Suresh Vaidya (Sachin Vaidya), the activities of the Gurukul are progressing continuously. The primary objective of the organisation is to preserve and carry forward the Vedic tradition while nurturing Vedic students who are rooted in traditional values and cultural heritage.' }
+    { title: 'Activities of the Organisation', text: 'Vagish Ved Vidnyan Organisation conducts Vedic studies through the traditional Gurukul system. Along with the traditional study of the Vedas, students are imparted values, discipline, self-reliance, and knowledge of Indian culture. Under the guidance of the organisation’s president, Vedamurti Shri Ganesh Suresh Vaidya (Sachin Vaidya), the activities of the Gurukul are progressing continuously. The primary objective of the organisation is to preserve and carry forward the Vedic tradition while nurturing Vedic students who are rooted in traditional values and cultural heritage.' }
   ],
   historyTitle: 'History of the Organisation',
   pageVedasText: 'Information about Vedic Branches and Their Traditional Methods of Study',
@@ -360,8 +360,8 @@ const englishText: Localized<typeof siteText> = {
   ui: {
     ...siteText.ui,
     home: 'Home',
-    brandName: 'Vagish Ved Vidyan Organisation',
-    brandAlt: 'Vagish Ved Vidyan Organisation',
+    brandName: 'Vagish Ved Vidnyan Organisation',
+    brandAlt: 'Vagish Ved Vidnyan Organisation',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     donationButton: 'Donate',
@@ -387,9 +387,9 @@ const englishText: Localized<typeof siteText> = {
     aboutImageAlt: 'Books of the four Vedas',
     aboutImageCaption: 'Vedic study in the gurukul tradition',
     aboutGoalsTitle: 'Our Mission and Goals',
-    instituteInfoLabel: 'UNIQUE FEATURES OF THE ORGANIZATION',
+    instituteInfoLabel: 'UNIQUE FEATURES OF THE Organisation',
     instituteInfoTitle: 'Key Features',
-    instituteInfoIntro: 'This organization primarily focuses on the study of the Vedas, Astrology (Jyotish), and Yoga.',
+    instituteInfoIntro: 'This organisation primarily focuses on the study of the Vedas, Astrology (Jyotish), and Yoga.',
     instituteInfoFacts: [
       'Students receive formal academic education along with Vedic studies through the traditional Gurukul system.',
       'The Rigveda, Yajurveda\'s Maitrayani Shakha, Samaveda, and Atharvaveda are important branches of the Vedic tradition. The Maitrayani Samhita of the Yajurveda is a priceless treasure of ancient and rare Vedic heritage. Our Gurukul is committed to preserving, promoting, and studying these Vedic branches and passing this valuable knowledge on to future generations.'
@@ -430,7 +430,7 @@ const englishText: Localized<typeof siteText> = {
     ],
     gurukulRoutineTitle: 'Daily life at the gurukul',
     gurukulRoutineText: 'Life at the gurukul is shaped by discipline, self-study, practice, and learning. Daily activities help students develop regularity, concentration, and an understanding of Vedic values.',
-    galleryIntro: 'A collection of moments from Vedic study, student life, traditional observances, and educational activities at Vagish Ved Vidyan Organisation.',
+    galleryIntro: 'A collection of moments from Vedic study, student life, traditional observances, and educational activities at Vagish Ved Vidnyan Organisation.',
     galleryItems: [
       { caption: 'Student activities', alt: 'Students taking part in a group activity' },
       { caption: 'Vedic study', alt: 'Students studying the Vedas under the guidance of an acharya' },
@@ -452,7 +452,7 @@ const englishText: Localized<typeof siteText> = {
     donationCalloutEyebrow: 'Support our school through donations',
     donationCalloutTitle: 'Help us preserve and promote Vedic education',
     donationCalloutParagraphs: [
-      'Your generous financial contribution helps Vagish Ved Vidyan Organisation support traditional Vedic education and provide a better learning environment for students.',
+      'Your generous financial contribution helps Vagish Ved Vidnyan Organisation support traditional Vedic education and provide a better learning environment for students.',
       'We welcome donations to support our educational activities, student learning resources, infrastructure, and the preservation of Vedic knowledge.',
       'Every contribution, big or small, makes a meaningful difference in continuing our educational mission.',
       'To make a donation or learn more about supporting our school, please contact us.'
@@ -460,7 +460,7 @@ const englishText: Localized<typeof siteText> = {
     donationContactButton: 'Contact Us',
     taxBenefits: 'Tax benefits',
     taxHeading: 'Give with confidence',
-    taxDescription: 'Vagish Ved Vidyan Organisation holds CSRA and ATG certificates. Your contributions are eligible for tax benefits under Section 80G.',
+    taxDescription: 'Vagish Ved Vidnyan Organisation holds CSRA and ATG certificates. Your contributions are eligible for tax benefits under Section 80G.',
     taxNote: 'Please contact the organisation before donating to confirm eligibility for tax benefits and the required documents.',
     getInTouch: 'Get in touch',
     donationContactTitle: 'Donation contact details',
@@ -499,15 +499,15 @@ const formatIndex = (index: number, language: 'mr' | 'en') => {
   return numeral.padStart(2, language === 'mr' ? '०' : '0')
 }
 const englishPageMetadata = {
-  home: { title: 'Vagish Ved Vidyan Organisation | Official Website', description: 'Welcome to Vagish Ved Vidyan Organisation. Visit our official website to learn about our organisation, activities, services, programmes and initiatives.' },
-  about: { title: 'About Us | Vagish Ved Vidyan Organisation, Kasba Bhoom', description: 'Learn about the history, mission, and gurukul-based Vedic learning at Vagish Ved Vidyan Organisation, established in 2024 in Kasba Bhoom.' },
-  vedas: { title: 'The Vedas | Rigveda, Maitrayani and Atharvaveda', description: 'Learn about the traditional study of the Rigveda, Maitrayani branch of the Yajurveda, and Atharvaveda at Vagish Ved Vidyan Organisation.' },
-  curriculum: { title: 'Curriculum | Vedic Study, Jyotish and Yoga', description: 'Explore Vedic learning, Sanskrit, Jyotish, and Yoga studies at Vagish Ved Vidyan Organisation in Kasba Bhoom.' },
-  admissions: { title: 'Admissions | Vagish Ved Vidyan Organisation', description: 'Contact Vagish Ved Vidyan Organisation in Kasba Bhoom to learn about admissions, eligibility, courses, and student facilities.' },
-  acharyas: { title: 'Student Life | Gurukul Daily Routine', description: 'Discover gurukul life, Vedic study, Sandhya Vandana, japa, and Agnikarya at Vagish Ved Vidyan Organisation.' },
-  activities: { title: 'Gallery | Vagish Ved Vidyan Organisation', description: 'Photographs of Vedic learning, student activities, prayers, and events at Vagish Ved Vidyan Organisation in Kasba Bhoom.' },
-  donations: { title: 'Donations & Support | Vagish Ved Vidyan Organisation', description: 'Learn how to support Vedic learning, student assistance, books, and educational facilities at Vagish Ved Vidyan Organisation.' },
-  contact: { title: 'Contact & Location | Vagish Ved Vidyan Organisation', description: 'Contact Vagish Ved Vidyan Organisation near Jain Temple, Kasba Bhoom, Maharashtra 413504. Find phone, email, admissions, and campus location.' }
+  home: { title: 'Vagish Ved Vidnyan Organisation | Official Website', description: 'Welcome to Vagish Ved Vidnyan Organisation. Visit our official website to learn about our organisation, activities, services, programmes and initiatives.' },
+  about: { title: 'About Us | Vagish Ved Vidnyan Organisation, Kasba Bhoom', description: 'Learn about the history, mission, and gurukul-based Vedic learning at Vagish Ved Vidnyan Organisation, established in 2024 in Kasba Bhoom.' },
+  vedas: { title: 'The Vedas | Rigveda, Maitrayani and Atharvaveda', description: 'Learn about the traditional study of the Rigveda, Maitrayani branch of the Yajurveda, and Atharvaveda at Vagish Ved Vidnyan Organisation.' },
+  curriculum: { title: 'Curriculum | Vedic Study, Jyotish and Yoga', description: 'Explore Vedic learning, Sanskrit, Jyotish, and Yoga studies at Vagish Ved Vidnyan Organisation in Kasba Bhoom.' },
+  admissions: { title: 'Admissions | Vagish Ved Vidnyan Organisation', description: 'Contact Vagish Ved Vidnyan Organisation in Kasba Bhoom to learn about admissions, eligibility, courses, and student facilities.' },
+  acharyas: { title: 'Student Life | Gurukul Daily Routine', description: 'Discover gurukul life, Vedic study, Sandhya Vandana, japa, and Agnikarya at Vagish Ved Vidnyan Organisation.' },
+  activities: { title: 'Gallery | Vagish Ved Vidnyan Organisation', description: 'Photographs of Vedic learning, student activities, prayers, and events at Vagish Ved Vidnyan Organisation in Kasba Bhoom.' },
+  donations: { title: 'Donations & Support | Vagish Ved Vidnyan Organisation', description: 'Learn how to support Vedic learning, student assistance, books, and educational facilities at Vagish Ved Vidnyan Organisation.' },
+  contact: { title: 'Contact & Location | Vagish Ved Vidnyan Organisation', description: 'Contact Vagish Ved Vidnyan Organisation near Jain Temple, Kasba Bhoom, Maharashtra 413504. Find phone, email, admissions, and campus location.' }
 }
 const marathiPageTitles: Record<Page, string> = {
   home: 'वागीश वेदविज्ञान संस्था | वेदपाठशाळा, कसबा भूम',
