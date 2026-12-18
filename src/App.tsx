@@ -499,7 +499,7 @@ const formatIndex = (index: number, language: 'mr' | 'en') => {
   return numeral.padStart(2, language === 'mr' ? '०' : '0')
 }
 const englishPageMetadata = {
-  home: { title: 'Vagish Ved Vidnyan Organisation | Official Website', description: 'Welcome to Vagish Ved Vidnyan Organisation. Visit our official website to learn about our organisation, activities, services, programmes and initiatives.' },
+  home: { title: 'Vagish Ved Vidnyan Organisation (वागीश वेदविज्ञान संस्था) | Official Website', description: 'Official website of Vagish Ved Vidnyan Organisation (वागीश वेदविज्ञान संस्था), Kasaba Bhoom, Maharashtra. Explore Vedic education, Sanskrit studies, Gurukul activities and Indian knowledge traditions.' },
   about: { title: 'About Us | Vagish Ved Vidnyan Organisation, Kasba Bhoom', description: 'Learn about the history, mission, and gurukul-based Vedic learning at Vagish Ved Vidnyan Organisation, established in 2024 in Kasba Bhoom.' },
   vedas: { title: 'The Vedas | Rigveda, Maitrayani and Atharvaveda', description: 'Learn about the traditional study of the Rigveda, Maitrayani branch of the Yajurveda, and Atharvaveda at Vagish Ved Vidnyan Organisation.' },
   curriculum: { title: 'Curriculum | Vedic Study, Jyotish and Yoga', description: 'Explore Vedic learning, Sanskrit, Jyotish, and Yoga studies at Vagish Ved Vidnyan Organisation in Kasba Bhoom.' },
@@ -560,8 +560,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language
     window.localStorage.setItem('vvvs-language', language)
-    const metadata = language === 'en' ? englishPageMetadata[page] : pageMetadata[page]
-    const title = language === 'en' ? metadata.title : marathiPageTitles[page]
+    const metadata = page === 'home' || language === 'en' ? englishPageMetadata[page] : pageMetadata[page]
+    const title = page === 'home' || language === 'en' ? metadata.title : marathiPageTitles[page]
     document.title = title
 
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
@@ -640,7 +640,8 @@ export default function App() {
               <div className="hero-copy">
                 <div className="eyebrow light"><span className="eyebrow-line" />{t.eyebrow}</div>
                 <div className="sanskrit">{t.blessing}</div>
-                <h1>{t.heroTitle}</h1>
+                <h1>Vagish Ved Vidnyan Organisation</h1>
+                <h2 className="hero-native-name" lang="mr">वागीश वेदविज्ञान संस्था</h2>
                 <p>{t.heroText}</p>
                 <div className="hero-actions">
                   <button className="button button-gold" onClick={() => go('about')}>{t.heroAbout}<ArrowUpRight size={17} /></button>

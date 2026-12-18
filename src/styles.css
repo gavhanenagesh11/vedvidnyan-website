@@ -697,6 +697,7 @@ body,.site-shell{background:#FFF8EF;color:#48251C}
 body,button,input,textarea,select{font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif;letter-spacing:normal}
 h1,h2,h3,h4{font-family:'Inter','Mukta','Noto Sans Devanagari',sans-serif;letter-spacing:normal}
 .hero h1{font-size:48px;font-weight:700;line-height:1.3}
+.hero-native-name{font-size:clamp(20px,2.5vw,28px);font-weight:600;line-height:1.4;color:#e8c58b;margin:-8px 0 18px}
 .page-hero h1{font-size:42px;font-weight:700;line-height:1.3}
 .intro-copy h2,.section-heading h2,.mission-content h2,.admission-band h2,.inner-content h2,
 .about-copy h2,.student-life-heading h2,.donation-section-heading h2,.supplies-copy h2,
